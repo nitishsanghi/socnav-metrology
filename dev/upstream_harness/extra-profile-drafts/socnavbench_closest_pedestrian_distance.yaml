@@ -1,0 +1,133 @@
+# DRAFT profile record (not bundled, not registered). Mirrors src/socnav_metrology/profiles/*.yaml;
+# the lead integrates the adapter and registers it. adapter is null until then.
+schema_version: 1
+id: socnavbench.closest_pedestrian_distance@2724ea85ff22:contract1
+family: proximity
+implementation: socnav_metrology.metrics.socnavbench:closest_pedestrian_distance_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_function_check
+draft_note: Not registered. Adapter and registration are left to integration.
+source:
+  repository: https://github.com/CMU-TBD/SocNavBench
+  commit: 2724ea85ff22ca61a88ee95285dfc3fa056656c6
+  path: metrics/metrics_sim_utils.py
+  function: closest_pedestrian_distance
+  lines:
+  - 293
+  - 316
+  sha256: d17c83dbaa5f0b3c3a99968b61c6aae5c39985ca121b6e4310a6406aebf26e1e
+  licence: MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)
+  helpers:
+  - simulators/simulator_helper.py sim_states_to_dataframe (428-468)
+  - simulators/sim_state.py SimState.get_pedestrians (295-296), get_robots (298-299), get_all_agents (329-336)
+  - trajectory/trajectory.py Trajectory.position_and_heading_nk3 (379-387), sha256 b71612f46e7aa61b0f6a9b5a7ad298c6beb4eee7aa6b5e2f7753d45e69052ef1
+caller_and_reporting_layer:
+  caller: simulators/simulator.py Simulator.generate_episode_score_report dispatches metrics_sim_utils.closest_pedestrian_distance
+    (inspected)
+  export: returned value stored in the pickled episode_score dict without rounding or reduction
+port:
+  revision: contract1-r1-draft
+  package_version: 0.1.0a2
+required_channels:
+- xy_m
+- person_xy_m
+requirements:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  humans: optional_synchronized
+  time_grid: strictly_increasing
+  min_samples: 1
+data_model_gaps:
+- Pedestrian presence per step (prerecorded agents entering/leaving) is not representable with complete synchronized tracks;
+  the port accepts an optional per-pedestrian presence mask to reproduce the carry-forward rule, but the release data model
+  cannot supply it (fixtures pedestrian_absent_*).
+parameters: {}
+sim_df_standin:
+  built_by: 'pinned simulators/simulator_helper.py sim_states_to_dataframe (executed) from {sim_step: SimState}; SimState.get_all_agents(include_robot=True)
+    pinned (pedestrians first, then the robot ''robot_agent''); rows (sim_step, agent_name, x, y, theta) from AgentState.current_config.position_and_heading_nk3(squeeze=True)'
+  pandas: harness pandas 3.0.3 (environment.yml pins 1.1.5; not executed); with float64 inputs the x/y columns are float64
+    under both. With the simulator's float32 SystemConfig values, pandas 3 keeps float32 columns; the pandas 1.1.5 dtype
+    was not verified (no float32 fixture is advertised)
+  simulator_helper_sha256: 0334a54a836dcdcf036ee37cf488cfd70dba670f44004c97a078f4c5f343b617
+  sim_state_sha256: 29c72049dfeeb8d0685218750ae4bc46ef26841b5103104b97fc8bb51a22d307
+channel_semantics:
+  xy_m: robot rows of sim_df (per sim step current_config), not the robot Trajectory used by the motion metrics; identical
+    in the fixtures
+  person_xy_m: pedestrian rows of sim_df at the same sim_step (all pedestrians, including prerecorded)
+  radius_m: not used (centre-to-centre; upstream 'TODO incorporate radii' applies to time_to_collision)
+  timestamps_ns: not used; sim_step index = sample index
+semantics:
+  quantity: per-step minimum centre-to-centre robot-pedestrian distance
+  input_channel: position
+  units: m
+  aggregation: sequence of N values (no reduction)
+  time_source: sim_step index 0..N-1 (range(len(robot rows)))
+native_output:
+  kind: ndarray_float64
+  shape:
+  - N
+  units: m
+  formula: cpd[k] = min_j ||p_robot(k) - p_j(k)|| over pedestrians present at k; if none, cpd[k] = cpd[k-1] (k=0 reads cpd[-1]
+    of np.zeros -> 0.0)
+  rounding: none
+  added_summaries:
+    episode_min_centre_distance: 'project summary (not upstream): min of the native sequence over steps with at least one
+      pedestrian present; null when none (port closest_pedestrian_distance_episode_min)'
+supported_domain:
+  minimum_samples: 1
+  pedestrians: zero or more complete tracks with identical timestamps (zero pedestrians returns all zeros upstream; the
+    summary is then null)
+  positions: finite float64
+outside_domain_behavior:
+  pedestrian_absent_some_steps: upstream carries the previous value forward; leading absent steps read cpd[-1] = 0.0; not
+    representable with complete tracks
+  nonfinite_position: np.min propagates NaN; release status invalid_input
+  zero_samples: not representable (empty_track)
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact (length)
+  upstream_dtype: numpy.float64 (sim_df float64 columns, np.linalg.norm axis=1, np.min)
+  rationale: the port repeats robot row minus stacked pedestrian rows, np.linalg.norm(axis=1) and np.min per step; bitwise
+    agreement expected
+applicable_observation_models:
+- position_additive (E1-P)
+- decision_threshold (E3/E4, with radii subtracted by the analysis, not by the metric)
+known_limits:
+- No pedestrian at any step yields a sequence of zeros, indistinguishable from contact at every step.
+- Pedestrians absent at the first steps yield 0.0 at those steps (negative-index wrap).
+fixtures:
+- socnavbench_closest_pedestrian_distance__p01_2p5hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p01_10hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p01_100hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p02_2p5hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p02_10hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p02_100hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p03_2p5hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p03_10hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p03_100hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p04_2p5hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p04_10hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p04_100hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p05_2p5hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p05_10hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__p05_100hz_phase0__v1
+- socnavbench_closest_pedestrian_distance__multiple_pedestrians_10hz__v1
+- socnavbench_closest_pedestrian_distance__stationary_robot_10hz__v1
+- socnavbench_closest_pedestrian_distance__single_sample__v1
+- socnavbench_closest_pedestrian_distance__coincident_centres__v1
+- socnavbench_closest_pedestrian_distance__no_pedestrians_10hz__v1
+fixture_files:
+- fixtures/socnavbench_closest_pedestrian_distance/golden.json
+conformance:
+  status_basis: pending integration; port-vs-fixture parity is checked by tests/test_e0_extra_conformance.py with the tolerances
+    predeclared in evidence/e0-extra-tolerance-predeclaration.json
+  scope: episode-score wrapper executed by AST extraction with documented simulator substitutes; not a full simulator run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - socnavbench_closest_pedestrian_distance__pedestrian_absent_mid_episode__v1
+  - socnavbench_closest_pedestrian_distance__pedestrian_absent_first_steps__v1
+  - socnavbench_closest_pedestrian_distance__pedestrians_alternating_presence__v1
+  - socnavbench_closest_pedestrian_distance__nonfinite_position__v1

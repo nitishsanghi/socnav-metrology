@@ -1,0 +1,82 @@
+schema_version: 1
+protocol_id: e2-v1
+status: frozen
+parent_protocol: core-v1
+declared_before_metric_computation: true
+purpose: >
+  Optional recorded-motion sensitivity check. It measures how the selected
+  implementations respond to known injected position error and to explicit
+  decimation on validated THOR-MAGNI robot-person encounters. It is not tracker
+  calibration, not a physical-truth comparison and never a dependency of the
+  demo, the core figures or the minimum reproduction path.
+gate:
+  assessment: evidence/e2-gate-assessment.json
+  assessment_sha256: 405ea4f1dd4bc86bc8be6d94f2bbebc6ad49f7e5b11821ad80eaeb2c4c021f7a
+  selection_log: evidence/e2-gate-selection-log.csv
+  selection_log_sha256: 2912752a6dc8c1732d1cc40c17f7ca392094ed2aa6e47375204318433f2998a3
+  result: all Gate E2 conditions pass; condition 6 applies (centre distance only)
+data:
+  dataset: THOR-MAGNI v1.1, Zenodo 10.5281/zenodo.10554472, THOR_MAGNI.zip
+  archive_md5: b24a07481db6530afb8ecc4d62f7ee15
+  archive_sha256: 1abe31ab4f9b30c2378b936a56e94141a12d130db13094674c54540a3c96ccef
+  licence: CC BY 4.0 (attribution required; cite the dataset DOI and the THOR-MAGNI paper)
+  files: Scenario 3 CSVs listed with SHA-256 in the gate assessment
+  redistribution: raw data are not included in the artifact; users download the official archive
+windows:
+  source: gate-selected windows (chronological rule, non-overlapping, at most four per recording)
+  cap_rule: >
+    keep the chronologically first three selected windows of each recording
+    (46 -> 39 windows, 14 recordings, 4 days). Declared before any E2 metric was
+    computed, to meet the design's 20-40 window range and to limit single-recording
+    dominance.
+  expected_windows: 39
+  expected_recordings: 14
+  window: frames i-400..i+400 around the gate's local minimum (801 samples, 8 s, both endpoints)
+channels:
+  robot_xy: DARKO_Robot rigid-body centroid X/Y (mm / 1000 -> m), raw values
+  human_xy: focal Helmet_k rigid-body centroid X/Y (head reference), raw values
+  robot_yaw: atan2(R1, R0) of the DARKO_Robot rotation matrix (header layout [[R0,R3,R6],[R1,R4,R7],[R2,R5,R8]]); used only as the required, unused heading column of SocNavBench path_irregularity; windows with non-finite rotation are reported as invalid_input for that evaluation
+  timestamps: t_ns = Frame * 10,000,000 (native 100 Hz grid, verified exact by the gate)
+  radius: none (footprint transform unjustified; clearance profiles excluded)
+  goal: none recorded; path metrics use the omitted-goal (endpoint) policy only
+sampling:
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  decimation: "samples 0, s, 2s, ... of the 801-sample window with stride s = 100 / rate; no interpolation, no filtering"
+  phase: fixed at the window start (recorded motion; no random phase)
+injected_error:
+  branch_code: 1
+  sigma_m_per_axis: [0.0, 0.02, 0.05, 0.10]
+  processes: [iid, exp_tau0.2, exp_tau1]
+  covariance: stationary, independent axes and independent agents (robot agent_code 0, person agent_code 1)
+  generator: socnav_metrology.experiments.noise.unit_process on the 801-sample 100 Hz base grid (identical algorithm to core-v1)
+  seed_entropy: "[20260925, 1, 3000 + window_index, realization, process_code, agent_code]; window_index = 1..39 in (recording, time) order"
+  realizations_per_window: 100
+  zero_sigma: recorded positions without injected error; one case per window and rate
+  nominal_cases: "39 windows x 7 rates x (1 + 3 sigma x 3 processes) x 100 realizations for sigma > 0; sigma = 0 once per window and rate"
+evaluations:
+  - {key: snb_jerk, profile: socnavbench.robot_jerk@2724ea85ff22:contract1, params: {}, summary: vector_jerk_rms}
+  - {key: ref_jerk, profile: ref.jerk_vector@snm:v1, params: {}, summary: vector_jerk_rms}
+  - {key: snb_ratio, profile: socnavbench.path_length_ratio@2724ea85ff22:contract1, params: {goal_policy: endpoint}, summary: native_value}
+  - {key: ref_ratio, profile: ref.path_ratio@snm:v1, params: {denominator: endpoint}, summary: value}
+  - {key: snb_irreg, profile: socnavbench.path_irregularity@2724ea85ff22:contract1, params: {goal_policy: endpoint}, summary: native_value}
+  - {key: ref_centre_sampled, profile: ref.min_sampled@snm:v1, params: {mode: centre, clip: none}, summary: value}
+  - {key: ref_centre_segment, profile: ref.min_segment@snm:v1, params: {mode: centre, clip: none}, summary: value}
+excluded_evaluations:
+  hunav.minimum_distance_to_people: clearance requires a justified footprint transform (Gate E2 condition 6)
+  hunav.avg_overacceleration: no supplied scalar-speed channel exists; deriving one would not be the native channel
+  explicit_goal_variants: no recorded goal
+derivative_branch:
+  status: omitted
+  reason: only 12 of 46 gate windows have the 2 s guard required by the locked Butterworth design; the design requires omission rather than improvisation
+error_targets:
+  observation: "metric(recorded + injected error) - metric(recorded) at the same timestamps"
+  decimation_difference: "metric(recorded, rate r) - metric(recorded, 100 Hz); a sampling comparison on recorded motion, not a physical error"
+analysis:
+  per_window: mean (bias) and root-mean-square of observation error over the 100 realizations
+  across_windows: mean, q05, q50, q95 (linear) of per-window bias and RMSE; median decimation difference
+  intervals: 2000 recording-cluster bootstrap resamples of the across-window mean bias (recordings resampled with replacement, all their windows carried together); seed entropy [20260925, 90, 1, 3000]
+  failures: counts by status; any failure suppresses intervals for that condition
+  dependence_disclosure: repeated participants are likely within a day (no participant IDs in the CSVs); 4 recording days
+outputs:
+  layout: "results/e2-v1/{rows.csv.gz, window_summary.csv, summary.csv, manifest.json}"
+  separate_manifest: true

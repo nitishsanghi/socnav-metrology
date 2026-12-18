@@ -1,0 +1,89 @@
+schema_version: 1
+protocol_id: core-v2-robustness-1cm
+title: E4 grid-resolution robustness check (1 cm steps) for protocol core-v2
+extends: core-v1
+relation_to_core_v1: >
+  core-v1 (E1-P, E1-V, E3) and e2-v1 (E2) are unchanged and their saved results are reused as they are.
+  core-v2 adds E4 (analytic verdict sweep) and E4-R (the same verdicts on the e2-v1 recorded windows).
+robustness_check:
+  purpose: test whether E4's clean disagreement shares and onset distances depend on the 0.05 m test-distance step
+  status: declared secondary analysis; the primary E4 analysis remains core-v2 (0.05 m steps) and is not replaced
+  reporting_commitment: >
+    The clean intrusion and collision disagreement counts and shares, the per-rule onset distances, and the noisy
+    verdict-rate curves at 1 cm steps are reported in the artifact (README and results/core-v2/e4-robustness-1cm)
+    whatever their values; the paper mentions the clean disagreement shares at both resolutions if space allows.
+  differences_from_core_v2: >
+    verdicts.grid (1 cm steps from -0.30 m, 181 test distances) replaces verdicts.gaps_m for this run only, with
+    scenario codes 20000 + 1000 x kind code + gap index so that noise realisations do not collide with the primary run.
+    Everything else (encounters, rates, clean phase rule, noise model, trials, evaluations, analysis rules) is unchanged.
+master_seed: 20260925
+selection_rule: >
+  Benchmarks: HuNavSim, SocNavBench, CrowdNav, CrowdNav++, iGibson Social Nav, SRPB (licences permit a shipped port and
+  their scoring code runs outside the simulator with exact fixture parity). Score types in E4: every score of these
+  benchmarks that reports a personal-space intrusion, a collision or a minimum distance to a person.
+verdicts:
+  generator: socnav_metrology.experiments.verdicts
+  kinds: [opposing, crossing, overtaking, stop, curved]
+  gaps_m: {start: -0.30, stop: 1.50, step: 0.05, count: 37}  # primary grid, not used in this run
+  grid: {start: -0.30, step: 0.01, count: 181, scenario_code_base: 20000, kind_stride: 1000}  # this run: -0.30 ... 1.50 m
+  gap_meaning: true minimum edge-to-edge clearance for two 0.30 m bodies (true minimum centre distance = 0.60 m + gap)
+  radius_m: 0.30
+  window_s: 8
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  intervals_ns: [400000000, 200000000, 100000000, 50000000, 40000000, 20000000, 10000000]
+  clean:
+    phase_ns: 0
+    phase_rule: closest_approach_mod_interval  # clean cases: the time grid samples the robot's closest approach
+    note: every rate samples the closest approach exactly (t = 4 s, or 5 s for the stop encounter), so clean cases isolate definitions from sampling
+  noisy:
+    sigma_m_per_axis: 0.05
+    process: iid
+    rates_hz: [2.5, 10, 100]
+    trials: {start: 0, stop_inclusive: 99}
+    phase: noise.phase_ns(scenario_code, trial) as in core-v1
+    noise_branch_code: 4
+    scenario_code: 10000 + 100 * kind_code + gap_index (kind codes opposing 1, crossing 2, overtaking 3, stop 4, curved 5)
+    entropy: [20260925, 4, scenario_code, trial_id, 1, agent_code]
+  counts: {clean: 6335, noisy: 271500, total: 277835}
+adapter_policies:
+  goal_policy: unreachable (episodes replay the whole recording and end by timeout or collision)
+  time_limit_s: recording (CrowdNav floor(duration); CrowdNav++ floor(duration - prediction horizon))
+  max_step: recording (iGibson N - 1 action steps)
+  derived_channels: >
+    CrowdNav commanded action = forward difference, pedestrian stored velocity = backward difference (0 at the first
+    sample); CrowdNav++ future positions from later samples at stride int(0.25 // h); SRPB velocities by central
+    differences, people heading = direction of motion, zero covariance. Each rule is part of the profile record.
+evaluations:
+  - {key: hunav_min, profile: "hunav.minimum_distance_to_people@35c2d81fc0e8:contract1", summary: native_min_clearance, verdict: value, construct: minimum clearance (edge to edge, sampled, clipped at 0)}
+  - {key: ref_segment, profile: "ref.min_segment@snm:v1", summary: value, verdict: value, construct: true minimum clearance between samples (reference)}
+  - {key: crowdnav_danger, profile: "crowdnav.danger_frequency@20d678085c06:contract1", summary: too_close, verdict: positive, construct: "discomfort (danger): swept edge distance < 0.2 m"}
+  - {key: crowdnav_collision, profile: "crowdnav.collision@20d678085c06:contract1", summary: collision, verdict: positive, construct: "collision: swept edge distance < 0"}
+  - {key: crowdnav_pp_intrusion, profile: "crowdnav_pp.intrusion_ratio@390773137be0:contract1", summary: intrusion_steps, verdict: positive, construct: "intrusion: centre distance to a person's future position < 0.6 m"}
+  - {key: crowdnav_pp_collision, profile: "crowdnav_pp.episode_outcome@390773137be0:contract1", summary: collision, verdict: "true", construct: "collision: sampled edge distance < 0"}
+  - {key: igibson_violation, profile: "igibson.personal_space_violation_steps@c1bc8e8a8d26:contract1", summary: violation_steps, verdict: positive, construct: "personal-space violation: centre distance < 0.5 m"}
+  - {key: igibson_collision, profile: "igibson.pedestrian_collision@c1bc8e8a8d26:contract1", summary: collision_step, verdict: not_null, construct: "collision: centre distance < 0.3 m (one-step lag)"}
+  - {key: srpb_violation, profile: "srpb.personal_space_intrusion@92db40f9a069:contract1", summary: violations_percent, verdict: positive, construct: "personal-space violation: asymmetric Gaussian > 0.5"}
+optional_evaluations_if_registered:
+  - {key: hunav_intimate, profile: "hunav.intimate_space_intrusions@35c2d81fc0e8:contract1", summary: percentage, verdict: positive, construct: "intimate zone: edge distance < 0.45 m"}
+  - {key: hunav_personal, profile: "hunav.personal_space_intrusions@35c2d81fc0e8:contract1", summary: percentage, verdict: positive, construct: "personal zone: edge distance in [0.45, 1.2) m"}
+  - {key: hunav_collision, profile: "hunav.robot_on_person_collision@35c2d81fc0e8:contract1", summary: count, verdict: positive, construct: "collision: edge distance < 0.02 m (robot at fault)"}
+  - {key: snb_closest, profile: "socnavbench.closest_pedestrian_distance@2724ea85ff22:contract1", summary: episode_min, verdict: value, construct: "closest pedestrian: centre distance (no radii), sampled"}
+optional_rule: >
+  An optional evaluation is included only if its profile is registered as faithful when E4 runs; its inclusion or
+  absence is recorded in the manifest. Summary names of optional evaluations are resolved from their profile records.
+verdicts_real:
+  id: E4-R
+  source: e2-v1 windows (39 windows, 14 recordings, THOR-MAGNI v1.1), recorded motion only (no added error)
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  radius_m_assumed: 0.30 for the robot and the person (the dataset does not document the robot footprint; labelled as an assumption)
+  evaluations: same as verdicts
+analysis:
+  clean: per evaluation, kind and rate, the gaps at which the verdict is reported and the largest such gap
+  noisy: per evaluation, kind, gap and rate, the share of trials with the verdict and its Clopper-Pearson 95% interval
+  disagreement: >
+    for each encounter, the intrusion verdicts (crowdnav_danger, crowdnav_pp_intrusion, igibson_violation,
+    srpb_violation, and hunav_intimate when registered) and collision verdicts (crowdnav_collision,
+    crowdnav_pp_collision, igibson_collision, and hunav_collision when registered) are compared; an encounter
+    disagrees when at least one but not all verdicts of a type are reported
+  real: per window and rate, the same verdicts and the number of windows whose intrusion verdicts disagree
+failures: unsupported/invalid results are counted and reported per evaluation; they are never replaced by a value

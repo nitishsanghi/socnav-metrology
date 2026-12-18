@@ -1,0 +1,97 @@
+{
+  "command": "scripts/run_e4.py --real --config experiments/core-v2-native-step.yaml --data-dir ../data/thor-magni/extracted_v1.1 --output results/core-v2/e4r-native-step --workers 24",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_min",
+    "ref_segment",
+    "crowdnav_danger",
+    "crowdnav_collision",
+    "crowdnav_pp_intrusion",
+    "crowdnav_pp_collision",
+    "igibson_violation",
+    "igibson_collision",
+    "srpb_violation",
+    "hunav_intimate",
+    "hunav_personal",
+    "hunav_collision",
+    "snb_closest"
+  ],
+  "optional_evaluations_skipped": [],
+  "outputs_sha256": {
+    "e4r_disagreement.csv": "85227f4f8af0eba97fe1d1693be04007f2390c94b92278ac6e447647bf0afce6",
+    "e4r_verdict_counts.csv": "feca9c70ffd96657ef61fafcea8a73816b3e7af303ea3609dc12e7c40df622b9",
+    "rows.csv.gz": "7c542b4c7e0f404f256eee3c055083b0eed1f7013aa6b880844d62bd82ce7c30"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2",
+  "protocol_sha256": "d9d34255d0d7d9c4d484bed7831ecc1ef96f2987f83f0dd1314dedc2d195eea9",
+  "rows": 273,
+  "runtime_s": 1.45,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T06:27:07Z",
+  "status_counts": {
+    "crowdnav_collision": {
+      "ok": 78,
+      "unsupported": 195
+    },
+    "crowdnav_danger": {
+      "ok": 78,
+      "unsupported": 195
+    },
+    "crowdnav_pp_collision": {
+      "ok": 234,
+      "unsupported": 39
+    },
+    "crowdnav_pp_intrusion": {
+      "ok": 234,
+      "unsupported": 39
+    },
+    "hunav_collision": {
+      "ok": 273
+    },
+    "hunav_intimate": {
+      "ok": 273
+    },
+    "hunav_min": {
+      "ok": 273
+    },
+    "hunav_personal": {
+      "ok": 273
+    },
+    "igibson_collision": {
+      "ok": 156,
+      "unsupported": 117
+    },
+    "igibson_violation": {
+      "ok": 156,
+      "unsupported": 117
+    },
+    "ref_segment": {
+      "ok": 273
+    },
+    "snb_closest": {
+      "ok": 273
+    },
+    "srpb_violation": {
+      "ok": 273
+    }
+  },
+  "summary": {
+    "intrusion_disagree_by_rate": {
+      "10.0": 6,
+      "100.0": 7,
+      "2.5": 6,
+      "20.0": 7,
+      "25.0": 7,
+      "5.0": 6,
+      "50.0": 7
+    },
+    "windows": 39
+  },
+  "task": "E4-R",
+  "workers": 24
+}

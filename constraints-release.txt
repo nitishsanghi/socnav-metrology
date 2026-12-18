@@ -1,0 +1,4 @@
+# Runtime environment of the fresh Python 3.11.16 wheel installation (evidence/release-clean-install-2026-10-02-py311.json)
+# Also verified on Python 3.12.3 with numpy 2.5.3 (evidence/release-clean-install-2026-10-02-py312.json).
+numpy==2.4.6
+PyYAML==6.0.3

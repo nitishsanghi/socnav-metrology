@@ -1,0 +1,72 @@
+{
+  "checks_passed": true,
+  "command": "scripts/reproduce_paper.py --config experiments/core-v1.yaml --stage e1-position --pilot --output results/core-v1/e1-position-pilot --workers 24",
+  "config": "experiments/core-v1.yaml",
+  "counts": {
+    "nominal": 4200,
+    "unique": 3500
+  },
+  "environment": {
+    "PyYAML": "6.0.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "failure_records": 0,
+  "finished_at_utc": "2026-12-16T05:51:43Z",
+  "master_seed": 20260925,
+  "outputs_sha256": {
+    "checks.json": "650b9e876db7db8aa0486d1689f0d182af734a77d0dc2b5b7dedebfe593365a2",
+    "failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "rows.csv.gz": "00d0aee33f226fb796788fd9650a18b10901ba5ac6efc498572f4f91510271fd",
+    "traces-native.json.gz": "db116c22a580c23f3820fb297dd11ad0cca3b3e98304b15b854f50d86f5a3633",
+    "traces.npz": "727d0d12daf70a97893b7b892ff605169ba33fb089d391243c6a2705599afbf9"
+  },
+  "package_version": "0.2.0a1",
+  "pilot": true,
+  "protocol": "core-v1",
+  "protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "rng": "numpy.Generator(PCG64(SeedSequence))",
+  "runtime_s": 0.49,
+  "schema_version": 1,
+  "stage": "e1-position",
+  "started_at_utc": "2026-12-16T05:51:42Z",
+  "status_counts": {
+    "hunav_min": {
+      "ok": 3500
+    },
+    "ref_jerk": {
+      "ok": 3500
+    },
+    "ref_min_sampled": {
+      "ok": 3500
+    },
+    "ref_min_segment": {
+      "ok": 3500
+    },
+    "ref_ratio": {
+      "ok": 3500
+    },
+    "snb_irreg": {
+      "ok": 3500
+    },
+    "snb_irreg_goal": {
+      "ok": 3500
+    },
+    "snb_jerk": {
+      "ok": 3500
+    },
+    "snb_ratio": {
+      "ok": 3500
+    },
+    "snb_ratio_goal": {
+      "ok": 3500
+    }
+  },
+  "traces_retained": 350,
+  "trial_ids": [
+    10000,
+    10009
+  ],
+  "workers": 24
+}

@@ -1,0 +1,12 @@
+stage,evaluation,input,status,unique_cases,nominal_cases
+e1x2,cnpp_socdist,observed,nonfinite_output,26401,32401
+e1x2,cnpp_socdist,observed,ok,3599,3599
+e1x2,cnpp_socdist,observed,unsupported,5000,6000
+e1x2,cnpp_socdist,clean,nonfinite_output,3000,3000
+e1x2,cnpp_socdist,clean,unsupported,500,500
+e1x2,crowdnav_minsep,observed,ok,35000,42000
+e1x2,crowdnav_minsep,clean,ok,3500,3500
+e1x2,hunav_social,observed,ok,35000,42000
+e1x2,hunav_social,clean,ok,3500,3500
+e1x2,igibson_psc,observed,ok,35000,42000
+e1x2,igibson_psc,clean,ok,3500,3500

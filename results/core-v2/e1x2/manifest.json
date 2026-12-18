@@ -1,0 +1,90 @@
+{
+  "base_protocol": "experiments/core-v1.yaml",
+  "base_protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "checks_passed": true,
+  "clean_status_counts": {
+    "cnpp_socdist": {
+      "nonfinite_output": 3000,
+      "unsupported": 500
+    },
+    "crowdnav_minsep": {
+      "ok": 3500
+    },
+    "hunav_social": {
+      "ok": 3500
+    },
+    "igibson_psc": {
+      "ok": 3500
+    }
+  },
+  "command": "scripts/run_e1x.py --config experiments/core-v2-e1x2.yaml --output results/core-v2/e1x2 --workers 24",
+  "config": "experiments/core-v2-e1x2.yaml",
+  "counts": {
+    "nominal": 42000,
+    "unique": 35000
+  },
+  "environment": {
+    "PyYAML": "6.0.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_social",
+    "crowdnav_minsep",
+    "cnpp_socdist",
+    "igibson_psc"
+  ],
+  "failure_records": 35000,
+  "finished_at_utc": "2026-12-16T06:28:49Z",
+  "master_seed": 20260925,
+  "outputs_sha256": {
+    "checks.json": "2e3762f450598c00c89874b129c1a4382b5c0a9ef04701d867a120a1be97bbd5",
+    "clean_values_by_rate.csv": "245a03fbe2050063da6efde8d3a0116fa40cd98274bc6ba72466d0c3c512ea25",
+    "evaluations.csv": "9cafc53e4bb2f86c9e1cf9fdfbe039f0061c5ba5c31fa8a0dedd8e0598078186",
+    "failure_accounting.csv": "2235cecb0a12c03e007d406a4bba3eaaea2e6b052f4cff6bd3366efc573243a7",
+    "failures.json": "ff9b1cc9a42ac4f8ba084081f9fe59d3ceede9aa0e2d5aa8495e8769d0da909b",
+    "observation_error_summary.csv": "fd737eff2b3500ee53255ce5394d0db9b77f15b97614bb75a9b499f1ee9ba251",
+    "rows.csv.gz": "6012635de84cf5db535b6162577f2a37392664b0e7511fe4d3b77d3b291f4bca",
+    "sampling_reference_error_summary.csv": "91200c2f7c86deca63cc1fdf1fbf1b08bbecaebbeca50945e1e306727ce70ce7",
+    "traces-native.json.gz": "3ee3b44576d7f554cc223de7b846d2a0865e3adaac79f8338d307952aad0588b",
+    "traces.npz": "4c55e79acd3e5aefa7177a6ab9416279dfcdf82efdca32fac302670fd5d250eb"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2-e1x2",
+  "protocol_sha256": "a770c9e27fba2737250e9a6c8433d9e63b2e00dcc9dde0f41fead893f8fc66da",
+  "rng": "numpy.Generator(PCG64(SeedSequence))",
+  "runtime_s": 31.16,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T06:28:15Z",
+  "status_counts": {
+    "cnpp_socdist": {
+      "nonfinite_output": 26401,
+      "ok": 3599,
+      "unsupported": 5000
+    },
+    "crowdnav_minsep": {
+      "ok": 35000
+    },
+    "hunav_social": {
+      "ok": 35000
+    },
+    "igibson_psc": {
+      "ok": 35000
+    }
+  },
+  "task": "E1-X2",
+  "trace_exempt_statuses": {
+    "cnpp_socdist": [
+      "unsupported",
+      "nonfinite_output"
+    ]
+  },
+  "traces_exempted": 34650,
+  "traces_retained": 350,
+  "trial_ids": [
+    0,
+    99
+  ],
+  "workers": 24
+}

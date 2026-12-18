@@ -1,0 +1,349 @@
+{
+  "command": "<artifact>/build/rerun-cr/scripts/run_e2.py --data-dir ../data/thor-magni/extracted_v1.1 --output results/e2-v1 --workers 24",
+  "days": 4,
+  "depends_on_core": false,
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "expected_rows": 245973,
+  "file_sha256": {
+    "120522_SC3A_R1": "255024cca1f5935d87fd5c779e855e6bc908fee87f606a91d182247d7f3ba5f1",
+    "120522_SC3B_R1": "605b2c9ed08ea343b725ae4fbf8bb596703672d1c624e8222598379f36e5a5a6",
+    "130522_SC3A_R1": "22ad898b267544d0a3a2e157b4d4ccc751d8fd1e07e76d114e3a5f20480f5047",
+    "130522_SC3A_R2": "1bb727cc123ca1ab19e2e4b3ae9603310a0ba30915e90ee57241471d1a8b5a0c",
+    "130522_SC3B_R1": "73d5f76a20615b22a9975f17bc19a2b6b2b76c6949e75cd9608c7ad49919b67c",
+    "130522_SC3B_R2": "6d83f61e2270a21b8f03e69342e93ab2cdb58caffe6bbadaf8e5cdd03f4a5598",
+    "170522_SC3A_R1": "c5ff49b3ea5f25f4b993cd6d693b206321247b1fc68ab95bff219e7c5e20e180",
+    "170522_SC3A_R2": "d21aaead867cea33f53618b887c7a13a7b77fa90aa58cc4f4eefc8c020169802",
+    "170522_SC3B_R1": "7633c143587dff89093b45ed48d718f8b28b073c3264662836918e9c82b5b77a",
+    "170522_SC3B_R2": "bdd745a18745a9d3627934e0f9e458097b71226aa9a4ad7f0f74a952baa56bb4",
+    "180522_SC3A_R1": "526e6ae2063badbdef4a5f914c77cf0032434e19e79ad0430b616596f680c284",
+    "180522_SC3A_R2": "298db2f960c04000a4623999dbb979d2fb104dc0840aecd8213098ddd8587d14",
+    "180522_SC3B_R1": "f088948161edcaa87af0b95d6ba6815bbc935e12d34f844dde3e6022b724a5ad",
+    "180522_SC3B_R2": "50087afd4764269c5f0f3e49de03e0206f3630ef23d5a5568617151d7bb88a74"
+  },
+  "outputs_sha256": {
+    "rows.csv.gz": "1f590290315fdf6c3ca5cddc47c0c6cf891896b6c2c7762a849d86ceafa61e2e",
+    "summary.csv": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "window_facts.csv": "2f1b5d1545086bb6c4594e02e177b4e68b33039de2899538ae838659cb83e0b2",
+    "window_summary.csv": "2a55147667712d4504b24a10c8485423cbe893bb9a4d655053361a0ad794033c"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "e2-v1",
+  "protocol_sha256": "d359a5ef4b753e83a5c10e303d0f21e20ebe583382430afdda626d876b9b0185",
+  "recordings": 14,
+  "rows": 245973,
+  "rows_reconcile": true,
+  "runtime_s": 12.5,
+  "schema_version": 1,
+  "selection_log_sha256": "2912752a6dc8c1732d1cc40c17f7ca392094ed2aa6e47375204318433f2998a3",
+  "started_at_utc": "2026-12-16T05:51:45Z",
+  "stationary_rule": "robot path < 0.1 m over the window (path ratios not meaningful)",
+  "status_counts": {
+    "ref_centre_sampled": {
+      "ok": 245973
+    },
+    "ref_centre_segment": {
+      "ok": 245973
+    },
+    "ref_jerk": {
+      "ok": 245973
+    },
+    "ref_ratio": {
+      "ok": 245973
+    },
+    "snb_irreg": {
+      "ok": 245973
+    },
+    "snb_jerk": {
+      "ok": 245973
+    },
+    "snb_ratio": {
+      "ok": 245973
+    }
+  },
+  "task": "E2",
+  "window_checks": {
+    "E2W-120522_SC3A_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-120522_SC3A_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-120522_SC3A_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-120522_SC3B_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-120522_SC3B_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3A_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3A_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3A_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3A_R2-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3A_R2-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3B_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3B_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3B_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3B_R2-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3B_R2-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-130522_SC3B_R2-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3A_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3A_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3A_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3A_R2-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3A_R2-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3A_R2-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3B_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3B_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3B_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3B_R2-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3B_R2-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-170522_SC3B_R2-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3A_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3A_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3A_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3A_R2-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3A_R2-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3B_R1-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3B_R1-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3B_R1-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3B_R2-1": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3B_R2-2": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    },
+    "E2W-180522_SC3B_R2-3": {
+      "consecutive_unique_frames": true,
+      "finite_human_xy": true,
+      "finite_robot_rotation": true,
+      "finite_robot_xy": true,
+      "time_step_exact": true
+    }
+  },
+  "window_checks_all_pass": true,
+  "window_duration_s": 8.0,
+  "windows": 39,
+  "windows_centre_not_minimum": 3,
+  "windows_robot_stationary": 4,
+  "workers": 24
+}

@@ -1,0 +1,71 @@
+{
+  "fixture_files_sha256": {
+    "fixtures/igibson_pedestrian_collision/golden.json": "453bd81afc44c59f130de2e373e5c2be4a96d1efd73bb7477d1966969a7adf72",
+    "fixtures/igibson_personal_space_violation_steps/golden.json": "abe6ba696923c06e756df727fe21523c693934069f8ce9fd86c1f14e660ceb3d",
+    "fixtures/igibson_psc/golden.json": "a32d12e4fb002f51b115de7d681b268923424a29231cbb9e01161217ad0eb7dc",
+    "fixtures/igibson_success/golden.json": "31cf87d155d4451278e586de5fea1991b17c9714fcde3eb442ad2c86c060609e"
+  },
+  "harness_files_sha256": {
+    "dev/upstream_harness/harness_common.py": "792adbc53f708830fe40a93262589f66c9b3fe2ee058f4c5eef550bd70dc7741",
+    "dev/upstream_harness/igibson/generate_igibson_fixtures.py": "4142686529cf375729bf48ce6e8511010987e9d3ab2c087bf4129528404d9cb1",
+    "dev/upstream_harness/igibson/igibson_standins.py": "dc3fa2e1d9cd171c2318efb9528ac0802def0b8b0bfbfdc4fc981067b5eca07d"
+  },
+  "parity_tests_run_before_this_record": false,
+  "policy": "Decision outputs (booleans, integer counts, step indices, None) must match exactly; PSC floats use atol=rtol=0 (IEEE-754 correctly rounded int/int and subtraction). Tolerances are not to be widened after a parity failure; a mismatch is investigated as a semantic difference.",
+  "port_file_sha256_at_record": {
+    "src/socnav_metrology/metrics/igibson.py": "4b4b269a75369e65facb0f9b759c5a0c3da5f4a5291a35c77013ee4a1161ab20"
+  },
+  "profiles": [
+    {
+      "file": "dev/upstream_harness/igibson/profile-drafts/igibson_pedestrian_collision.yaml",
+      "profile_id": "igibson.pedestrian_collision@c1bc8e8a8d26:contract1",
+      "sha256": "695413c38e6f09a3639d41fcb148c0dba39e42f5b04558b10c336870f7f31b0b",
+      "tolerances": {
+        "atol": 0.0,
+        "comparison": "exact equality of booleans, integers and None; floats compared with math.isclose(rel_tol=rtol, abs_tol=atol)",
+        "rationale": "decision outputs (booleans, integer counts, step indices); the port evaluates the same float64 per-pair expression np.linalg.norm(a - b) with the same strict '<' comparisons in the same step order, so boundary decisions agree bitwise; any mismatch is a semantic difference, not rounding",
+        "rtol": 0.0,
+        "upstream_dtype": "numpy.bool_ comparison; Python bool flag"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/igibson/profile-drafts/igibson_personal_space_violation_steps.yaml",
+      "profile_id": "igibson.personal_space_violation_steps@c1bc8e8a8d26:contract1",
+      "sha256": "0ee3a57509096c3e32479cf0ba368ccce92a664a498c0eb9363abdd0ab634b64",
+      "tolerances": {
+        "atol": 0.0,
+        "comparison": "exact equality of booleans, integers and None; floats compared with math.isclose(rel_tol=rtol, abs_tol=atol)",
+        "rationale": "decision outputs (booleans, integer counts, step indices); the port evaluates the same float64 per-pair expression np.linalg.norm(a - b) with the same strict '<' comparisons in the same step order, so boundary decisions agree bitwise; any mismatch is a semantic difference, not rounding",
+        "rtol": 0.0,
+        "upstream_dtype": "Python int counter; numpy.bool_ comparisons"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/igibson/profile-drafts/igibson_psc.yaml",
+      "profile_id": "igibson.psc@c1bc8e8a8d26:contract1",
+      "sha256": "03243c16b0fd33abd788c4f69ef0bd17ad4981cb8c99b5835fdf8afbf02ccd87",
+      "tolerances": {
+        "atol": 0.0,
+        "comparison": "exact equality of booleans, integers and None; floats compared with math.isclose(rel_tol=rtol, abs_tol=atol)",
+        "rationale": "psc = 1.0 - (int / int): two correctly rounded IEEE-754 binary64 operations on identical integers, no libm call; bitwise agreement is guaranteed, so no tolerance is granted",
+        "rtol": 0.0,
+        "upstream_dtype": "Python float"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/igibson/profile-drafts/igibson_success.yaml",
+      "profile_id": "igibson.success@c1bc8e8a8d26:contract1",
+      "sha256": "49688f2c408a2d518db6af05907a6c10d52180ae83622be225177bb9ca312495",
+      "tolerances": {
+        "atol": 0.0,
+        "comparison": "exact equality of booleans, integers and None; floats compared with math.isclose(rel_tol=rtol, abs_tol=atol)",
+        "rationale": "decision outputs (booleans, integer counts, step indices); the port evaluates the same float64 per-pair expression np.linalg.norm(a - b) with the same strict '<' comparisons in the same step order, so boundary decisions agree bitwise; any mismatch is a semantic difference, not rounding",
+        "rtol": 0.0,
+        "upstream_dtype": "numpy.bool_ / bool"
+      }
+    }
+  ],
+  "purpose": "Tolerances for the iGibson cvpr21 social-navigation profiles (draft) declared before any port-vs-fixture parity comparison was executed",
+  "recorded_at_utc": "2026-09-30T11:57:43Z",
+  "schema_version": 1
+}

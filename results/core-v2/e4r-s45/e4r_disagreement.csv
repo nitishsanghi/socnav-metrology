@@ -1,0 +1,8 @@
+rate_hz,intrusion_disagree,collision_disagree,n_windows
+2.5,11,0,36
+5.0,14,0,36
+10.0,16,0,36
+20.0,16,0,36
+25.0,16,0,36
+50.0,16,0,36
+100.0,16,0,36

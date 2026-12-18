@@ -1,0 +1,364 @@
+{
+  "scope": "Bounded common-fixture probe of selected functions; not a full Robot SF package execution, not simulator execution, not a conformance suite.",
+  "python": "3.12.3",
+  "numpy": "2.5.3",
+  "robot_sf_commit": "6797f6e562bfb7cfaa38f2a5535ef1c404f8447a",
+  "upstream_files": {
+    "CMU-TBD/SocNavBench@2724ea85ff22ca61a88ee95285dfc3fa056656c6:metrics/cost_functions.py": "c6cd33bab0c63f4d1a914585d84f0e25c1547fbc5127608162b9111f25e3fc90",
+    "robotics-upo/hunav_sim@35c2d81fc0e8166a3d124558fd718dd03e8a914c:hunav_evaluator/hunav_evaluator/hunav_metrics.py": "899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186"
+  },
+  "robot_sf_files": {
+    "robot_sf/benchmark/cross_benchmark_metrics.py": "abbdc3e1d096acabe934a08400a4ef058ba719141f960390f2bf263ae950d411",
+    "robot_sf/benchmark/metrics.py": "5f27302f1f542fe6ab941910dd4721250c84f76a95a3dde19d38f6c6b1e86b4b",
+    "third_party/socnavbench/metrics/cost_functions.py": "064821cfa0d0c0ff63e5b5f29145e71fa946dc7543cf3dfb4afe4f30d29d82df",
+    "configs/benchmarks/cross_benchmark_metric_mapping_v1.yaml": "e59af441e82e519eca678fccfc709db6fc7cb200682e17edb0bd65fefe9e415c"
+  },
+  "heavy_modules_loaded_after_robot_sf_import": [],
+  "vendored_import_note": "third_party/socnavbench/metrics/cost_functions.py imported with a stub trajectory.trajectory module (vendored module imports matplotlib); fixtures are plain numpy arrays so the stub classes are never instantiated.",
+  "path_fixtures": {
+    "detour": {
+      "inputs": {
+        "positions_xy": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "goal_xy": [
+          3,
+          1
+        ],
+        "heading_rad_for_upstream": [
+          0,
+          0,
+          0
+        ]
+      },
+      "upstream_socnavbench": {
+        "call_ratio": "path_length_ratio(np.array(positions_xy), goal_config=None)  # goal defaults to last point",
+        "path_length_ratio": 1.4142185623730952,
+        "call_ratio_with_goal": "path_length_ratio(np.array(positions_xy), goal_config=np.array(goal_xy))",
+        "path_length_ratio_with_goal": 1.4142185623730952,
+        "call_irregularity": "path_irregularity(np.column_stack([positions_xy, heading]), np.array([gx, gy, 0.0]))",
+        "path_irregularity": 1.3089969390075324
+      },
+      "robot_sf_cross_benchmark_wrapper": {
+        "call": "compute_cross_benchmark_metric_rows(EpisodeData(robot_pos=positions_xy, goal=goal_xy, dt=1.0, peds_pos=(T,0,2)))",
+        "row_socnavbench.path_length_ratio": {
+          "metric_id": "socnavbench.path_length_ratio",
+          "benchmark": "SocNavBench",
+          "external_metric": "path_length_ratio",
+          "status": "approximate",
+          "mapping_class": "approximate",
+          "value": 1.4142185623730952,
+          "units": "ratio",
+          "denominator": "straight_line_start_to_goal_distance_m",
+          "robot_sf_source": "socnavbench_path_length_ratio",
+          "evidence_tier": "trace-derived",
+          "semantic_notes": "Robot SF computes path length ratio as distance / displacement (>= 1.0; higher means less efficient). The vendored SocNavBench definition is the reciprocal: displacement / distance (<= 1.0; higher means more efficient). These are opposite in direction and must be reported with distinct suite-specific metric IDs; this row maps the Robot SF helper as an approximate correspondence only.",
+          "unavailable_reason": null
+        },
+        "path_irregularity_row_present": false,
+        "row_ids": [
+          "common.closest_pedestrian_distance_m",
+          "common.time_to_collision_min_s",
+          "common.traversal_time_s",
+          "hunavsim.human_behavior_cost",
+          "robot_sf.success_trace_predicate",
+          "socnavbench.path_length_ratio",
+          "socnavbench.personal_space_objective"
+        ]
+      },
+      "robot_sf_metrics_py_mirrors": {
+        "socnavbench_path_length_ratio": 1.4142185623730952,
+        "socnavbench_path_irregularity": 0.7854021274435351,
+        "note": "metrics.py functions; irregularity derives heading from position differences (no heading input channel)"
+      },
+      "robot_sf_vendored_socnavbench_copy": {
+        "call_ratio": "metrics.cost_functions.path_length_ratio(np.array(positions_xy), goal_config=np.array(goal_xy))",
+        "path_length_ratio": 0.7071042811953863,
+        "call_irregularity_xyh": "path_irregularity(np.column_stack([positions_xy, heading]), np.array([gx, gy, 0.0]))",
+        "path_irregularity_xyh": 0.8330440864342933
+      }
+    },
+    "straight_zero_heading": {
+      "inputs": {
+        "positions_xy": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "goal_xy": [
+          2,
+          0
+        ],
+        "heading_rad_for_upstream": [
+          0,
+          0,
+          0
+        ]
+      },
+      "upstream_socnavbench": {
+        "call_ratio": "path_length_ratio(np.array(positions_xy), goal_config=None)  # goal defaults to last point",
+        "path_length_ratio": 1.000005,
+        "call_ratio_with_goal": "path_length_ratio(np.array(positions_xy), goal_config=np.array(goal_xy))",
+        "path_length_ratio_with_goal": 1.000005,
+        "call_irregularity": "path_irregularity(np.column_stack([positions_xy, heading]), np.array([gx, gy, 0.0]))",
+        "path_irregularity": 1.0472022652420006
+      },
+      "robot_sf_cross_benchmark_wrapper": {
+        "call": "compute_cross_benchmark_metric_rows(EpisodeData(robot_pos=positions_xy, goal=goal_xy, dt=1.0, peds_pos=(T,0,2)))",
+        "row_socnavbench.path_length_ratio": {
+          "metric_id": "socnavbench.path_length_ratio",
+          "benchmark": "SocNavBench",
+          "external_metric": "path_length_ratio",
+          "status": "approximate",
+          "mapping_class": "approximate",
+          "value": 1.000005,
+          "units": "ratio",
+          "denominator": "straight_line_start_to_goal_distance_m",
+          "robot_sf_source": "socnavbench_path_length_ratio",
+          "evidence_tier": "trace-derived",
+          "semantic_notes": "Robot SF computes path length ratio as distance / displacement (>= 1.0; higher means less efficient). The vendored SocNavBench definition is the reciprocal: displacement / distance (<= 1.0; higher means more efficient). These are opposite in direction and must be reported with distinct suite-specific metric IDs; this row maps the Robot SF helper as an approximate correspondence only.",
+          "unavailable_reason": null
+        },
+        "path_irregularity_row_present": false,
+        "row_ids": [
+          "common.closest_pedestrian_distance_m",
+          "common.time_to_collision_min_s",
+          "common.traversal_time_s",
+          "hunavsim.human_behavior_cost",
+          "robot_sf.success_trace_predicate",
+          "socnavbench.path_length_ratio",
+          "socnavbench.personal_space_objective"
+        ]
+      },
+      "robot_sf_metrics_py_mirrors": {
+        "socnavbench_path_length_ratio": 1.000005,
+        "socnavbench_path_irregularity": 0.5236068229771731,
+        "note": "metrics.py functions; irregularity derives heading from position differences (no heading input channel)"
+      },
+      "robot_sf_vendored_socnavbench_copy": {
+        "call_ratio": "metrics.cost_functions.path_length_ratio(np.array(positions_xy), goal_config=np.array(goal_xy))",
+        "path_length_ratio": 0.9999950000249999,
+        "call_irregularity_xyh": "path_irregularity(np.column_stack([positions_xy, heading]), np.array([gx, gy, 0.0]))",
+        "path_irregularity_xyh": 0.7854102344264892
+      }
+    },
+    "straight_zero_heading_translated_y_plus_10": {
+      "inputs": {
+        "positions_xy": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "goal_xy": [
+          2,
+          10
+        ],
+        "heading_rad_for_upstream": [
+          0,
+          0,
+          0
+        ]
+      },
+      "upstream_socnavbench": {
+        "call_ratio": "path_length_ratio(np.array(positions_xy), goal_config=None)  # goal defaults to last point",
+        "path_length_ratio": 1.000005,
+        "call_ratio_with_goal": "path_length_ratio(np.array(positions_xy), goal_config=np.array(goal_xy))",
+        "path_length_ratio_with_goal": 1.000005,
+        "call_irregularity": "path_irregularity(np.column_stack([positions_xy, heading]), np.array([gx, gy, 0.0]))",
+        "path_irregularity": 1.5375734426315075
+      },
+      "robot_sf_cross_benchmark_wrapper": {
+        "call": "compute_cross_benchmark_metric_rows(EpisodeData(robot_pos=positions_xy, goal=goal_xy, dt=1.0, peds_pos=(T,0,2)))",
+        "row_socnavbench.path_length_ratio": {
+          "metric_id": "socnavbench.path_length_ratio",
+          "benchmark": "SocNavBench",
+          "external_metric": "path_length_ratio",
+          "status": "approximate",
+          "mapping_class": "approximate",
+          "value": 1.000005,
+          "units": "ratio",
+          "denominator": "straight_line_start_to_goal_distance_m",
+          "robot_sf_source": "socnavbench_path_length_ratio",
+          "evidence_tier": "trace-derived",
+          "semantic_notes": "Robot SF computes path length ratio as distance / displacement (>= 1.0; higher means less efficient). The vendored SocNavBench definition is the reciprocal: displacement / distance (<= 1.0; higher means more efficient). These are opposite in direction and must be reported with distinct suite-specific metric IDs; this row maps the Robot SF helper as an approximate correspondence only.",
+          "unavailable_reason": null
+        },
+        "path_irregularity_row_present": false,
+        "row_ids": [
+          "common.closest_pedestrian_distance_m",
+          "common.time_to_collision_min_s",
+          "common.traversal_time_s",
+          "hunavsim.human_behavior_cost",
+          "robot_sf.success_trace_predicate",
+          "socnavbench.path_length_ratio",
+          "socnavbench.personal_space_objective"
+        ]
+      },
+      "robot_sf_metrics_py_mirrors": {
+        "socnavbench_path_length_ratio": 1.000005,
+        "socnavbench_path_irregularity": 0.5236068229771731,
+        "note": "metrics.py functions; irregularity derives heading from position differences (no heading input channel)"
+      },
+      "robot_sf_vendored_socnavbench_copy": {
+        "call_ratio": "metrics.cost_functions.path_length_ratio(np.array(positions_xy), goal_config=np.array(goal_xy))",
+        "path_length_ratio": 0.9999950000249999,
+        "call_irregularity_xyh": "path_irregularity(np.column_stack([positions_xy, heading]), np.array([gx, gy, 0.0]))",
+        "path_irregularity_xyh": 0.7854102344264892
+      }
+    }
+  },
+  "upstream_reference_checks": {
+    "detour_upstream_ratio_expected_(2*sqrt2+1e-5)/2": 1.4142185623730952,
+    "detour_upstream_ratio_observed": 1.4142185623730952,
+    "straight_upstream_irregularity_expected_1.047202": 1.047202,
+    "straight_upstream_irregularity_observed": 1.0472022652420006
+  },
+  "closest_distance_fixture": [
+    {
+      "inputs": {
+        "robot_xy": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ]
+        ],
+        "static_ped_xy": [
+          1.0,
+          0.5
+        ],
+        "robot_radius": 1.0,
+        "ped_radius": 0.4
+      },
+      "robot_sf_wrapper_row_common.closest_pedestrian_distance_m": {
+        "metric_id": "common.closest_pedestrian_distance_m",
+        "benchmark": "Common social-navigation",
+        "external_metric": "distance_to_closest_pedestrian",
+        "status": "available",
+        "mapping_class": "exact",
+        "value": 0.5,
+        "units": "meters",
+        "denominator": "minimum_over_episode",
+        "robot_sf_source": "distance_to_human_min",
+        "evidence_tier": "trace-derived",
+        "semantic_notes": "Uses Robot SF center-to-center robot-pedestrian distance. Surface clearance metrics remain separate because footprint conventions differ across benchmarks.",
+        "unavailable_reason": null
+      },
+      "upstream_hunav_minimum_distance_to_people": 0.0
+    },
+    {
+      "inputs": {
+        "robot_xy": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ]
+        ],
+        "static_ped_xy": [
+          1.0,
+          1.0
+        ],
+        "robot_radius": 0.3,
+        "ped_radius": 0.3
+      },
+      "robot_sf_wrapper_row_common.closest_pedestrian_distance_m": {
+        "metric_id": "common.closest_pedestrian_distance_m",
+        "benchmark": "Common social-navigation",
+        "external_metric": "distance_to_closest_pedestrian",
+        "status": "available",
+        "mapping_class": "exact",
+        "value": 1.0,
+        "units": "meters",
+        "denominator": "minimum_over_episode",
+        "robot_sf_source": "distance_to_human_min",
+        "evidence_tier": "trace-derived",
+        "semantic_notes": "Uses Robot SF center-to-center robot-pedestrian distance. Surface clearance metrics remain separate because footprint conventions differ across benchmarks.",
+        "unavailable_reason": null
+      },
+      "upstream_hunav_minimum_distance_to_people": 0.39999999999999997
+    },
+    {
+      "inputs": {
+        "robot_xy": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ]
+        ],
+        "static_ped_xy": [
+          1.0,
+          1.0
+        ],
+        "robot_radius": 0.0,
+        "ped_radius": 0.0
+      },
+      "robot_sf_wrapper_row_common.closest_pedestrian_distance_m": {
+        "metric_id": "common.closest_pedestrian_distance_m",
+        "benchmark": "Common social-navigation",
+        "external_metric": "distance_to_closest_pedestrian",
+        "status": "available",
+        "mapping_class": "exact",
+        "value": 1.0,
+        "units": "meters",
+        "denominator": "minimum_over_episode",
+        "robot_sf_source": "distance_to_human_min",
+        "evidence_tier": "trace-derived",
+        "semantic_notes": "Uses Robot SF center-to-center robot-pedestrian distance. Surface clearance metrics remain separate because footprint conventions differ across benchmarks.",
+        "unavailable_reason": null
+      },
+      "upstream_hunav_minimum_distance_to_people": 1.0
+    }
+  ]
+}

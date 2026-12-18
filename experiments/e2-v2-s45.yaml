@@ -1,0 +1,150 @@
+schema_version: 1
+protocol_id: e2-v2-s45
+title: E2 and E4-R on THÖR-MAGNI Scenarios 4 and 5 (declared secondary extension of e2-v1 and core-v2 verdicts_real)
+status: frozen
+declared_before: >
+  any Scenario 4 or Scenario 5 window selection, candidate detection, robot-person distance, coverage statistic, metric
+  value or verdict was computed. Only the 16 header rows of the 12 Scenario 4/5 CSVs (FILE_ID, N_FRAMES_QTM, body names,
+  roles, marker counts, marker names, units) and the dataset documentation (docs/tutorials.md) were read before writing
+  this file; no position, time or rotation cell was read.
+declared_after: >
+  the Scenario 3 results (e2-v1, core-v2 E4-R) had been computed and seen. This is a secondary extension; it does not change any existing protocol, result or number.
+parents:
+  gate: dev/e2/thor_magni_gate.py and research/e2-gate-report.md (Scenario 3 gate, rules e2-gate-rules-v1)
+  e2: experiments/e2-v1.yaml
+  e4r: experiments/core-v2.yaml verdicts_real
+reporting_commitment: >
+  Scenario 4/5 results are analysed and reported separately from Scenario 3, whatever they show. The Scenario 3 numbers
+  (39 windows) are not changed, re-weighted or replaced. A pooled Scenario 3+4+5 summary is not part of this protocol; if
+  one is ever added it must be labelled secondary and kept apart from both per-scenario-set results. If the gate below
+  fails, the no-go is recorded and nothing further is run.
+purpose: >
+  Repeat the recorded-motion sensitivity check (E2) and the recorded-window verdict comparison (E4-R) on two further
+  scenarios of the same dataset, recorded on a different day with a different robot configuration (DARKO carrying the
+  ARMoD, a small NAO humanoid), to see whether the Scenario 3 observations recur. Same framing as e2-v1: a sensitivity
+  check under injected error and explicit decimation, not tracker calibration or physical truth.
+
+data:
+  dataset: THÖR-MAGNI v1.1, Zenodo 10.5281/zenodo.10554472, THOR_MAGNI.zip (the same archive as e2-v1)
+  archive_md5: b24a07481db6530afb8ecc4d62f7ee15
+  archive_sha256: 1abe31ab4f9b30c2378b936a56e94141a12d130db13094674c54540a3c96ccef
+  licence: CC BY 4.0 (attribution required; cite the dataset DOI and the THÖR-MAGNI paper)
+  members: THOR_MAGNI/CSVs_Scenarios/Scenario_4/*.csv (8 files) and THOR_MAGNI/CSVs_Scenarios/Scenario_5/*.csv (4 files)
+  extraction: into <data-dir>/extracted_v1.1/ (outside the repository); CRC-32 verified on read and SHA-256 recorded per file by the gate
+  redistribution: raw data are not included in the artifact
+
+gate:
+  script: dev/e2/thor_magni_gate_s45.py (reuses the Scenario 3 gate functions for candidate detection, Q0-Q4, body statistics and decimation unchanged)
+  outputs: [research/e2-gate-report-s45.md, evidence/e2-gate-assessment-s45.json, evidence/e2-gate-selection-log-s45.csv]
+  unchanged_from_scenario_3:
+    representation: QTM rigid-body centroid X/Y (mm / 1000 -> m) for robot and humans; no marker averaging, no substitution, no filling
+    loader: pandas.read_csv, "N/A" and empty -> NaN; no resampling, smoothing, interpolation, gap filling or de-duplication; thor-magni-tools not used
+    centre_distance: hypot of robot and helmet centroid (x, y) differences on native frames where all four are finite
+    candidate: d_i <= 3.0 m; strict minimum over the preceding 1.0 s and non-strict over the following 1.0 s (ties to the earliest frame); at least one finite neighbour on each side
+    window: frames i-400..i+400 (8 s, 801 samples, both endpoints)
+    quality_rules: Q0 context 4 s each side; Q1 801 consecutive frames at exactly 0.01 s; Q2 robot and focal-human x, y finite at all 801 samples; Q3 no 3-D intersample centroid rate > 5 m/s; Q4 no finite labelled marker > 1.0 m from its body centroid
+    order: per recording, candidates sorted by (frame of minimum, helmet number)
+    non_overlap: an eligible candidate is dropped if its window shares any sample with an already selected window of the same recording (any person); the earlier window wins; failing candidates never block
+    window_id: E2W-<FILE_ID>-<k>
+    loader_checks: header units (Time s, QTM_MARKER mm, QTM_CENTROID mm); z-up plausibility (robot centroid z median 0.2-1.5 m, helmet 1.2-2.2 m); Time = Frame x 0.01 s; centroid vs marker mean median <= 25 mm; duplicated Frame rows handled by Q1
+    conditions: 1 archive/files/checksums/raw loading; 2 ids/units/frame/timestamps/reference points; 3 window and recording counts; 4 in-window quality; 5 exact decimation; 6 footprint transform (applies -> centre distance only); 7 dependence reportable
+  adaptations:
+    - id: S45-1
+      what: file set and FILE_ID pattern
+      rule: "Scenario 4: ^(\\d{6})_SC4([AB])_R(\\d)$ (8 files); Scenario 5: ^(\\d{6})_SC5_R(\\d)$ (4 files); Scenario 5 has no condition letter and is labelled condition 'S5'"
+      reason: the new scenarios have different file names; condition 1 expects 12 CSVs instead of 16
+    - id: S45-2
+      what: robot identification
+      rule: >
+        exactly one body whose header BODY_ROLES entry matches ^Differential-Autonomous HRI (Verbal\*|Multimodal)$ and whose
+        BODY_NAMES entry is DARKO_Robot. Cross-check (not a selection input): SC4A files carry 'Verbal*' and SC4B files
+        'Multimodal' (docs: condition A speech only, condition B speech, gestures and gaze); the Scenario 5 role is recorded.
+      reason: >
+        the Scenario 4/5 headers label the robot 'Differential-Autonomous HRI Verbal*' (SC4A) or 'Differential-Autonomous
+        HRI Multimodal' (SC4B, SC5), not '(Differential|Omnidirectional)-Teleoperated' as in Scenario 3. The header says
+        'Autonomous' while the docs call the platform teleoperated (S4) and the ARMoD remotely controlled (S5); this is
+        recorded, not resolved, and does not affect centre distance.
+    - id: S45-3
+      what: robot reference point
+      rule: >
+        DARKO_Robot 7-marker rigid-body centroid, as in Scenario 3. The ARMoD (NAO) has no rigid body and no markers of
+        its own in any Scenario 4/5 header (bodies are DARKO_Robot and Helmet_k only), so it is not used. Because the
+        rigid body could have been redefined between the May (S3) and September (S4/S5) sessions, the condition-2 checks
+        (centroid equals marker mean, z plausibility) are re-run on these files and the clean-frame marker radius is reported.
+      reason: verify the robot point on the new files instead of assuming it from Scenario 3
+    - id: S45-4
+      what: eligible humans
+      rule: unchanged (bodies with roles ^(Visitors|Carrier)- on Helmet_ bodies; every such person is eligible, whatever the role)
+      reason: >
+        Scenario 3 used every tracked person; restricting to the 'Visitors-Alone HRI' participant would be a new rule.
+        The roles seen in the headers are 'Visitors-Alone HRI', 'Visitors-Alone' and 'Visitors-Group 2' (the docs say all
+        Scenario 4 participants are 'Visitors-Alone HRI', but four Scenario 4 headers label two helmets 'Visitors-Group 2';
+        header roles are used and the difference is disclosed). The focal role is logged per window.
+    - id: S45-5
+      what: cap per recording
+      rule: at most 3 selected windows per recording, applied in the selection itself (cap flag S2_recording_cap_3_reached)
+      reason: >
+        Scenario 3 selected up to 4 per recording at the gate and e2-v1 then kept the chronologically first three. Because
+        cap-excluded candidates never block later ones, the first three windows selected under a cap of 4 are exactly the
+        windows selected under a cap of 3, so this is the same rule applied in one step. The number of windows a cap of 4
+        would have added is reported for comparison with the Scenario 3 gate.
+    - id: S45-6
+      what: condition 3 threshold
+      rule: at least 20 non-overlapping windows from at least 5 recordings, Scenario 4 and 5 counted together, after the cap of 3
+      reason: same thresholds as Scenario 3, applied to the analysed (capped) set, which is the stricter reading
+    - id: S45-7
+      what: dependence
+      rule: recording-cluster bootstrap as in e2-v1; day-level clustering is not possible
+      reason: >
+        all 12 Scenario 4/5 recordings are from one day (300922, from the FILE_IDs) and the same helmet IDs recur across
+        recordings, so participants very likely repeat across all windows. This is disclosed; recording-level intervals
+        understate between-person uncertainty.
+  derivative_guard: informational only, as in Scenario 3
+
+windows:
+  source: all windows selected by the S45 gate (cap 3 per recording); no further cap
+  order: window_index = 1..N in (FILE_ID, time of minimum) order; Scenario 4 files sort before Scenario 5 files
+  expected_windows: the number recorded in evidence/e2-gate-assessment-s45.json (asserted by the runners)
+  window: frames i-400..i+400 around the gate's local minimum (801 samples, 8 s, both endpoints)
+
+e2:
+  same_as: e2-v1 channels, sampling, injected_error, evaluations, excluded_evaluations, derivative_branch, error_targets and analysis
+  channels:
+    robot_xy: DARKO_Robot rigid-body centroid X/Y (mm / 1000 -> m), raw values
+    human_xy: focal Helmet_k rigid-body centroid X/Y (head reference), raw values
+    robot_yaw: atan2(R1, R0) of the DARKO_Robot rotation matrix; used only as the required, unused heading column of SocNavBench path_irregularity
+    timestamps: t_ns = Frame * 10,000,000
+    radius: none (footprint transform unjustified; clearance profiles excluded)
+    goal: none recorded; endpoint goal policy only
+  sampling: {rates_hz: [2.5, 5, 10, 20, 25, 50, 100], decimation: "samples 0, s, 2s, ... with s = 100 / rate", phase: fixed at the window start}
+  injected_error:
+    branch_code: 1
+    sigma_m_per_axis: [0.0, 0.02, 0.05, 0.10]
+    processes: [iid, exp_tau0.2, exp_tau1]
+    generator: socnav_metrology.experiments.noise.unit_process on the 801-sample 100 Hz base grid (as e2-v1)
+    seed_entropy: "[20260925, 1, 4000 + window_index, realization, process_code, agent_code]"
+    seed_change_reason: >
+      e2-v1 uses 3000 + window_index; 4000 gives the Scenario 4/5 windows their own error realisations instead of
+      reusing those of Scenario 3 windows 1..N, so the two analyses are independent replicates
+    realizations_per_window: 100
+  evaluations: exactly the seven e2-v1 evaluations (snb_jerk, ref_jerk, snb_ratio, ref_ratio, snb_irreg, ref_centre_sampled, ref_centre_segment), read from experiments/e2-v1.yaml at run time
+  analysis:
+    primary: all S4/S5 windows together, summarised exactly as e2-v1 (per-window bias and RMSE; across-window mean, q05, q50, q95; median decimation difference)
+    intervals: 2000 recording-cluster bootstrap resamples of the across-window mean bias; seed entropy [20260925, 90, 1, 4000]
+    secondary: the same summaries for Scenario 4 and Scenario 5 windows separately (descriptive; few clusters, especially Scenario 5)
+    headline_quantities: >
+      the quantities of the paper's E2 sentence: median SocNavBench jerk of the recorded windows at 2.5 and 100 Hz
+      (snb_jerk, sigma 0, median_recorded_value) and the mean change in ref_centre_sampled with 0.05 m iid error at 2.5 and
+      100 Hz with its recording-level interval
+  outputs: "results/e2-v2-s45/{rows.csv.gz, window_summary.csv, window_facts.csv, summary.csv, summary_s4.csv, summary_s5.csv, manifest.json}"
+
+e4r:
+  same_as: core-v2 verdicts_real
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  radius_m_assumed: 0.30 for the robot and the person (the robot footprint and the ARMoD's extent are not documented; labelled as an assumption)
+  evaluations: core-v2 evaluations plus the optional evaluations registered as faithful, read from experiments/core-v2.yaml at run time (as scripts/run_e4.py --real)
+  analysis: per window and rate, the same verdicts; per evaluation and rate, the number of windows reporting the verdict; the number of windows whose intrusion verdicts disagree and whose collision verdicts disagree (core-v2 rule)
+  headline_quantities: verdict window counts at 10 Hz and the intrusion disagreement count at 10 Hz, as for Scenario 3
+  outputs: "results/core-v2/e4r-s45/{rows.csv.gz, e4r_verdict_counts.csv, e4r_disagreement.csv, manifest.json}"
+
+determinism: one of the two runs is repeated into a scratch directory and its outputs compared byte for byte (manifests excluded)

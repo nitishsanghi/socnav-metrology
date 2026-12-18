@@ -1,0 +1,141 @@
+# DRAFT profile (not installed in src/socnav_metrology/profiles): CrowdNav++ social distance during intrusions.
+schema_version: 1
+id: crowdnav_pp.social_distance_during_intrusions@390773137be0:contract1
+family: proximity
+implementation: socnav_metrology.metrics.crowdnav_pp:social_distance_during_intrusions
+adapter: null  # draft: no Episode adapter yet (see data_model_gaps)
+conformance_status: draft
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/Shuijing725/CrowdNav_Prediction_AttnGraph
+  commit: 390773137be04ed14e27620dc5fd7c5e1a5b1f62
+  path: crowd_sim/envs/crowd_sim_var_num.py
+  function: CrowdSimVarNum.calc_reward (min_danger_dist = np.amin of flagged centre distances) and evaluate() min_dist
+  helper_functions: [CrowdSimVarNum.calc_human_future_traj (152-228), rl/evaluation.evaluate lines 99 and 154]
+  lines: [465, 561]
+  sha256: 6ce1e2545f287e0a81b3fce91c05e1e16eeefe2441da9f3497ac5520611a737a
+  licence: MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)
+caller_and_reporting_layer:
+  caller: evaluate() appends Danger.min_dist of every Danger step to one list shared by all episodes (line 99)
+  aggregation: np.mean(min_dist) pooled over all Danger steps of all episodes, not a mean of episode means (line 154); NaN with a RuntimeWarning when no step intrudes
+  reporting: 'average minimal distance during intrusions: {:.2f}'
+port:
+  revision: contract1-r1
+  package_version: 0.1.0a1
+  entry_point: socnav_metrology.metrics.crowdnav_pp:simulate_episode (strict=True) then social_distance_during_intrusions
+required_channels: [xy_m, radius_m, goal_xy_m, person_xy_m, person_radius_m]
+requirements:
+  robot_channels: [xy_m, goal_xy_m]
+  robot_radius: true
+  human_channels: [xy_m, radius_m]
+  humans: zero or more complete tracks on the robot's sampling grid (sample j at j*time_step); person tracks may be longer than the robot track
+  time_grid: uniform; time_step = step_ns / 1e9 is the simulator time_step
+  future_samples: every non-terminal robot sample j needs person samples j + i*pred_interval for i = 1..predict_steps
+  termination: a Timeout, Collision or ReachGoal step must occur within the robot recording
+parameters:
+  time_limit_s: {default: 50, meaning: "Timeout when accumulated global_time >= time_limit - 1"}
+  humans_config_radius_m: {default: 0.3, meaning: "config.humans.radius; intrusion threshold = robot radius + this value (per-person radius_m is used only for collision and visibility)"}
+  predict_steps: {default: 5}
+  pred_timestep_s: {default: 0.25, meaning: "config.data.pred_timestep; pred_interval = int(pred_timestep // time_step) (Python float floor division)"}
+  sensor_range_m: {default: 5.0, meaning: "edge-to-edge; people beyond it are invisible and their future centres become (15, 15)"}
+  robot_fov_factor: {default: 2.0, allowed: [2.0], meaning: "config.robot.FOV in multiples of pi; only the full circle is supported"}
+  kinematics: {default: holonomic, allowed: [holonomic, unicycle], meaning: "goal radius = robot radius (holonomic) or 0.6 m (unicycle)"}
+channel_semantics:
+  xy_m: robot and person centre positions in metres (float64); robot sample j is the state scored at evaluation step j+1 (before that step's action)
+  radius_m: constant circular footprints; the robot radius enters collision, goal (holonomic) and the intrusion threshold
+  goal_xy_m: the robot goal (robot.gx, robot.gy)
+  timestamps_ns: define time_step; global_time itself is accumulated as 0 + time_step + time_step + ... (not j*time_step)
+data_model_gaps:
+  - people tracks must extend predict_steps*pred_interval samples beyond the last non-terminal robot sample; current adapters require identical robot and person timestamp arrays
+  - time_limit, kinematics (goal radius), config humans radius, pred_timestep and sensor range are episode-level simulator parameters, not channels
+  - upstream's ground-truth future is a lookahead simulation of each person's policy that ignores later goal changes; the recorded future is used instead
+  - people appearing or disappearing (config.sim.human_num_range > 0) are not representable with complete tracks
+semantics:
+  quantity: per Danger step, the smallest flagged centre distance between the robot's current centre and people's future centres; not an edge gap
+  values: in [0, robot radius + config humans radius)
+native_output:
+  kind: record
+  fields: {per_intrusion_min_centre_distance_m: "list[numpy.float64]", mean_m: "numpy.float64 (NaN when empty)"}
+  units: m
+supported_domain:
+  positions: finite float64 centres with the robot farther than robot radius + config humans radius from the (15, 15) placeholder whenever a person is invisible
+  radii: finite, non-negative, constant per track
+  pred_interval: ">= 1 (time_step <= pred_timestep)"
+  robot_fov_factor: 2.0
+  future_windows: complete for every non-terminal step (the terminal step's window cannot affect any output and may be incomplete)
+  people: zero or more (upstream handles an empty set)
+outside_domain_behavior:
+  pred_interval_zero: upstream raises ValueError (slice step cannot be zero) in calc_human_future_traj; release raises CrowdNavPPDomainError(pred_interval_zero)
+  no_terminal_event: upstream keeps stepping past the recording (replay RecordingExhausted); release raises no_terminal_event
+  future_window_exhausted: upstream never runs out (lookahead); with missing recorded samples the harness returns NaN rows that never flag; release strict mode raises future_window_exhausted, strict=False reproduces the NaN-row result
+  invisible_sentinel_within_threshold: upstream counts the (15, 15) placeholder as a person position; release strict mode raises, strict=False reproduces the phantom intrusions
+  nonfinite_input: upstream treats NaN people as invisible and never colliding; release strict mode raises nonfinite_input, strict=False reproduces
+tolerances:
+  atol: 1e-12
+  rtol: 1e-12
+  discrete_fields: exact
+  upstream_dtype: numpy.float64
+  rationale: the port repeats the subtraction, np.linalg.norm(axis=-1) (square, add, sqrt) and np.amin/np.mean calls; bitwise agreement is expected and 1e-12 only guards against platform sqrt/summation differences; list lengths and NaN positions must match exactly
+fixtures:
+  - crowdnav_pp_social_distance_during_intrusions__p01_2p5hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p02_2p5hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p03_2p5hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p04_2p5hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p05_2p5hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p02_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p03_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p04_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p05_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p02_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p03_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p04_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p05_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01_100hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p04_100hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p05_100hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01geom_sep040cm_2p5hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01geom_sep040cm_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01geom_sep040cm_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01geom_sep040cm_100hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01geom_sep060cm_4hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__p01geom_sep060cm_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__approach_intrusions_then_timeout__v1
+  - crowdnav_pp_social_distance_during_intrusions__stop_straddle_below_1e9__v1
+  - crowdnav_pp_social_distance_during_intrusions__stop_straddle_below_1ulp__v1
+  - crowdnav_pp_social_distance_during_intrusions__stop_straddle_at__v1
+  - crowdnav_pp_social_distance_during_intrusions__stop_straddle_above_1ulp__v1
+  - crowdnav_pp_social_distance_during_intrusions__stop_straddle_above_1e9__v1
+  - crowdnav_pp_social_distance_during_intrusions__config_radius_vs_person_radius__v1
+  - crowdnav_pp_social_distance_during_intrusions__randomized_radius_collision__v1
+  - crowdnav_pp_social_distance_during_intrusions__precedence_collision_over_goal__v1
+  - crowdnav_pp_social_distance_during_intrusions__precedence_timeout_over_collision__v1
+  - crowdnav_pp_social_distance_during_intrusions__start_within_goal__v1
+  - crowdnav_pp_social_distance_during_intrusions__accumulated_time_timeout_10hz__v1
+  - crowdnav_pp_social_distance_during_intrusions__multi_person_crossing_behind__v1
+  - crowdnav_pp_social_distance_during_intrusions__fast_person_outside_sensor_range__v1
+  - crowdnav_pp_social_distance_during_intrusions__goal_radius_holonomic__v1
+  - crowdnav_pp_social_distance_during_intrusions__goal_radius_unicycle__v1
+  - crowdnav_pp_social_distance_during_intrusions__future_window_full__v1
+  - crowdnav_pp_social_distance_during_intrusions__future_window_terminal_only_short__v1
+  - crowdnav_pp_social_distance_during_intrusions__phantom_reset_increment__v1
+  - crowdnav_pp_social_distance_during_intrusions__no_humans__v1
+  - crowdnav_pp_social_distance_during_intrusions__aggregate_five_episodes__v1
+fixture_files:
+  - fixtures/crowdnav_pp_social_distance_during_intrusions/golden.json
+documented_outside_domain_fixtures:
+  - crowdnav_pp_social_distance_during_intrusions__p01_2p5hz_default_pred_timestep__v1
+  - crowdnav_pp_social_distance_during_intrusions__future_window_short_nonterminal__v1
+  - crowdnav_pp_social_distance_during_intrusions__same_span_recording__v1
+  - crowdnav_pp_social_distance_during_intrusions__invisible_sentinel_phantom__v1
+  - crowdnav_pp_social_distance_during_intrusions__no_terminal_event_in_recording__v1
+  - crowdnav_pp_social_distance_during_intrusions__nonfinite_person_position__v1
+known_limits:
+  - Scores the state before each action on the recording's own grid; motion between samples is not considered.
+  - The intrusion test uses recorded future positions as the ground-truth future; upstream simulates it by a policy lookahead that ignores goal changes inside the window.
+  - Off the native 0.25 s grid the future horizon is predict_steps * pred_interval * time_step (1.0 s at 10 Hz, 1.2 s at 100 Hz with the default pred_timestep).
+conformance:
+  status_basis: pending; parity evidence is produced by tests/test_crowdnav_pp_conformance.py
+  scope: executed AST-extracted upstream methods inside a replay environment plus the unmodified evaluate(); not a full simulator run
+  tolerance_predeclaration: evidence/crowdnav_pp-tolerance-predeclaration.json

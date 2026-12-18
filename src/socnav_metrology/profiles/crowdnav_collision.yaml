@@ -1,0 +1,301 @@
+schema_version: 1
+id: crowdnav.collision@20d678085c06:contract1
+family: safety_event
+implementation: socnav_metrology.metrics.crowdnav:collision_native
+episode_function: socnav_metrology.metrics.crowdnav:simulate_episode
+adapter: socnav_metrology.adapters_ext:crowdnav_collision
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/vita-epfl/CrowdNav
+  commit: 20d678085c06831e658a65b9e20c8bb6f6ecdc10
+  path: crowd_sim/envs/crowd_sim.py
+  function: CrowdSim.step
+  lines:
+  - 317
+  - 420
+  metric_lines:
+    collision_detection:
+    - 331
+    - 351
+    goal_check:
+    - 364
+    - 366
+    outcome_precedence:
+    - 368
+    - 389
+    global_time_increment:
+    - 403
+    - 403
+  helper_functions:
+  - point_to_segment_dist (crowd_sim/envs/utils/utils.py 4-26)
+  - Agent.compute_position (crowd_sim/envs/utils/agent.py 110-120)
+  - Agent.step (crowd_sim/envs/utils/agent.py 122-135)
+  sha256: 35ff844ba2f225fa81c64e3ae0840fb3766e795c232e387a51237315bc6ca144
+  helper_sha256:
+    crowd_sim/envs/utils/utils.py: fbee6ffc321abbfed833d906b8c5e40a9f4d829f993edcb0ed1e6f9cb8ee7d77
+    crowd_sim/envs/utils/agent.py: 37b90dc5d5c8ad526ddda847f5bcd07ede4cc67a29831cb31fe5db7a4c69f314
+  reporting:
+    path: crowd_nav/utils/explorer.py
+    function: Explorer.run_k_episodes (+ module-level average)
+    lines:
+    - 21
+    - 90
+    average_lines:
+    - 128
+    - 132
+    sha256: 0d16c42e164b72a266ddbc1cb8fcfe8e543ab8d909592728329c2696fc38d4a7
+  defaults:
+    path: crowd_nav/configs/env.config
+    sha256: 05f69dccb55fec4b776c97c7cd367840e12ac3d6259313ce4f84c50950670f0c
+  licence: MIT (repository LICENSE, Copyright (c) 2018 VITA lab at EPFL)
+caller_and_reporting_layer:
+  caller: crowd_nav/test.py main() -> Explorer(env, robot, device, gamma=0.9).run_k_episodes(env.case_size[phase],
+    phase, print_failure=True) (inspected, not executed)
+  episode_loop: explorer calls robot.act(ob) then env.step(action) until done; each Danger info increments too_close
+    and appends info.min_dist
+  export: values are only logged (logging.info) with 2-decimal formatting ('{:.2f}' / '%.2f'); run_k_episodes returns
+    None. Unrounded values are the explorer locals at return (captured by the harness)
+  aggregation: pooled over the k episodes of one run (rates = count / k; frequency = pooled too_close / pooled num_step)
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- xy_m
+- robot_commanded_action
+- human_xy_m
+- human_velocity_xy_mps
+- robot_radius_m
+- human_radius_m
+- goal_xy_m
+data_model_gaps:
+- Robot commanded action per step is not in the current data model (AgentTrack has no commanded-action channel;
+  deferred with the CrowdNav integration). The analytic fixtures use the forward difference (p[k+1]-p[k])/time_step, which
+  equals CrowdNav's own holonomic integration up to one rounding; any other source must carry provenance 'commanded'.
+- Unicycle ActionRot (v, rotation relative to the current heading) has no channel.
+- Human velocity is a state velocity (in CrowdNav the previous step's velocity, zero after reset); AgentTrack.velocity_xy_mps
+  can carry it, but its provenance (backward difference vs instantaneous) changes results.
+- time_limit (integer seconds) and kinematics are run parameters with no data-model field; episodes of one explorer
+  run (k > 1) have no grouping field.
+channel_semantics:
+  xy_m: robot and human centres at the start of each step (float64)
+  robot_commanded_action: action applied over the step; used for the relative-motion segment and for the goal check
+    (commanded end position), never the realized displacement
+  human_velocity_xy_mps: human state velocity at the start of the step; the segment assumes it holds over the step
+  timestamps_ns: not used; the simulator clock is global_time accumulated by repeated float addition of time_step
+step_semantics:
+  projected_clearance: point_to_segment_dist(p, p + (v_human - v_cmd) * time_step, origin) - r_human - r_robot,
+    p = human centre - robot centre
+  collision: first human (list order) with projected clearance < 0 (strict); remaining humans are not examined
+  danger: dmin = minimum projected clearance over humans when no collision; Danger(dmin) iff dmin < discomfort_dist
+    (strict)
+  goal: norm(robot + commanded_action * time_step - goal) < robot_radius (strict); unicycle end = robot + (cos(theta
+    + r), sin(theta + r)) * v * time_step
+  precedence: Timeout > Collision > ReachGoal > Danger > Nothing; Timeout tested on global_time before the step's
+    increment
+semantics:
+  quantity: whether the episode ends in Collision and the step index at which it does (first projected clearance
+    < 0 not masked by Timeout)
+  input_channel: position, commanded action, human state velocity, radii
+  units: step index / count / rate; s for collision_times
+  aggregation: collision_rate = collisions / k over the explorer run
+  time_source: sample index; collision_times are float-accumulated global_time after the collision step
+native_output:
+  kind: mapping
+  keys:
+    episodes: list of {outcome, collision (bool), first_collision_step (int or null)}
+    collision: int count
+    collision_rate: float (collision / k)
+    collision_cases: list of episode indices
+    collision_times: list of float-accumulated env.global_time at episode end
+  rounding: none (upstream log prints collision rate with '{:.2f}')
+  units: step index / count / rate; s for collision_times
+supported_domain:
+  episodes: k >= 1 recorded episodes of one run sharing time_step and time_limit
+  steps: one commanded action per step; state rows >= actions (the final recorded sample is unused)
+  values: finite float64 positions, velocities, actions, headings, radii (>= 0) and goal
+  time_limit: integer >= 1
+outside_domain_behavior:
+  no_terminal_event: upstream keeps simulating (the harness stand-in raises RecordingExhausted); release raises
+    CrowdNavDomainError episode_not_terminated
+  nonfinite_input: upstream compares NaN as False and silently skips that human (or the goal) for the step; release
+    raises nonfinite_input
+  time_limit_zero: upstream Timeout at step 0 then ZeroDivisionError in the explorer (num_step 0); release raises
+    invalid_time_limit
+  non_uniform_sampling: not representable (single time_step); an adapter must reject
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: Python float and numpy.float64 scalars (np.linalg.norm, np.cos/np.sin)
+  rationale: 'the port repeats the upstream scalar operation order per step (relative position and velocity differences,
+    end = start + v*time_step, projection parameter with [0,1] clamp, np.linalg.norm of 2-tuples, subtract human
+    then robot radius, np.cos/np.sin(r + theta) for unicycle, commanded end position, float-accumulated global_time)
+    and the explorer''s left-to-right sums; bitwise agreement is expected. 1e-12 only guards against platform libm/BLAS
+    differences in float outputs. Discrete outputs (outcomes, collision flags, step indices, danger counts, list
+    lengths, int-vs-float fallbacks) are compared exactly: a flipped threshold decision is never absorbed by a tolerance
+    and must be investigated.'
+  declared_in: evidence/crowdnav-tolerance-predeclaration.json
+fixtures:
+- crowdnav_collision__p01_2p5hz_phase0__v1
+- crowdnav_collision__p01_10hz_phase0__v1
+- crowdnav_collision__p01_100hz_phase0__v1
+- crowdnav_collision__p02_2p5hz_phase0__v1
+- crowdnav_collision__p02_10hz_phase0__v1
+- crowdnav_collision__p02_100hz_phase0__v1
+- crowdnav_collision__p03_2p5hz_phase0__v1
+- crowdnav_collision__p03_10hz_phase0__v1
+- crowdnav_collision__p03_100hz_phase0__v1
+- crowdnav_collision__p04_2p5hz_phase0__v1
+- crowdnav_collision__p04_10hz_phase0__v1
+- crowdnav_collision__p04_100hz_phase0__v1
+- crowdnav_collision__p05_2p5hz_phase0__v1
+- crowdnav_collision__p05_10hz_phase0__v1
+- crowdnav_collision__p05_100hz_phase0__v1
+- crowdnav_collision__p04_timeout_2p5hz_phase0__v1
+- crowdnav_collision__p04_timeout_10hz_phase0__v1
+- crowdnav_collision__p04_timeout_100hz_phase0__v1
+- crowdnav_collision__p05_unicycle_2p5hz_phase0__v1
+- crowdnav_collision__p05_unicycle_10hz_phase0__v1
+- crowdnav_collision__p05_unicycle_100hz_phase0__v1
+- crowdnav_collision__p01_gap_sep55cm_10hz__v1
+- crowdnav_collision__p01_gap_sep60cm_10hz__v1
+- crowdnav_collision__p01_gap_sep60cm_2p5hz__v1
+- crowdnav_collision__p01_gap_sep65cm_10hz__v1
+- crowdnav_collision__p01_gap_sep75cm_10hz__v1
+- crowdnav_collision__p01_gap_sep80cm_10hz__v1
+- crowdnav_collision__p01_gap_sep80cm_2p5hz__v1
+- crowdnav_collision__p01_gap_sep85cm_10hz__v1
+- crowdnav_collision__touching_exact__v1
+- crowdnav_collision__overlap_exact__v1
+- crowdnav_collision__tunnelling_between_samples__v1
+- crowdnav_collision__between_samples_minimum__v1
+- crowdnav_collision__dmin_equals_discomfort_dist__v1
+- crowdnav_collision__multiple_humans_min_over_humans__v1
+- crowdnav_collision__multiple_humans_collision_masks_danger__v1
+- crowdnav_collision__single_step_collision__v1
+- crowdnav_collision__single_step_goal__v1
+- crowdnav_collision__single_step_timeout__v1
+- crowdnav_collision__collision_at_timeout_step__v1
+- crowdnav_collision__collision_and_goal_same_step__v1
+- crowdnav_collision__danger_on_goal_step_not_counted__v1
+- crowdnav_collision__commanded_differs_from_realized__v1
+- crowdnav_collision__stale_human_velocity__v1
+- crowdnav_collision__no_humans__v1
+- crowdnav_collision__zero_relative_velocity__v1
+- crowdnav_collision__timeout_num_step_uses_time_limit__v1
+- crowdnav_collision__nav_time_float_accumulation__v1
+- crowdnav_collision__sim_p01_reset_zero_human_velocity_10hz__v1
+- crowdnav_collision__sim_unicycle_turning_near_human__v1
+- crowdnav_collision__sim_two_humans_changing_velocity__v1
+- crowdnav_collision__explorer_k3_mixed_outcomes__v1
+- crowdnav_collision__explorer_k2_no_success__v1
+- crowdnav_collision__explorer_k3_success_times_order__v1
+fixture_files:
+- fixtures/crowdnav_collision/golden.json
+applicable_observation_models:
+- position_additive (E1-P), only with commanded-action and human-velocity channels
+- decision_threshold (E3)
+known_limits:
+- Contact is judged on the commanded-action / state-velocity projection, not on realized motion; a stale human velocity
+  delays detection (fixture stale_human_velocity).
+- A collision on the Timeout step is reported as Timeout (fixture collision_at_timeout_step).
+- Collision takes precedence over reaching the goal in the same step (fixture collision_and_goal_same_step).
+- Touching (projected clearance exactly 0) is not a collision (fixture touching_exact).
+conformance:
+  status_basis: every advertised fixture (54) matched the executed upstream output bitwise (max abs diff 0.0 with
+    atol=rtol=0; discrete outputs exact); the 4 outside-domain fixtures map to documented CrowdNavDomainError codes
+  scope: Explorer.run_k_episodes driving CrowdSim.step on recorded episodes (AST-extracted pinned definitions, whole
+    helper modules, documented stand-ins); not a run with ORCA/rvo2 humans or learned robot policies
+  evidence: tests/test_crowdnav_conformance.py (30 tests, 294 subtests passed on 2026-09-30, Python 3.11.16, numpy
+    2.4.6)
+  tolerance_declared_at_utc: '2026-09-30T11:57:37Z'
+  mutations_rejected:
+  - endpoint-only clearance (tunnelling_between_samples)
+  - radii omitted (overlap_exact, p01_gap_sep55cm_10hz)
+  - touching counted as collision (touching_exact)
+  - collision over timeout precedence (collision_at_timeout_step)
+  - goal over collision precedence (collision_and_goal_same_step)
+  documented_outside_domain_or_diagnostic_fixtures:
+  - crowdnav_collision__recording_exhausted__v1
+  - crowdnav_collision__nonfinite_human_position__v1
+  - crowdnav_collision__nonfinite_robot_action__v1
+  - crowdnav_collision__time_limit_zero__v1
+native_parameters:
+  time_step:
+    default: 0.25
+    source: env.config [env] time_step
+    meaning: simulator step; must equal the recording's sampling interval
+  discomfort_dist:
+    default: 0.2
+    units: m
+    source: env.config [reward] discomfort_dist
+  time_limit:
+    default: 25
+    units: s
+    type: int (configparser getint)
+    meaning: Timeout when float-accumulated global_time >= time_limit - 1
+  kinematics:
+    default: holonomic
+    allowed:
+    - holonomic
+    - unicycle
+    source: robot policy (policy.config [action_space] kinematics)
+  radii_defaults:
+    robot: 0.3
+    human: 0.3
+    source: env.config [robot] / [humans] radius
+parameters:
+  replay_step_s:
+    default: log
+    meaning: step at which the episode is replayed; log = every logged sample (release rule); a number thins the log
+      to that step when it is a whole multiple of the logging interval, otherwise unsupported (the benchmark's own step
+      is 0.25 s; R4 variant)
+  goal_policy:
+    default: unreachable
+    allowed:
+    - unreachable
+    - endpoint
+    - explicit
+    meaning: 'episode goal: unreachable = replay the whole recording (terminates by timeout or collision); endpoint
+      = last robot sample; explicit = goal_xy_m'
+  time_limit_s:
+    default: recording
+    meaning: CrowdNav time limit (int s; timeout at time_limit - 1 s); recording = floor of the recording duration
+  discomfort_dist_m:
+    default: 0.2
+    meaning: env.config discomfort_dist
+requirements_native:
+  robot_channels:
+  - xy_m
+  - 'commanded_action: (vx_mps, vy_mps) for holonomic, (v_mps, rotation_rad) for unicycle'
+  - yaw_rad (unicycle only)
+  human_channels:
+  - xy_m
+  - velocity_xy_mps
+  - radius_m
+  robot_radius: true
+  goal: goal_xy_m (constant)
+  humans: synchronized complete tracks on the robot's time grid (zero humans allowed)
+  time_grid: uniform; the time_step parameter must equal the sampling interval
+  min_steps: 1
+  termination: a Timeout, Collision or ReachGoal must occur within the recorded steps
+requirements:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  - radius_m
+  robot_radius: true
+  humans: required_synchronized
+  time_grid: exactly_regular
+  min_samples: 2
+  goal:
+    default_policy: unreachable
+    policies:
+    - unreachable
+    - endpoint
+    - explicit
+adapter_channel_rule: time step = sampling interval; robot commanded action (holonomic) for step k = (p[k+1]-p[k])/h;
+  pedestrian stored velocity at step k = (p[k]-p[k-1])/h, 0 at k = 0 (CrowdNav's constant-velocity step model)
+registered_from_draft: dev/upstream_harness/crowdnav/profile-drafts/crowdnav_collision.yaml

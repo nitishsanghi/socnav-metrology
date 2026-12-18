@@ -1,0 +1,7 @@
+benchmark,commit,licence,profiles,toolchain_dependent_profiles,advertised_fixtures,outside_domain_fixtures,conformance_tests_run,conformance_tests_passed
+CrowdNav,20d678085c06,MIT,4,0,216,16,30,True
+CrowdNav++,390773137be0,MIT,5,0,225,30,38,True
+HuNavSim,35c2d81fc0e8,MIT,10,0,387,62,58,True
+SRPB,92db40f9a069,BSD-3-Clause,7,1,204,24,35,True
+SocNavBench,2724ea85ff22,MIT,6,0,117,26,58,True
+iGibson Social Nav,c1bc8e8a8d26,MIT,4,0,216,20,26,True

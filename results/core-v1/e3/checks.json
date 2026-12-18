@@ -1,0 +1,140 @@
+[
+  {
+    "check": "counts_reconcile",
+    "detail": {
+      "expected": {
+        "nominal": 12600,
+        "unique": 8400
+      },
+      "observed": {
+        "nominal": 12600,
+        "unique": 8400
+      }
+    },
+    "pass": true
+  },
+  {
+    "check": "case_keys_equal_enumeration",
+    "detail": {
+      "missing": 0,
+      "unexpected": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "trial_ids",
+    "detail": {
+      "first": [
+        0,
+        1,
+        2
+      ],
+      "last": [
+        97,
+        98,
+        99
+      ]
+    },
+    "pass": true
+  },
+  {
+    "check": "unique_case_keys",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "pairing_single_phase_per_scenario_trial",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "e3_phase_shared_across_geometries",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "phase_range",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "exact_sample_counts",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "paired_8s_durations",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "zero_noise_identity",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "zero_noise_process_label",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "failures_recorded",
+    "detail": {
+      "failure_records": 0,
+      "rows_with_non_ok_status": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "noise_pairing_across_rates_and_sigma",
+    "detail": {
+      "max_abs_unit_deviation": 1.7985612998927536e-14,
+      "person_streams_checked": 63,
+      "traces_checked": 126
+    },
+    "pass": true
+  },
+  {
+    "check": "hunav_min_sampled_not_below_continuous_minimum",
+    "detail": {
+      "min_gap_m": 2.014244826487044e-09
+    },
+    "pass": true
+  },
+  {
+    "check": "ref_min_sampled_sampled_not_below_continuous_minimum",
+    "detail": {
+      "min_gap_m": 2.014244826487044e-09
+    },
+    "pass": true
+  },
+  {
+    "check": "ref_min_segment_exact_for_linear_relative_motion",
+    "detail": {
+      "max_abs_gap_m": 2.220446049250313e-16
+    },
+    "pass": true
+  },
+  {
+    "check": "hunav_equals_reference_sampled_clearance_when_positive",
+    "detail": {
+      "max_abs_diff_m": 2.220446049250313e-16
+    },
+    "pass": true
+  },
+  {
+    "check": "e3_analytic_categories",
+    "detail": {
+      "D075": [
+        "below"
+      ],
+      "D080": [
+        "boundary"
+      ],
+      "D085": [
+        "above"
+      ]
+    },
+    "pass": true
+  }
+]

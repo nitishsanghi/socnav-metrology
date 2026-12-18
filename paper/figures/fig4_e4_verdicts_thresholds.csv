@@ -1,0 +1,11 @@
+key,label,kind,opposing_10hz_largest_centre_m,any_kind_rate_largest_centre_m
+hunav_personal,HuNavSim personal zone (edge < 1.2 m),intrusion,1.7999999999999998,1.7999999999999998
+srpb_violation,SRPB Gaussian > 0.5,intrusion,1.45,1.45
+hunav_intimate,HuNavSim intimate zone (edge < 0.45 m),intrusion,1.05,1.05
+crowdnav_danger,CrowdNav danger (swept edge < 0.2 m),intrusion,0.80000000000000004,0.80000000000000004
+igibson_violation,iGibson PSC violation (centre < 0.5 m),intrusion,0.44999999999999996,0.5
+crowdnav_pp_intrusion,CrowdNav++ intrusion (future centre < 0.6 m),intrusion,0.54999999999999993,0.54999999999999993
+hunav_collision,HuNavSim collision (edge < 0.02 m),collision,,0.59999999999999998
+crowdnav_collision,CrowdNav collision (swept edge < 0),collision,0.54999999999999993,0.59999999999999998
+crowdnav_pp_collision,CrowdNav++ collision (edge < 0),collision,0.54999999999999993,0.54999999999999993
+igibson_collision,iGibson collision (centre < 0.3 m),collision,,0.39999999999999997

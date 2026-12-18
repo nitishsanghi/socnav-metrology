@@ -1,0 +1,130 @@
+schema_version: 1
+id: socnavbench.robot_acceleration@2724ea85ff22:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.socnavbench:robot_acceleration_native
+adapter: socnav_metrology.adapters_ext:socnavbench_robot_acceleration
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/CMU-TBD/SocNavBench
+  commit: 2724ea85ff22ca61a88ee95285dfc3fa056656c6
+  path: metrics/metrics_sim_utils.py
+  function: robot_acceleration
+  lines:
+  - 87
+  - 103
+  sha256: d17c83dbaa5f0b3c3a99968b61c6aae5c39985ca121b6e4310a6406aebf26e1e
+  licence: MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)
+  helpers:
+  - trajectory/trajectory.py Trajectory.position_and_heading_nk3 (379-387), sha256 b71612f46e7aa61b0f6a9b5a7ad298c6beb4eee7aa6b5e2f7753d45e69052ef1
+caller_and_reporting_layer:
+  caller: simulators/simulator.py Simulator.generate_episode_score_report dispatches metrics_sim_utils.robot_acceleration
+    (inspected)
+  export: returned value stored in the pickled episode_score dict without rounding or reduction
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- xy_m
+- timestamps_ns
+channel_semantics:
+  xy_m: robot position trajectory; the wrapper drops the heading column
+  timestamps_ns: used only to derive dt = step_ns/1e9 from an exactly regular grid (upstream uses the simulator
+    dt)
+semantics:
+  quantity: vector second finite difference of position divided by dt^2
+  input_channel: position
+  units: m/s^2
+  aggregation: sequence of N-2 two-dimensional vectors (no reduction)
+  time_source: simulator configuration dt
+native_output:
+  kind: ndarray_float64
+  shape:
+  - max(N-2, 0)
+  - 2
+  units: m/s^2
+  formula: diff(diff(xy)/dt)/dt
+  rounding: none
+  added_summaries:
+    vector_acceleration_rms: proposed project aggregation sqrt(mean(ax^2+ay^2)); null for an empty sequence; not
+      an upstream output (mirrors robot_jerk's vector_jerk_rms)
+supported_domain:
+  minimum_samples: 2 (two samples return an empty (0,2) array)
+  timestamps: exactly equal positive integer-nanosecond steps
+  positions: finite float64 supplied values
+outside_domain_behavior:
+  one_sample: upstream raises IndexError after np.squeeze removes the time axis; release status unsupported
+  zero_samples: upstream returns an empty (0,2) array; release status invalid_input (empty_track)
+  irregular_grid: not representable upstream (single dt); release status unsupported
+  float32_storage: the simulator stores float32 positions; fixtures p05_arc_float32_storage_* document the storage
+    effect
+  nonfinite_position: upstream propagates NaN; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact (shape)
+  upstream_dtype: numpy.float64 for supplied float64 arrays (float32 in default simulator storage)
+  rationale: the port repeats the identical numpy sequence (np.diff, / dt, np.diff, / dt); bitwise agreement is
+    expected; a reordering (e.g. dividing once by dt^2) differs by up to a few ulp(|x|)/h^2 (about 1e-10 on the
+    1e4 m far-origin case) and must be investigated, not absorbed
+applicable_observation_models:
+- position_additive (E1-P)
+known_limits:
+- Fixed-dt legacy function; irregular grids need an explicit, recorded resampling step.
+- Second differencing amplifies float32 storage quantization (see diagnostics).
+fixtures:
+- socnavbench_robot_acceleration__p01_2p5hz_phase0__v1
+- socnavbench_robot_acceleration__p01_10hz_phase0__v1
+- socnavbench_robot_acceleration__p01_100hz_phase0__v1
+- socnavbench_robot_acceleration__p02_2p5hz_phase0__v1
+- socnavbench_robot_acceleration__p02_10hz_phase0__v1
+- socnavbench_robot_acceleration__p02_100hz_phase0__v1
+- socnavbench_robot_acceleration__p03_2p5hz_phase0__v1
+- socnavbench_robot_acceleration__p03_10hz_phase0__v1
+- socnavbench_robot_acceleration__p03_100hz_phase0__v1
+- socnavbench_robot_acceleration__p04_2p5hz_phase0__v1
+- socnavbench_robot_acceleration__p04_10hz_phase0__v1
+- socnavbench_robot_acceleration__p04_100hz_phase0__v1
+- socnavbench_robot_acceleration__p05_2p5hz_phase0__v1
+- socnavbench_robot_acceleration__p05_10hz_phase0__v1
+- socnavbench_robot_acceleration__p05_100hz_phase0__v1
+- socnavbench_robot_acceleration__quadratic_straight_h50000000__v1
+- socnavbench_robot_acceleration__quadratic_straight_h100000000__v1
+- socnavbench_robot_acceleration__quadratic_straight_h10000000__v1
+- socnavbench_robot_acceleration__stationary_n10__v1
+- socnavbench_robot_acceleration__quadratic_n8__v1
+- socnavbench_robot_acceleration__heading_values_changed__v1
+- socnavbench_robot_acceleration__quadratic_n8_translated__v1
+- socnavbench_robot_acceleration__quadratic_n8_rotated__v1
+- socnavbench_robot_acceleration__quadratic_n8_far_origin__v1
+- socnavbench_robot_acceleration__short_n3__v1
+- socnavbench_robot_acceleration__short_n2__v1
+- socnavbench_robot_acceleration__p05_arc_float64_storage_h50000000__v1
+fixture_files:
+- fixtures/socnavbench_robot_acceleration/golden.json
+conformance:
+  status_basis: every advertised fixture matched the executed upstream output (tests/test_e0_extra_conformance.py, tolerances predeclared in evidence/e0-extra-tolerance-predeclaration.json); promoted 2026-09-30
+  scope: episode-score wrapper executed by AST extraction with documented simulator substitutes; not a full simulator
+    run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - socnavbench_robot_acceleration__short_n1__v1
+  - socnavbench_robot_acceleration__empty_n0__v1
+  - socnavbench_robot_acceleration__nonfinite_position__v1
+  - socnavbench_robot_acceleration__p05_arc_float32_storage_h10000000__v1
+  - socnavbench_robot_acceleration__p05_arc_float32_storage_h50000000__v1
+native_parameters: {}
+parameters: {}
+requirements_native:
+  robot_channels:
+  - xy_m
+  humans: ignored
+  time_grid: exactly_regular
+  min_samples: 2
+requirements:
+  robot_channels:
+  - xy_m
+  humans: ignored
+  time_grid: exactly_regular
+  min_samples: 2
+adapter_channel_rule: supplied channels only; nothing is derived for this score
+registered_from_draft: dev/upstream_harness/extra-profile-drafts/socnavbench_robot_acceleration.yaml

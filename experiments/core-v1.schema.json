@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "socnav-metrology experiment protocol",
+  "type": "object",
+  "required": ["schema_version", "protocol_id", "status", "master_seed", "rng", "rng_details", "trials",
+               "sampling", "geometry", "generators", "observation_models", "position_branch", "scalar_speed_branch",
+               "decision_demo", "core_totals", "targets", "error_targets", "analysis", "traces", "outputs",
+               "optional_e2", "deferred"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "protocol_id": {"const": "core-v1"},
+    "status": {"enum": ["frozen"]},
+    "master_seed": {"const": 20260925},
+    "trials": {
+      "type": "object",
+      "required": ["pilot_ids", "main_id_start", "main_id_stop_inclusive"],
+      "properties": {
+        "pilot_ids": {"type": "array", "items": {"type": "integer"}, "minItems": 10, "maxItems": 10},
+        "main_id_start": {"const": 0},
+        "main_id_stop_inclusive": {"const": 99}
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "required": ["window_duration_ns", "phase_ns_inclusive", "base_grid_step_ns", "base_grid_samples", "rates_hz",
+                   "intervals_ns", "sample_counts"],
+      "properties": {
+        "rates_hz": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 1},
+        "intervals_ns": {"type": "array", "items": {"type": "integer", "exclusiveMinimum": 0}},
+        "sample_counts": {"type": "array", "items": {"type": "integer", "minimum": 2}}
+      }
+    },
+    "position_branch": {"$ref": "#/$defs/branch"},
+    "scalar_speed_branch": {"$ref": "#/$defs/branch"},
+    "decision_demo": {
+      "type": "object",
+      "required": ["scenario_code", "branch_code", "cases", "centre_separations_m", "analytic_clearances_m",
+                   "threshold_m", "boundary_tolerance_m", "sigma_m_per_axis", "processes", "nominal_realizations",
+                   "unique_realizations_after_zero_noise_deduplication", "evaluations"],
+      "properties": {"evaluations": {"type": "array", "items": {"$ref": "#/$defs/evaluation"}, "minItems": 1}}
+    },
+    "core_totals": {
+      "type": "object",
+      "required": ["nominal_realizations", "unique_realizations_after_zero_noise_deduplication"]
+    },
+    "optional_e2": {"type": "object", "required": ["admitted"]}
+  },
+  "$defs": {
+    "evaluation": {
+      "type": "object",
+      "required": ["key", "profile", "params", "summary"],
+      "properties": {
+        "key": {"type": "string"},
+        "profile": {"type": "string", "pattern": "^[a-z_]+\\.[a-z_]+@[A-Za-z0-9]+:[a-z0-9]+$"},
+        "params": {"type": "object"},
+        "summary": {"type": "string"}
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": ["branch_code", "scenarios", "scenario_codes", "processes", "nominal_realizations",
+                   "unique_realizations_after_zero_noise_deduplication", "evaluations"],
+      "properties": {
+        "branch_code": {"enum": [1, 2]},
+        "processes": {
+          "type": "array",
+          "items": {"type": "object", "required": ["code", "kind"],
+                    "properties": {"code": {"enum": [1, 2, 3]}, "kind": {"enum": ["iid", "exponential"]}}}
+        },
+        "evaluations": {"type": "array", "items": {"$ref": "#/$defs/evaluation"}, "minItems": 1}
+      }
+    }
+  }
+}

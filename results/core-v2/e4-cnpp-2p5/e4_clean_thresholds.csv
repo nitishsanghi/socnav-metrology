@@ -1,0 +1,51 @@
+evaluation,construct,kind,rate_hz,n_gaps,n_unsupported,n_flagged,largest_flagged_gap_m,smallest_flagged_gap_m,flagged_gaps_contiguous_from_smallest
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,2.5,37,0,7,0.20000000000000001,-0.29999999999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,2.5,37,0,9,0.20000000000000001,-0.29999999999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,2.5,37,0,5,0.20000000000000001,0,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,2.5,37,0,11,0.20000000000000001,-0.29999999999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,2.5,37,0,8,0.14999999999999999,-0.20000000000000001,False
+crowdnav_collision,collision: swept edge distance < 0,crossing,2.5,37,0,7,0,-0.29999999999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,2.5,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,2.5,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,2.5,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,2.5,37,0,6,-0.050000000000000003,-0.29999999999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,2.5,37,0,4,-0.14999999999999999,-0.29999999999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,2.5,37,0,4,-0.14999999999999999,-0.29999999999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,2.5,37,0,4,-0.14999999999999999,-0.29999999999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,2.5,37,0,4,-0.14999999999999999,-0.29999999999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,2.5,37,0,5,-0.10000000000000001,-0.29999999999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,2.5,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,2.5,37,0,1,-0.29999999999999999,-0.29999999999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,2.5,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,2.5,37,0,1,-0.29999999999999999,-0.29999999999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,2.5,37,0,1,-0.29999999999999999,-0.29999999999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,2.5,37,0,22,0.75,-0.29999999999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,2.5,37,0,11,0.20000000000000001,-0.29999999999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,2.5,37,0,24,0.84999999999999998,-0.29999999999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,2.5,37,0,19,0.59999999999999998,-0.29999999999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,2.5,37,0,24,0.84999999999999998,-0.29999999999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,2.5,37,0,15,0.40000000000000002,-0.29999999999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,2.5,37,0,15,0.40000000000000002,-0.29999999999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,2.5,37,0,16,0.45000000000000001,-0.29999999999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,2.5,37,0,16,0.45000000000000001,-0.29999999999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,2.5,37,0,15,0.40000000000000002,-0.29999999999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,2.5,37,0,31,1.2,-0.29999999999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,2.5,37,0,31,1.2,-0.29999999999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,2.5,37,0,28,1.2,-0.14999999999999999,False
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,2.5,37,0,31,1.2,-0.29999999999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,2.5,37,0,30,1.1499999999999999,-0.29999999999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,2.5,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,2.5,37,0,7,0,-0.29999999999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,2.5,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,2.5,37,0,2,-0.25,-0.29999999999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,2.5,37,0,2,-0.25,-0.29999999999999999,True

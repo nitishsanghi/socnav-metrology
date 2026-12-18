@@ -1,0 +1,97 @@
+{
+  "comparison_rules": {
+    "discrete_fields": "outcome labels, booleans, step indices, counts, list lengths, null and NaN positions must match exactly",
+    "no_weakening": "a parity failure is investigated; tolerances in this record are not changed after parity runs",
+    "numeric_fields": "math.isclose(actual, expected, rel_tol=rtol, abs_tol=atol); atol = rtol = 0 means bitwise equality"
+  },
+  "fixture_files_sha256": {
+    "fixtures/crowdnav_pp_episode_outcome/golden.json": "19552e1f31ddfebc01c590bccdc5fd47cda3f1cafcef37560596646ec3a41dfd",
+    "fixtures/crowdnav_pp_intrusion_ratio/golden.json": "ec35665c608b629c18391e9670f37b8823f57c8fce049542db91a13253c31880",
+    "fixtures/crowdnav_pp_navigation_time/golden.json": "5fe38565b2978d5a74b20b2fca21126d6b6aef061f200fe6b4eacd6bf9984214",
+    "fixtures/crowdnav_pp_path_length/golden.json": "b55a709a64ad90d3e9d6f5f8f58d006eb098e1b67a5584b080fe7f0f1c0737ef",
+    "fixtures/crowdnav_pp_social_distance_during_intrusions/golden.json": "0ac4d6611df91320d816fe529ced9491cff1306cdcd9cbddc10428004e81c3e3"
+  },
+  "parity_tests_run_before_this_record": false,
+  "port_module_sha256_at_declaration": {
+    "src/socnav_metrology/metrics/crowdnav_pp.py": "7be7ba0b98b75851906885f805c551b9da9e5e1a5370ca882b8e7727bd3098c9"
+  },
+  "profiles": [
+    {
+      "file": "dev/upstream_harness/crowdnav_pp/profile-drafts/crowdnav_pp_episode_outcome.yaml",
+      "profile_id": "crowdnav_pp.episode_outcome@390773137be0:contract1",
+      "sha256": "f9281ae52d839bb212a9f13161f203267e7c5906ccb68defb5f33daf62d3a9ac",
+      "tolerances": {
+        "atol": 0.0,
+        "discrete_fields": "exact",
+        "rationale": "every field is discrete; any difference is a semantic deviation",
+        "rtol": 0.0,
+        "upstream_dtype": "discrete (str, bool, int)"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/crowdnav_pp/profile-drafts/crowdnav_pp_navigation_time.yaml",
+      "profile_id": "crowdnav_pp.navigation_time@390773137be0:contract1",
+      "sha256": "3081be9ba38d79cc323bc72cf437995419ab5008ba46a5d69fc2f8960ab320ef",
+      "tolerances": {
+        "atol": 0.0,
+        "discrete_fields": "exact",
+        "rationale": "global_time is a sequence of IEEE-754 double additions of time_step in the same order; bitwise agreement is required and a tolerance would hide the accumulation semantics (differences of ~1e-14 s)",
+        "rtol": 0.0,
+        "upstream_dtype": "Python float"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/crowdnav_pp/profile-drafts/crowdnav_pp_intrusion_ratio.yaml",
+      "profile_id": "crowdnav_pp.intrusion_ratio@390773137be0:contract1",
+      "sha256": "e4026221fe47227fd089daf8160288118715f2b3768064c9ce3bc8d4ed8e5e61",
+      "tolerances": {
+        "atol": 0.0,
+        "discrete_fields": "exact",
+        "rationale": "flags are discrete and the ratio is one float division and one multiplication of small integers in the same order; bitwise agreement is required",
+        "rtol": 0.0,
+        "upstream_dtype": "Python float"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/crowdnav_pp/profile-drafts/crowdnav_pp_social_distance_during_intrusions.yaml",
+      "profile_id": "crowdnav_pp.social_distance_during_intrusions@390773137be0:contract1",
+      "sha256": "22a1f0025249afc3c732b27cf663c59a90ebefc2970bc3df1b2b0ee0e46f8ee1",
+      "tolerances": {
+        "atol": "1e-12",
+        "discrete_fields": "exact",
+        "rationale": "the port repeats the subtraction, np.linalg.norm(axis=-1) (square, add, sqrt) and np.amin/np.mean calls; bitwise agreement is expected and 1e-12 only guards against platform sqrt/summation differences; list lengths and NaN positions must match exactly",
+        "rtol": "1e-12",
+        "upstream_dtype": "numpy.float64"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/crowdnav_pp/profile-drafts/crowdnav_pp_path_length.yaml",
+      "profile_id": "crowdnav_pp.path_length@390773137be0:contract1",
+      "sha256": "7ffe5dfe5ffab551eae6ab1b32ca2b352fcd0f0c8d572893b69d8c8fbf65efde",
+      "tolerances": {
+        "atol": "1e-12",
+        "discrete_fields": "exact",
+        "rationale": "the port repeats the float32 cast, float32 subtraction, np.linalg.norm on a float32 2-vector and float32 accumulation; 1e-12 is below one float32 ulp for any non-zero path, so agreement must be bitwise and any float32-ulp difference (operation order or BLAS kernel) is investigated, not absorbed",
+        "rtol": "1e-12",
+        "upstream_dtype": "numpy.float32 (float32 transport and accumulation)"
+      }
+    }
+  ],
+  "purpose": "Tolerances for the five CrowdNav++ draft profiles, declared before any port-vs-fixture parity comparison was executed",
+  "recorded_at_utc": "2026-09-30T12:13:14Z",
+  "revision_history": [
+    {
+      "change": "initial declaration",
+      "recorded_at_utc": "2026-09-30T12:11:40Z"
+    },
+    {
+      "change": "fixtures regenerated before any parity run: aggregate case extended to five episodes (aggregate_four_episodes -> aggregate_five_episodes); tolerances unchanged",
+      "recorded_at_utc": "2026-09-30T12:13:14Z"
+    }
+  ],
+  "schema_version": 1,
+  "upstream": {
+    "commit": "390773137be04ed14e27620dc5fd7c5e1a5b1f62",
+    "repository": "https://github.com/Shuijing725/CrowdNav_Prediction_AttnGraph"
+  }
+}

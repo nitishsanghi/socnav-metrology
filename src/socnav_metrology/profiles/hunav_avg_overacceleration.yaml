@@ -1,0 +1,110 @@
+schema_version: 1
+id: hunav.avg_overacceleration@35c2d81fc0e8:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.hunav:avg_overacceleration_native
+adapter: socnav_metrology.adapters:hunav_avg_overacceleration
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: avg_overacceleration
+  lines: [728, 756]
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics (inspected, not executed)
+  summary_export: metric[0] written to the results CSV via pandas.DataFrame.to_csv without rounding
+  sequence_export: metric[1] written to the steps CSV because its length equals the time-stamp count
+  record_truncation: check_data truncates agents and robot lists to their common length before metrics
+port:
+  revision: contract1-r3
+  package_version: 0.1.0a2
+  changes:
+    - r2 computes each step as float(sec + nanosec/1e9) after divmod, as rclpy Duration.to_msg does; r1 used float(step_ns)/1e9, which is identical for steps below one second.
+    - r3 (0.1.0a2) converts the supplied speed to float64 before arithmetic, as upstream's Python-float message fields do; float32 input previously differed by about 1e-6. Identical for float64 input, which every experiment uses.
+required_channels: [linear_vel_mps, timestamps_ns]
+requirements:
+  robot_channels: [xy_m, linear_vel_mps]
+  humans: optional_synchronized
+  time_grid: strictly_increasing
+  timestamp_domain: ros_time
+  min_samples: 2
+parameters: {}
+channel_semantics:
+  linear_vel_mps: supplied scalar robot channel (hunav_msgs/Agent.linear_vel); not derived from position; negative values preserved
+  timestamps_ns: the Agents message header stamps consumed upstream; the adapter uses the robot timestamps and requires any person tracks to share them
+  transport_dtype: hunav_msgs/Agent.linear_vel is float32 in ROS transport; this contract consumes the supplied values without float32 quantization (fixture float32_message_speeds_100hz documents the difference)
+semantics:
+  quantity: mean over N samples of |Δs/Δt²| (legacy "over-acceleration"/jerk label)
+  input_channel: supplied scalar linear speed
+  units: m/s^3 (legacy implementation label)
+  aggregation: sum of N-1 absolute step values divided by N; signed per-step list with leading 0.0
+  time_source: Agents header stamps (ROS time, integer nanoseconds)
+time_policy:
+  grid: strictly_increasing
+  step_seconds: float(sec + nanosec / 1e9) from Duration.to_msg divmod
+  duplicate_timestamps: rejected by release validation (upstream appends 0.0 and skips the sum)
+  negative_or_int32_overflow_stamps: unsupported (upstream raises)
+native_output:
+  kind: heterogeneous_list
+  shape: [scalar_mean, signed_sequence_N]
+  units: m/s^3 (legacy implementation label)
+  formula: step_i=(s_i-s_(i-1))/dt_i^2; mean=sum(abs(step_i))/N
+  normalization: divide accumulated N-1 absolute terms by N samples
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+  timestamps: signed int64 nanoseconds, strictly increasing, 0 <= t < 2^31 s
+  scalar_speed: finite float64 values; negative values preserved
+  persons: optional; when present, identical timestamp arrays
+outside_domain_behavior:
+  one_sample: upstream returns [0.0, [0.0]]; release status unsupported (below_minimum_samples)
+  zero_samples: upstream raises ZeroDivisionError; release status invalid_input (empty_track)
+  duplicate_or_decreasing_stamps: upstream computes (0.0 or negative-duration values); release status invalid_input
+  negative_stamp: upstream raises ValueError; release status unsupported
+  nonfinite_speed: upstream propagates NaN; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: Python float / numpy.float64 scalar accumulation
+  rationale: the port repeats the upstream float64 operation order (dv/dt then /dt, np.abs accumulation, division by N); bitwise agreement is expected and 1e-12 only guards against platform libm differences
+fixtures:
+  - hunav_avg_overacceleration__linear_acceleration_5hz__v1
+  - hunav_avg_overacceleration__linear_acceleration_10hz__v1
+  - hunav_avg_overacceleration__linear_acceleration_20hz__v1
+  - hunav_avg_overacceleration__minimum_n2__v1
+  - hunav_avg_overacceleration__unequal_steps__v1
+  - hunav_avg_overacceleration__step_at_least_one_second__v1
+  - hunav_avg_overacceleration__absolute_epoch_stamps__v1
+  - hunav_avg_overacceleration__negative_speeds__v1
+  - hunav_avg_overacceleration__float64_speeds_100hz__v1
+  - hunav_avg_overacceleration__v01_h400000000_phase0__v1
+  - hunav_avg_overacceleration__v01_h10000000_phase0__v1
+  - hunav_avg_overacceleration__v02_h400000000_phase0__v1
+  - hunav_avg_overacceleration__v02_h10000000_phase0__v1
+  - hunav_avg_overacceleration__v03_h400000000_phase0__v1
+  - hunav_avg_overacceleration__v03_h10000000_phase0__v1
+fixture_files:
+  - fixtures/hunav_avg_overacceleration/golden.json
+  - fixtures/hunav_avg_overacceleration/edge_domain.json
+applicable_observation_models: [scalar_speed_additive (E1-V)]
+known_limits:
+  - The quantity differs from the third derivative of position and can be nonzero when physical jerk is zero.
+  - ROS transport stores linear_vel as float32; the contract audits the function on supplied values.
+  - Lightweight ROS time substitutes follow rclpy humble time.py/duration.py; no ROS runtime was executed.
+conformance:
+  status_basis: every advertised closure-set fixture matched the pinned upstream output (max abs diff 0.0)
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  evidence: evidence/e0-conformance-report.json
+  promoted_at_utc: "2026-09-25T20:57:05Z"
+  documented_outside_domain_or_diagnostic_fixtures:
+    - hunav_avg_overacceleration__n1__v1
+    - hunav_avg_overacceleration__n0__v1
+    - hunav_avg_overacceleration__duplicate_timestamp__v1
+    - hunav_avg_overacceleration__decreasing_timestamp__v1
+    - hunav_avg_overacceleration__negative_absolute_stamp__v1
+    - hunav_avg_overacceleration__stamp_beyond_int32_seconds__v1
+    - hunav_avg_overacceleration__nonfinite_speed__v1
+    - hunav_avg_overacceleration__float32_message_speeds_100hz__v1

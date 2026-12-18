@@ -1,0 +1,6 @@
+profile_id,family,native_channels,time_source,units,aggregation,parity_fixtures,documented_outside_domain_fixtures,max_abs_diff,conformance_status
+hunav.avg_overacceleration@35c2d81fc0e8:contract1,smoothness,"linear_vel_mps, timestamps_ns","Agents header stamps (ROS time, integer nanoseconds)",m/s^3 (legacy implementation label),sum of N-1 absolute step values divided by N; signed per-step list with leading 0.0,15,7,0.0,faithful
+socnavbench.robot_jerk@2724ea85ff22:contract1,smoothness,"xy_m, timestamps_ns",simulator configuration dt,m/s^3,sequence of N-3 two-dimensional vectors (no reduction),17,3,0.0,faithful
+socnavbench.path_length_ratio@2724ea85ff22:contract1,path_geometry,xy_m,none,dimensionless,scalar,14,3,0.0,faithful
+socnavbench.path_irregularity@2724ea85ff22:contract1,path_geometry,"xy_m, yaw_rad",none,rad,mean over N samples,17,3,0.0,faithful
+hunav.minimum_distance_to_people@35c2d81fc0e8:contract1,proximity,"xy_m, radius_m, person_xy_m, person_radius_m",sample index (timestamps unused),m,minimum over samples and persons after per-sample clipping,17,5,0.0,faithful

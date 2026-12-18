@@ -1,0 +1,102 @@
+schema_version: 1
+id: hunav.minimum_distance_to_people@35c2d81fc0e8:contract1
+family: proximity
+implementation: socnav_metrology.metrics.hunav:minimum_distance_to_people_native
+adapter: socnav_metrology.adapters:hunav_minimum_distance_to_people
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: minimum_distance_to_people
+  helper_functions: [agent_distance (53-58), euclidean_distance (46-50)]
+  lines: [202, 222]
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics (inspected, not executed)
+  summary_export: metric[0] written to the results CSV without rounding
+  sequence_export: none; the native list has length one, so no steps column is written
+  record_truncation: check_data truncates agents and robot lists to their common length
+port:
+  revision: contract1-r1
+  package_version: 0.1.0a0
+required_channels: [xy_m, radius_m, person_xy_m, person_radius_m]
+requirements:
+  robot_channels: [xy_m]
+  human_channels: [xy_m, radius_m]
+  robot_radius: true
+  humans: required_synchronized
+  time_grid: strictly_increasing
+  min_samples: 1
+parameters: {}
+channel_semantics:
+  xy_m: robot and person centre positions (geometry_msgs/Pose, float64)
+  radius_m: constant circular footprint radii (hunav_msgs/Agent.radius is float32 in ROS transport; the contract consumes supplied values)
+  timestamps_ns: not used by the calculation; the adapter requires identical robot and person timestamp arrays (sample-index synchronization)
+semantics:
+  quantity: minimum over synchronized samples and persons of centre distance minus both radii, clipped at zero
+  input_channel: position and radius
+  units: m
+  aggregation: minimum over samples and persons after per-sample clipping
+  time_source: sample index (timestamps unused)
+native_output:
+  kind: one_element_list
+  shape: [1]
+  units: m
+  formula: min_i,j max(sqrt((xr-xj)^2+(yr-yj)^2) - r_robot - r_j, 0.0)
+  clipping: max(d, 0.0) per sample before the minimum
+  rounding: none
+supported_domain:
+  minimum_samples: 1
+  persons: one or more complete tracks with identical timestamps; empty people is preserved as the upstream exception
+  radii: finite, non-negative, constant per track
+  positions: finite float64
+outside_domain_behavior:
+  no_people: upstream raises ValueError (min of empty sequence); release status upstream_error, no value substituted
+  person_absent_in_some_frames: upstream skips the person; not representable with complete tracks (release requires synchronized complete tracks)
+  unequal_list_lengths: upstream ignores extra Agents or raises IndexError; release status invalid_input (unsynchronized_tracks)
+  nonfinite_position: upstream result depends on NaN ordering; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: Python float (math.sqrt)
+  rationale: the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot then person radius, max with 0.0, min); bitwise agreement is expected
+fixtures:
+  - hunav_minimum_distance_to_people__single_person_positive__v1
+  - hunav_minimum_distance_to_people__multiple_people_radii__v1
+  - hunav_minimum_distance_to_people__touching__v1
+  - hunav_minimum_distance_to_people__overlap_clipped__v1
+  - hunav_minimum_distance_to_people__coincident_centres__v1
+  - hunav_minimum_distance_to_people__zero_radii__v1
+  - hunav_minimum_distance_to_people__single_sample__v1
+  - hunav_minimum_distance_to_people__float64_radii_same_geometry__v1
+  - hunav_minimum_distance_to_people__p01_sep75cm_h400000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep75cm_h100000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep75cm_h10000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep80cm_h400000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep80cm_h100000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep80cm_h10000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep85cm_h400000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep85cm_h100000000_phase0__v1
+  - hunav_minimum_distance_to_people__p01_sep85cm_h10000000_phase0__v1
+fixture_files:
+  - fixtures/hunav_minimum_distance_to_people/golden.json
+applicable_observation_models: [position_additive (E1-P), decision_threshold (E3)]
+known_limits:
+  - Sample-instant clearance; motion between samples is not considered.
+  - Clipping at zero changes the target when footprints overlap.
+  - ROS transport stores radius as float32 (0.30 becomes 0.30000001192 m); for two 0.30 m agents clearance shifts by -2.4e-8 m, which exceeds the E3 boundary tolerance of 1e-9 m. Documented by fixture float32_message_radii.
+conformance:
+  status_basis: every advertised closure-set fixture matched the pinned upstream output (max abs diff 0.0)
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  evidence: evidence/e0-conformance-report.json
+  promoted_at_utc: "2026-09-25T20:57:05Z"
+  documented_outside_domain_or_diagnostic_fixtures:
+    - hunav_minimum_distance_to_people__no_people__v1
+    - hunav_minimum_distance_to_people__person_absent_some_frames__v1
+    - hunav_minimum_distance_to_people__agents_longer_than_robot__v1
+    - hunav_minimum_distance_to_people__agents_shorter_than_robot__v1
+    - hunav_minimum_distance_to_people__nonfinite_position__v1
+    - hunav_minimum_distance_to_people__float32_message_radii__v1

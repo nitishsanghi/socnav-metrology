@@ -1,0 +1,210 @@
+schema_version: 1
+id: hunav.robot_on_person_collision@35c2d81fc0e8:contract1
+family: safety_event
+implementation: socnav_metrology.metrics.hunav:robot_on_person_collision_native
+adapter: socnav_metrology.adapters_ext:hunav_robot_on_person_collision
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: robot_on_person_collision
+  lines:
+  - 544
+  - 556
+  helper_functions:
+  - collisions (454-541)
+  - euclidean_distance (46-50)
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics via hunav_metrics.metrics['robot_on_person_collision']
+    (inspected, not executed)
+  summary_export: metric[0] written to the results CSV (pandas.DataFrame.to_csv) without rounding
+  sequence_export: metric[1] written to the steps CSV only when len(metric) > 1 and its length equals the time-stamp
+    count
+  record_truncation: check_data truncates agents and robot lists to their common length
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- xy_m
+- yaw_rad
+- linear_vel_mps
+- radius_m
+- person_xy_m
+- person_yaw_rad
+- person_linear_vel_mps
+- person_radius_m
+data_model_gaps:
+- The CSV loader (data.py) accepts yaw_rad and linear_vel_mps for every agent, but the experiment runner (experiments/runner.build_episode)
+  supplies person yaw_rad without person linear_vel_mps, and robot linear_vel_mps only for scalar-speed scenarios
+  (None for P01-P05 and E4 encounters). The collision profiles cannot run on those episodes until a speed channel
+  with recorded provenance (analytic |v|, as in the fixtures, or simulator-reported) is added.
+- HuNav linear_vel is a scalar that can be signed for the robot (reverse motion) and is compared signed; a derived
+  speed magnitude changes the attribution (fixture contact_reverse_robot_speed_signed).
+fixed_constants:
+  contact_edge_threshold_m: 0.02
+  source: collisions() literal
+channel_semantics:
+  xy_m: centre positions (float64)
+  yaw_rad: robot and person heading (hunav_msgs/Agent.yaw, float32 in transport; fixtures use the analytic heading
+    atan2(vy, vx) held while stopped, 0 for static people)
+  linear_vel_mps: supplied scalar speed (hunav_msgs/Agent.linear_vel, float32 in transport); compared signed between
+    robot and person
+  radius_m: constant radii
+  timestamps_ns: not used
+semantics:
+  quantity: number of (sample, person) contacts attributed to the robot by the upstream rule
+  contact: centre distance - r_robot - r_person < 0.02 m
+  attribution: alpha = atan2(lateral, forward) of the robot in the person's heading frame; alpha2 = atan2(forward,
+    lateral) of the person in the robot's heading frame (arguments swapped relative to alpha; reproduced). |alpha|
+    < |alpha2| -> robot-on-person whenever the signed speeds differ; |alpha| > |alpha2| -> person-on-robot whenever
+    they differ; both only when |alpha| == |alpha2| and the speeds are equal; otherwise (equal speeds with unequal
+    angles, or equal angles with unequal speeds) the contact is not counted at all
+  units: count (contact samples x people)
+  aggregation: per-sample, per-person count (a lasting contact is counted at every sample; counts scale with sampling
+    rate); flags per sample
+  time_source: sample index
+native_output:
+  kind: heterogeneous_list
+  shape:
+  - int_count
+  - int_flags_N
+  units: count; flags 0/1
+  formula: '[collision[0], collision[2]] of collisions()'
+  rounding: none
+  added_summaries:
+    native_count: metric[0]
+supported_domain:
+  minimum_samples: 1
+  persons: zero or more complete tracks with identical timestamps
+  channels: finite float64 positions, yaw, linear_vel; finite non-negative radii
+outside_domain_behavior:
+  zero_samples: upstream returns [0, []]; release status invalid_input (empty_track)
+  person_absent_in_some_frames: upstream treats the sample as having no person (clearance stays +inf, never in a
+    band); not representable with complete tracks
+  unequal_list_lengths: upstream ignores extra Agents or raises IndexError; release status invalid_input (unsynchronized_tracks)
+  nonfinite_position: 'NaN distance is not < 0.02: no contact; release status invalid_input'
+  nonfinite_yaw: 'NaN angle: every comparison is False, the contact is silently not counted; release status invalid_input'
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: Python int counts; Python float geometry (math.sqrt, math.cos/sin/atan2)
+  rationale: the outputs are integers decided by float comparisons; the port repeats the upstream expressions (edge
+    distance, rotated offsets, atan2 argument order, the literal if/elif chain) so counts and flags must agree exactly;
+    atol/rtol apply to no float output
+applicable_observation_models:
+- position_additive (E1-P)
+- decision_threshold (E3/E4)
+known_limits:
+- 'Equal speeds suppress attribution: P01 opposing and P02 crossing encounters (both 1.2 m/s) never count a contact,
+  even with overlap (fixtures opposing_gm005cm_10hz, crossing_gm005cm_10hz).'
+- 'The swapped atan2 arguments make attribution depend on the side: a person hitting the robot''s left side counts
+  as person-on-robot, the right side as robot-on-person; a person running into the robot from behind counts as robot-on-person.'
+- 'Counts are per sample and per person, so they grow with the sampling rate (overtaking_gm005cm at 2.5/10/100 Hz:
+  3/15/143 person-on-robot contacts).'
+fixtures:
+- hunav_robot_on_person_collision__p01_2p5hz_phase0__v1
+- hunav_robot_on_person_collision__p01_10hz_phase0__v1
+- hunav_robot_on_person_collision__p01_100hz_phase0__v1
+- hunav_robot_on_person_collision__p02_2p5hz_phase0__v1
+- hunav_robot_on_person_collision__p02_10hz_phase0__v1
+- hunav_robot_on_person_collision__p02_100hz_phase0__v1
+- hunav_robot_on_person_collision__p03_2p5hz_phase0__v1
+- hunav_robot_on_person_collision__p03_10hz_phase0__v1
+- hunav_robot_on_person_collision__p03_100hz_phase0__v1
+- hunav_robot_on_person_collision__p04_2p5hz_phase0__v1
+- hunav_robot_on_person_collision__p04_10hz_phase0__v1
+- hunav_robot_on_person_collision__p04_100hz_phase0__v1
+- hunav_robot_on_person_collision__p05_2p5hz_phase0__v1
+- hunav_robot_on_person_collision__p05_10hz_phase0__v1
+- hunav_robot_on_person_collision__p05_100hz_phase0__v1
+- hunav_robot_on_person_collision__opposing_gm005cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g000cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g001cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g002cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g003cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g040cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g045cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g050cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g115cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g120cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g125cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g355cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g360cm_10hz__v1
+- hunav_robot_on_person_collision__opposing_g365cm_10hz__v1
+- hunav_robot_on_person_collision__crossing_g000cm_10hz__v1
+- hunav_robot_on_person_collision__crossing_gm005cm_10hz__v1
+- hunav_robot_on_person_collision__overtaking_g000cm_10hz__v1
+- hunav_robot_on_person_collision__overtaking_gm005cm_10hz__v1
+- hunav_robot_on_person_collision__stop_g000cm_10hz__v1
+- hunav_robot_on_person_collision__stop_gm005cm_10hz__v1
+- hunav_robot_on_person_collision__curved_g000cm_10hz__v1
+- hunav_robot_on_person_collision__curved_gm005cm_10hz__v1
+- hunav_robot_on_person_collision__overtaking_gm005cm_2p5hz__v1
+- hunav_robot_on_person_collision__overtaking_gm005cm_100hz__v1
+- hunav_robot_on_person_collision__stationary_robot_g020cm_10hz__v1
+- hunav_robot_on_person_collision__stationary_robot_gm005cm_10hz__v1
+- hunav_robot_on_person_collision__multiple_people_10hz__v1
+- hunav_robot_on_person_collision__single_sample__v1
+- hunav_robot_on_person_collision__no_people_10hz__v1
+- hunav_robot_on_person_collision__band_edges_exact__v1
+- hunav_robot_on_person_collision__contact_head_on_robot_faster__v1
+- hunav_robot_on_person_collision__contact_head_on_equal_speeds__v1
+- hunav_robot_on_person_collision__contact_rear_person_faster__v1
+- hunav_robot_on_person_collision__contact_left_side_person_faster__v1
+- hunav_robot_on_person_collision__contact_right_side_person_faster__v1
+- hunav_robot_on_person_collision__contact_equal_angles_equal_speeds__v1
+- hunav_robot_on_person_collision__contact_equal_angles_unequal_speeds__v1
+- hunav_robot_on_person_collision__coincident_equal_speeds__v1
+- hunav_robot_on_person_collision__coincident_unequal_speeds__v1
+- hunav_robot_on_person_collision__contact_reverse_robot_speed_signed__v1
+- hunav_robot_on_person_collision__three_people_contact_same_sample__v1
+fixture_files:
+- fixtures/hunav_robot_on_person_collision/golden.json
+conformance:
+  status_basis: every advertised fixture matched the executed upstream output (tests/test_e0_extra_conformance.py, tolerances predeclared in evidence/e0-extra-tolerance-predeclaration.json); promoted 2026-09-30
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator
+    or ROS run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - hunav_robot_on_person_collision__person_absent_some_frames__v1
+  - hunav_robot_on_person_collision__agents_longer_than_robot__v1
+  - hunav_robot_on_person_collision__agents_shorter_than_robot__v1
+  - hunav_robot_on_person_collision__nonfinite_position__v1
+  - hunav_robot_on_person_collision__nonfinite_yaw__v1
+  - hunav_robot_on_person_collision__empty_n0__v1
+  - hunav_robot_on_person_collision__float32_message_fields_opposing_g360cm_10hz__v1
+native_parameters: {}
+parameters: {}
+requirements_native:
+  robot_channels:
+  - xy_m
+  - yaw_rad
+  - linear_vel_mps
+  human_channels:
+  - xy_m
+  - yaw_rad
+  - linear_vel_mps
+  - radius_m
+  robot_radius: true
+  humans: optional_synchronized
+  time_grid: strictly_increasing
+  min_samples: 1
+requirements:
+  robot_channels:
+  - xy_m
+  - yaw_rad
+  human_channels:
+  - xy_m
+  - radius_m
+  robot_radius: true
+  humans: required_synchronized
+  time_grid: strictly_increasing
+  min_samples: 2
+adapter_channel_rule: 'HuNavSim collisions: robot and person speed = supplied linear_vel_mps when present, otherwise
+  |velocity| from positions by central differences; heading = supplied yaw_rad when present, otherwise the direction
+  of that velocity. Other scores use supplied channels only.'
+registered_from_draft: dev/upstream_harness/extra-profile-drafts/hunav_robot_on_person_collision.yaml

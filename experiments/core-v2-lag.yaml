@@ -1,0 +1,20 @@
+schema_version: 1
+protocol_id: core-v2-lag
+title: Clock offset between robot and person logs (declared secondary experiment on the E4 encounters)
+purpose: >
+  In HRI studies the robot's position often comes from its own localisation and the person's from a separate tracker,
+  frequently on a different clock. This experiment holds the motion fixed and offsets the person's log against the
+  robot's, then measures how the minimum clearance and every benchmark's intrusion and collision verdict change.
+encounters: the core-v2 E4 analytic encounters (5 kinds, 37 test distances from -0.30 to 1.50 m in 0.05 m steps, 0.30 m bodies)
+rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+sampling: clean (no added position error); time grid start as in core-v2 (the robot's closest approach is sampled)
+lags_ms: [-100, -50, -20, 0, 20, 50, 100]
+lag_definition: >
+  A positive lag means the person's stream is late: the person sample labelled t holds the person's true position at
+  t - lag. The robot stream is unchanged. Lag 0 reproduces the clean E4 cases exactly.
+evaluations: same as core-v2 (minimum-distance values, intrusion and collision verdicts)
+analysis:
+  clearance_change: per kind, rate and lag, the change in HuNavSim's sampled minimum clearance and in the between-sample reference relative to lag 0 (max absolute and median over test distances)
+  verdict_change: per rule, rate and lag, the number of encounters whose verdict differs from lag 0
+  disagreement: intrusion and collision disagreement counts per lag (core-v2 rules)
+reporting_commitment: results are reported in the artifact whatever they show; the paper may summarise them in one sentence

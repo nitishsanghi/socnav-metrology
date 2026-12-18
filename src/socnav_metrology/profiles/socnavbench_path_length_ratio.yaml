@@ -1,0 +1,96 @@
+schema_version: 1
+id: socnavbench.path_length_ratio@2724ea85ff22:contract1
+family: path_geometry
+implementation: socnav_metrology.metrics.socnavbench:path_length_ratio_native
+adapter: socnav_metrology.adapters:socnavbench_path_length_ratio
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/CMU-TBD/SocNavBench
+  commit: 2724ea85ff22ca61a88ee95285dfc3fa056656c6
+  path: metrics/cost_functions.py
+  function: path_length_ratio
+  helper_functions: [path_length (76-81)]
+  lines: [84, 105]
+  sha256: c6cd33bab0c63f4d1a914585d84f0e25c1547fbc5127608162b9111f25e3fc90
+  licence: MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)
+caller_and_reporting_layer:
+  caller: metrics/metrics_sim_utils.py path_length_ratio (160-177) called by Simulator.generate_episode_score_report
+  reporting_goal: the episode-score wrapper always passes robot.goal_config (explicit goal policy)
+  export: scalar stored in the pickled episode_score dict without rounding
+  documentation_mismatch: the docstring says displacement/distance; the code returns (distance + 1e-5)/displacement
+port:
+  revision: contract1-r1
+  package_version: 0.1.0a0
+required_channels: [xy_m]
+requirements:
+  robot_channels: [xy_m]
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 1
+  goal:
+    default_policy: endpoint
+    policies: [endpoint, explicit]
+parameters:
+  goal_policy:
+    default: endpoint
+    allowed: [endpoint, explicit]
+    meaning: endpoint = omitted goal_config (last observed position); explicit = supplied goal_xy_m (the episode-score wrapper's choice)
+channel_semantics:
+  xy_m: robot positions (two columns; a three-column input drops its last column upstream)
+  goal_xy_m: used only under goal_policy=explicit
+semantics:
+  quantity: (polyline length + 1e-5) / start-to-goal displacement
+  input_channel: position
+  units: dimensionless
+  aggregation: scalar
+  time_source: none
+native_output:
+  kind: scalar_float64
+  shape: []
+  units: dimensionless
+  formula: (sum ||x_i+1 - x_i|| + 1e-5) / ||goal - x_0||
+  rounding: none
+supported_domain:
+  minimum_samples: 1
+  positions: finite float64
+  zero_displacement: upstream returns +inf with a RuntimeWarning; release status nonfinite_output (native null, diagnostic records +infinity)
+outside_domain_behavior:
+  zero_samples: upstream raises IndexError; not representable (empty tracks are invalid_input)
+  three_column_trajectory_with_three_element_goal: upstream raises ValueError (broadcast); the adapter always supplies two columns
+  nonfinite_position: upstream returns nan; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: numpy.float64 for supplied float64 arrays
+  rationale: identical numpy operation sequence (diff, power, sum, sqrt, sum, +1e-5, linalg.norm, divide); bitwise agreement expected
+fixtures:
+  - socnavbench_path_length_ratio__straight_3pt_2col__v1
+  - socnavbench_path_length_ratio__detour_2col__v1
+  - socnavbench_path_length_ratio__detour_2col_explicit_endpoint_goal__v1
+  - socnavbench_path_length_ratio__detour_2col_aspirational_goal__v1
+  - socnavbench_path_length_ratio__detour_3col_omitted_goal__v1
+  - socnavbench_path_length_ratio__detour_3col_goal_2col__v1
+  - socnavbench_path_length_ratio__detour_translated__v1
+  - socnavbench_path_length_ratio__zero_displacement_loop__v1
+  - socnavbench_path_length_ratio__stationary__v1
+  - socnavbench_path_length_ratio__single_point__v1
+  - socnavbench_path_length_ratio__p01_robot_10hz_phase0__v1
+  - socnavbench_path_length_ratio__p05_robot_10hz_phase0__v1
+  - socnavbench_path_length_ratio__wrapper_goal_at_endpoint__v1
+  - socnavbench_path_length_ratio__wrapper_goal_beyond_endpoint__v1
+fixture_files:
+  - fixtures/socnavbench_path_length_ratio/golden.json
+applicable_observation_models: [position_additive (E1-P)]
+known_limits:
+  - The primary E1 profile uses the omitted-goal (endpoint) policy; the episode-score wrapper uses the configured goal. Both are recorded in the signature parameters.
+  - Positive path-length bias under position noise is established prior art (e.g. Ranacher et al.).
+conformance:
+  status_basis: every advertised closure-set fixture matched the pinned upstream output (max abs diff 0.0)
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  evidence: evidence/e0-conformance-report.json
+  promoted_at_utc: "2026-09-25T20:57:05Z"
+  documented_outside_domain_or_diagnostic_fixtures:
+    - socnavbench_path_length_ratio__detour_3col_goal_3col__v1
+    - socnavbench_path_length_ratio__empty__v1
+    - socnavbench_path_length_ratio__nonfinite_position__v1

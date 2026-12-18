@@ -1,0 +1,169 @@
+{
+  "advertised_fixtures_total": 1365,
+  "all_passed": true,
+  "benchmarks": [
+    {
+      "advertised_fixtures": 216,
+      "benchmark": "CrowdNav",
+      "commit": "20d678085c06",
+      "conformance_tests_passed": true,
+      "conformance_tests_run": 30,
+      "licence": "MIT",
+      "outside_domain_fixtures": 16,
+      "profiles": 4,
+      "toolchain_dependent_profiles": 0
+    },
+    {
+      "advertised_fixtures": 225,
+      "benchmark": "CrowdNav++",
+      "commit": "390773137be0",
+      "conformance_tests_passed": true,
+      "conformance_tests_run": 38,
+      "licence": "MIT",
+      "outside_domain_fixtures": 30,
+      "profiles": 5,
+      "toolchain_dependent_profiles": 0
+    },
+    {
+      "advertised_fixtures": 387,
+      "benchmark": "HuNavSim",
+      "commit": "35c2d81fc0e8",
+      "conformance_tests_passed": true,
+      "conformance_tests_run": 58,
+      "licence": "MIT",
+      "outside_domain_fixtures": 62,
+      "profiles": 10,
+      "toolchain_dependent_profiles": 0
+    },
+    {
+      "advertised_fixtures": 204,
+      "benchmark": "SRPB",
+      "commit": "92db40f9a069",
+      "conformance_tests_passed": true,
+      "conformance_tests_run": 35,
+      "licence": "BSD-3-Clause",
+      "outside_domain_fixtures": 24,
+      "profiles": 7,
+      "toolchain_dependent_profiles": 1
+    },
+    {
+      "advertised_fixtures": 117,
+      "benchmark": "SocNavBench",
+      "commit": "2724ea85ff22",
+      "conformance_tests_passed": true,
+      "conformance_tests_run": 58,
+      "licence": "MIT",
+      "outside_domain_fixtures": 26,
+      "profiles": 6,
+      "toolchain_dependent_profiles": 0
+    },
+    {
+      "advertised_fixtures": 216,
+      "benchmark": "iGibson Social Nav",
+      "commit": "c1bc8e8a8d26",
+      "conformance_tests_passed": true,
+      "conformance_tests_run": 26,
+      "licence": "MIT",
+      "outside_domain_fixtures": 20,
+      "profiles": 4,
+      "toolchain_dependent_profiles": 0
+    }
+  ],
+  "created_at_utc": "2026-12-16T05:54:51Z",
+  "environment": {
+    "python": "3.11.16"
+  },
+  "fixture_files_sha256": {
+    "fixtures/crowdnav_collision/golden.json": "b94850059cd95159c3bae95d0dee2627ca36cefe9b27658185f62218e719d63c",
+    "fixtures/crowdnav_danger_frequency/golden.json": "071a5a1cd94336561d36f1f88b43c6983da3402dd054cd9d69c7db655046d89f",
+    "fixtures/crowdnav_danger_min_separation/golden.json": "d3219028303f8a6a6a3a1fc0a21873f522cc0964f1b3634c9046cc84b8f0dc12",
+    "fixtures/crowdnav_pp_episode_outcome/golden.json": "19552e1f31ddfebc01c590bccdc5fd47cda3f1cafcef37560596646ec3a41dfd",
+    "fixtures/crowdnav_pp_intrusion_ratio/golden.json": "ec35665c608b629c18391e9670f37b8823f57c8fce049542db91a13253c31880",
+    "fixtures/crowdnav_pp_navigation_time/golden.json": "5fe38565b2978d5a74b20b2fca21126d6b6aef061f200fe6b4eacd6bf9984214",
+    "fixtures/crowdnav_pp_path_length/golden.json": "b55a709a64ad90d3e9d6f5f8f58d006eb098e1b67a5584b080fe7f0f1c0737ef",
+    "fixtures/crowdnav_pp_social_distance_during_intrusions/golden.json": "0ac4d6611df91320d816fe529ced9491cff1306cdcd9cbddc10428004e81c3e3",
+    "fixtures/crowdnav_success_nav_time/golden.json": "506df9fee0427a35149dea34fc42942aaec8c76c8dd72a8dca26c50cbb7321ed",
+    "fixtures/hunav_avg_acceleration/golden.json": "c512b4a509ac0e61e0e79d58391fba018694743a50d07273033f50fde774e16f",
+    "fixtures/hunav_avg_overacceleration/edge_domain.json": "af389c6f359af1e4c4b2d9a9df0ba1f677bb9282e5d64dfc74a7c32f19e01678",
+    "fixtures/hunav_avg_overacceleration/golden.json": "b4f3a3897914d84880ef7eacd831f112ef35b207a76f16ac2eb95a06da35b139",
+    "fixtures/hunav_cumulative_heading_changes/golden.json": "3a9cdec357c10ed4f56301210aef633202ce173f96f8ab71184d72650b281ce0",
+    "fixtures/hunav_intimate_space_intrusions/golden.json": "b3ee9aaa4ddca639dee670cf94048ab852d0d3ed12cbf0b63ef6545261f6c070",
+    "fixtures/hunav_minimum_distance_to_people/golden.json": "f3db3df206ce92a0616bc8ee90ca5dab1e1063cb2475d25dd05ba6559d0e73c8",
+    "fixtures/hunav_person_on_robot_collision/golden.json": "51e17cc1395ccda6b963da9892aa253f51beb40bab9db2ed017dec812603688b",
+    "fixtures/hunav_personal_space_intrusions/golden.json": "e33e236edc014a8281ed6f131a2b07fc5035a92434b92a0105cca978c808ec91",
+    "fixtures/hunav_robot_on_person_collision/golden.json": "e2f1e85fea11efbd2fcf9f8c7d75f64caee3b1e3ba2494df7e0f5e7e81acf608",
+    "fixtures/hunav_robot_path_length/golden.json": "431284d1ad87f8dbbbc6277f09c3b3f3d996109f33a24df29f6f5144360d14c8",
+    "fixtures/hunav_social_space_intrusions/golden.json": "71158e0f69587a5ef194f5417438483612c317b0b06b13698ba9c0d04a8d5190",
+    "fixtures/igibson_pedestrian_collision/golden.json": "453bd81afc44c59f130de2e373e5c2be4a96d1efd73bb7477d1966969a7adf72",
+    "fixtures/igibson_personal_space_violation_steps/golden.json": "abe6ba696923c06e756df727fe21523c693934069f8ce9fd86c1f14e660ceb3d",
+    "fixtures/igibson_psc/golden.json": "a32d12e4fb002f51b115de7d681b268923424a29231cbb9e01161217ad0eb7dc",
+    "fixtures/igibson_success/golden.json": "31cf87d155d4451278e586de5fea1991b17c9714fcde3eb442ad2c86c060609e",
+    "fixtures/socnavbench_closest_pedestrian_distance/golden.json": "65275ab4d7a2b3a551d36a52772dee395d8d9f7bdbb3d616ae725db82d4d905a",
+    "fixtures/socnavbench_path_irregularity/golden.json": "475cb798b37fee7cfa5970df75d6aacc4fbed69749b65ad931b2028bc236c653",
+    "fixtures/socnavbench_path_length/golden.json": "ed569cede13e099254275cee307adf9be119809515870d5d8f11d975effac798",
+    "fixtures/socnavbench_path_length_ratio/golden.json": "8a8d6534fa7c3674bf06cb5273d8202ff3a794e4cf9decf4e9964723f26b3aa5",
+    "fixtures/socnavbench_robot_acceleration/golden.json": "d70bb7994816ff3c6b114736d6db589f83ca79484c24c3fe61e06160ea47e7b2",
+    "fixtures/socnavbench_robot_jerk/golden.json": "d8a9d4c8b143932c7ddb9a3dbcfdd13b89d54b268aec455d5020cd58f4c60b6f",
+    "fixtures/srpb_cumulative_heading_change/golden.json": "358b693a03bf22185eeeed71f7a6dec24a3915518334c47f2c04357a6d879678",
+    "fixtures/srpb_goal_reached/golden.json": "82738cbb644cc0b3edf0ae1b39cafd1d72463134db381ba36dbf23f158b8ca36",
+    "fixtures/srpb_heading_change_smoothness/golden.json": "eb6ba9c184aa06e21cd344abf9090576da39b7fe806d7183e04fc58e56a73abc",
+    "fixtures/srpb_motion_efficiency/golden.json": "b4f7790e4f8621869c8a1040336b5832ccab2b9eedb5b31bc3542332e73fb850",
+    "fixtures/srpb_path_linear_length/golden.json": "f16c6cc8113be7280c8f37eb35e8559631978b90d0bb65e23ecc33e9fbc1134e",
+    "fixtures/srpb_personal_space_intrusion/golden.json": "6ead9c89b9e973d29cb215e4c5733faca4c1bbee01eaf6c4ba6510ad276167b6",
+    "fixtures/srpb_velocity_smoothness/golden.json": "b14a6a48c6e13c39175dad51b49c22253872ac64485ab338dfc704a70ca5e114"
+  },
+  "modules": {
+    "test_crowdnav_conformance": {
+      "errors": 0,
+      "failures": 0,
+      "module": "test_crowdnav_conformance",
+      "passed": true,
+      "present": true,
+      "tests_run": 30
+    },
+    "test_crowdnav_pp_conformance": {
+      "errors": 0,
+      "failures": 0,
+      "module": "test_crowdnav_pp_conformance",
+      "passed": true,
+      "present": true,
+      "tests_run": 38
+    },
+    "test_e0_conformance": {
+      "errors": 0,
+      "failures": 0,
+      "module": "test_e0_conformance",
+      "passed": true,
+      "present": true,
+      "tests_run": 24
+    },
+    "test_e0_extra_conformance": {
+      "errors": 0,
+      "failures": 0,
+      "module": "test_e0_extra_conformance",
+      "passed": true,
+      "present": true,
+      "tests_run": 34
+    },
+    "test_igibson_conformance": {
+      "errors": 0,
+      "failures": 0,
+      "module": "test_igibson_conformance",
+      "passed": true,
+      "present": true,
+      "tests_run": 26
+    },
+    "test_srpb_conformance": {
+      "errors": 0,
+      "failures": 0,
+      "module": "test_srpb_conformance",
+      "passed": true,
+      "present": true,
+      "tests_run": 35
+    }
+  },
+  "package_version": "0.2.0a1",
+  "profiles": 36,
+  "schema_version": 1,
+  "task": "E0-BENCHMARKS"
+}

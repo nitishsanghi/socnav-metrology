@@ -1,0 +1,95 @@
+schema_version: 1
+id: socnavbench.robot_jerk@2724ea85ff22:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.socnavbench:robot_jerk_native
+adapter: socnav_metrology.adapters:socnavbench_robot_jerk
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/CMU-TBD/SocNavBench
+  commit: 2724ea85ff22ca61a88ee95285dfc3fa056656c6
+  path: metrics/metrics_sim_utils.py
+  function: robot_jerk
+  lines: [106, 122]
+  sha256: d17c83dbaa5f0b3c3a99968b61c6aae5c39985ca121b6e4310a6406aebf26e1e
+  trajectory_accessor: trajectory/trajectory.py Trajectory.position_and_heading_nk3 (379-387), sha256 b71612f46e7aa61b0f6a9b5a7ad298c6beb4eee7aa6b5e2f7753d45e69052ef1
+  licence: MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)
+caller_and_reporting_layer:
+  caller: simulators/simulator.py Simulator.generate_episode_score_report dispatches metrics_sim_utils.robot_jerk (inspected)
+  export: returned array stored in the pickled episode_score dict without rounding or reduction
+  storage: Trajectory arrays default to float32 (trajectory.py line 24); SystemConfig.from_pos3 builds float32 arrays (lines 702-710)
+port:
+  revision: contract1-r1
+  package_version: 0.1.0a0
+required_channels: [xy_m, timestamps_ns]
+requirements:
+  robot_channels: [xy_m]
+  humans: ignored
+  time_grid: exactly_regular
+  min_samples: 2
+parameters: {}
+channel_semantics:
+  xy_m: robot position trajectory; the wrapper drops the heading column before differencing
+  timestamps_ns: used only to derive dt = step_ns/1e9 from an exactly regular grid (upstream uses the simulator configuration dt)
+semantics:
+  quantity: vector third finite difference of position divided by dt^3
+  input_channel: position
+  units: m/s^3
+  aggregation: sequence of N-3 two-dimensional vectors (no reduction)
+  time_source: simulator configuration dt
+native_output:
+  kind: ndarray_float64
+  shape: [max(N-3, 0), 2]
+  units: m/s^3
+  formula: diff(diff(diff(xy)/dt)/dt)/dt
+  rounding: none
+  added_summaries:
+    vector_jerk_rms: project aggregation sqrt(mean(jx^2+jy^2)); null for an empty sequence; not an upstream output
+supported_domain:
+  minimum_samples: 2 (2 and 3 samples return an empty (0,2) array)
+  timestamps: exactly equal positive integer-nanosecond steps
+  positions: finite float64 supplied values
+outside_domain_behavior:
+  one_sample: upstream raises IndexError after np.squeeze removes the time axis; release status unsupported
+  irregular_grid: not representable upstream (single dt); release status unsupported
+  float32_storage: upstream simulator stores float32 positions; the contract audits the wrapper on supplied float64 arrays; fixtures p05_arc_float32_storage_* document the storage effect
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: numpy.float64 for supplied float64 arrays (float32 in the default simulator storage)
+  rationale: the port repeats the identical numpy operation sequence (three np.diff calls, each divided by the Python-float dt); bitwise agreement is expected; an operation reordering would produce differences up to 8 ulp(|x|)/h^3 (about 1.5e-8 on the far-origin case) and must be investigated, not absorbed
+fixtures:
+  - socnavbench_robot_jerk__cubic_straight_h50000000__v1
+  - socnavbench_robot_jerk__cubic_straight_h100000000__v1
+  - socnavbench_robot_jerk__cubic_straight_h10000000__v1
+  - socnavbench_robot_jerk__quadratic_straight_h50000000__v1
+  - socnavbench_robot_jerk__p05_arc_10hz_phase0__v1
+  - socnavbench_robot_jerk__p01_straight_2p5hz_phase0__v1
+  - socnavbench_robot_jerk__stationary_n10__v1
+  - socnavbench_robot_jerk__heading_values_changed__v1
+  - socnavbench_robot_jerk__cubic_straight_n8__v1
+  - socnavbench_robot_jerk__cubic_straight_n8_translated__v1
+  - socnavbench_robot_jerk__cubic_straight_n8_rotated__v1
+  - socnavbench_robot_jerk__short_n4__v1
+  - socnavbench_robot_jerk__short_n3__v1
+  - socnavbench_robot_jerk__short_n2__v1
+  - socnavbench_robot_jerk__cubic_straight_n8_far_origin__v1
+  - socnavbench_robot_jerk__p05_arc_float64_storage_h10000000__v1
+  - socnavbench_robot_jerk__p05_arc_float64_storage_h50000000__v1
+fixture_files:
+  - fixtures/socnavbench_robot_jerk/golden.json
+applicable_observation_models: [position_additive (E1-P)]
+known_limits:
+  - Fixed-dt legacy function; irregular grids require an explicit, recorded resampling step.
+  - Under the simulator's default float32 storage, third differencing amplifies storage quantization; this contract does not include that storage step.
+conformance:
+  status_basis: every advertised closure-set fixture matched the pinned upstream output (max abs diff 0.0)
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  evidence: evidence/e0-conformance-report.json
+  promoted_at_utc: "2026-09-25T20:57:05Z"
+  documented_outside_domain_or_diagnostic_fixtures:
+    - socnavbench_robot_jerk__short_n1__v1
+    - socnavbench_robot_jerk__empty_n0__v1
+    - socnavbench_robot_jerk__nonfinite_position__v1
+    - socnavbench_robot_jerk__p05_arc_float32_storage_h10000000__v1
+    - socnavbench_robot_jerk__p05_arc_float32_storage_h50000000__v1

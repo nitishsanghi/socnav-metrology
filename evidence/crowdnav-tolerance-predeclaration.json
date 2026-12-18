@@ -1,0 +1,83 @@
+{
+  "comparison_rule": "floats: math.isclose(actual, expected, rel_tol=rtol, abs_tol=atol); bool/int/str/None, list lengths, dict keys and the int-vs-float type of fallback values (average_min_dist 0, avg_nav_time_s = time_limit, timeout_times) exact; no nonfinite outputs are expected in the advertised domain",
+  "fixture_files_sha256": {
+    "fixtures/crowdnav_collision/golden.json": "b94850059cd95159c3bae95d0dee2627ca36cefe9b27658185f62218e719d63c",
+    "fixtures/crowdnav_danger_frequency/golden.json": "071a5a1cd94336561d36f1f88b43c6983da3402dd054cd9d69c7db655046d89f",
+    "fixtures/crowdnav_danger_min_separation/golden.json": "d3219028303f8a6a6a3a1fc0a21873f522cc0964f1b3634c9046cc84b8f0dc12",
+    "fixtures/crowdnav_success_nav_time/golden.json": "506df9fee0427a35149dea34fc42942aaec8c76c8dd72a8dca26c50cbb7321ed"
+  },
+  "generator_sha256_at_declaration": {
+    "dev/upstream_harness/crowdnav/crowdnav_upstream.py": "7b96f019163fe2ddb3a0142d09251a03ebb3f56ced660199d96c242095d2dc64",
+    "dev/upstream_harness/crowdnav/generate_crowdnav_fixtures.py": "ba641e8ac621071945d2697b07b86fe29138d8c69b35d85c118d4703c18e1c3f"
+  },
+  "parity_tests_run_before_this_record": false,
+  "platform": {
+    "machine": "x86_64",
+    "numpy_version": "2.4.6",
+    "python_version": "3.11.16"
+  },
+  "port_file_sha256_at_declaration": {
+    "src/socnav_metrology/metrics/crowdnav.py": "515c54d2b066463ff35f40ab2f58fc2a0d95668bcf35671003c58ccf60a6d528"
+  },
+  "profiles": [
+    {
+      "draft_file": "dev/upstream_harness/crowdnav/profile-drafts/crowdnav_collision.yaml",
+      "fixture_file": "fixtures/crowdnav_collision/golden.json",
+      "outputs": "collision flags/steps (exact) and collision_rate, collision_times (float)",
+      "profile_id": "crowdnav.collision@20d678085c06:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream scalar operation order per step (relative position and velocity differences, end = start + v*time_step, projection parameter with [0,1] clamp, np.linalg.norm of 2-tuples, subtract human then robot radius, np.cos/np.sin(r + theta) for unicycle, commanded end position, float-accumulated global_time) and the explorer's left-to-right sums; bitwise agreement is expected. 1e-12 only guards against platform libm/BLAS differences in float outputs. Discrete outputs (outcomes, collision flags, step indices, danger counts, list lengths, int-vs-float fallbacks) are compared exactly: a flipped threshold decision is never absorbed by a tolerance and must be investigated.",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float and numpy.float64 scalars (np.linalg.norm, np.cos/np.sin)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/crowdnav/profile-drafts/crowdnav_danger_frequency.yaml",
+      "fixture_file": "fixtures/crowdnav_danger_frequency/golden.json",
+      "outputs": "danger counts/steps (exact) and num_step, frequency (float)",
+      "profile_id": "crowdnav.danger_frequency@20d678085c06:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream scalar operation order per step (relative position and velocity differences, end = start + v*time_step, projection parameter with [0,1] clamp, np.linalg.norm of 2-tuples, subtract human then robot radius, np.cos/np.sin(r + theta) for unicycle, commanded end position, float-accumulated global_time) and the explorer's left-to-right sums; bitwise agreement is expected. 1e-12 only guards against platform libm/BLAS differences in float outputs. Discrete outputs (outcomes, collision flags, step indices, danger counts, list lengths, int-vs-float fallbacks) are compared exactly: a flipped threshold decision is never absorbed by a tolerance and must be investigated.",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float and numpy.float64 scalars (np.linalg.norm, np.cos/np.sin)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/crowdnav/profile-drafts/crowdnav_danger_min_separation.yaml",
+      "fixture_file": "fixtures/crowdnav_danger_min_separation/golden.json",
+      "outputs": "per-Danger-step projected clearances and their average (float); list lengths exact",
+      "profile_id": "crowdnav.danger_min_separation@20d678085c06:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream scalar operation order per step (relative position and velocity differences, end = start + v*time_step, projection parameter with [0,1] clamp, np.linalg.norm of 2-tuples, subtract human then robot radius, np.cos/np.sin(r + theta) for unicycle, commanded end position, float-accumulated global_time) and the explorer's left-to-right sums; bitwise agreement is expected. 1e-12 only guards against platform libm/BLAS differences in float outputs. Discrete outputs (outcomes, collision flags, step indices, danger counts, list lengths, int-vs-float fallbacks) are compared exactly: a flipped threshold decision is never absorbed by a tolerance and must be investigated.",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float and numpy.float64 scalars (np.linalg.norm, np.cos/np.sin)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/crowdnav/profile-drafts/crowdnav_success_nav_time.yaml",
+      "fixture_file": "fixtures/crowdnav_success_nav_time/golden.json",
+      "outputs": "success flags/counts (exact) and success_rate, success_times, avg_nav_time (float)",
+      "profile_id": "crowdnav.success_nav_time@20d678085c06:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream scalar operation order per step (relative position and velocity differences, end = start + v*time_step, projection parameter with [0,1] clamp, np.linalg.norm of 2-tuples, subtract human then robot radius, np.cos/np.sin(r + theta) for unicycle, commanded end position, float-accumulated global_time) and the explorer's left-to-right sums; bitwise agreement is expected. 1e-12 only guards against platform libm/BLAS differences in float outputs. Discrete outputs (outcomes, collision flags, step indices, danger counts, list lengths, int-vs-float fallbacks) are compared exactly: a flipped threshold decision is never absorbed by a tolerance and must be investigated.",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float and numpy.float64 scalars (np.linalg.norm, np.cos/np.sin)"
+      }
+    }
+  ],
+  "purpose": "Tolerances for the CrowdNav profile drafts declared before any port-vs-fixture parity comparison was executed",
+  "recorded_at_utc": "2026-09-30T11:57:37Z",
+  "schema_version": 1,
+  "upstream": {
+    "commit": "20d678085c06831e658a65b9e20c8bb6f6ecdc10",
+    "repository": "https://github.com/vita-epfl/CrowdNav"
+  }
+}

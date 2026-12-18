@@ -1,0 +1,102 @@
+[
+  {
+    "check": "counts_reconcile",
+    "detail": {
+      "expected": {
+        "nominal": 42000,
+        "unique": 35000
+      },
+      "observed": {
+        "nominal": 42000,
+        "unique": 35000
+      }
+    },
+    "pass": true
+  },
+  {
+    "check": "case_keys_equal_enumeration",
+    "detail": {
+      "missing": 0,
+      "unexpected": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "trial_ids",
+    "detail": {
+      "first": [
+        0,
+        1,
+        2
+      ],
+      "last": [
+        97,
+        98,
+        99
+      ]
+    },
+    "pass": true
+  },
+  {
+    "check": "unique_case_keys",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "pairing_single_phase_per_scenario_trial",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "phase_range",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "exact_sample_counts",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "paired_8s_durations",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "pairing_with_e1p_phase_and_observed_sha256",
+    "detail": {
+      "cases": 35000,
+      "e1p_rows": "results/core-v1/e1-position/rows.csv.gz",
+      "identical": 35000,
+      "matched_keys": 35000
+    },
+    "pass": true
+  },
+  {
+    "check": "noise_pairing_across_rates_and_sigma",
+    "detail": {
+      "max_abs_unit_deviation": 4.440892098500626e-14,
+      "person_streams_checked": 4770,
+      "traces_checked": 9540
+    },
+    "pass": true
+  },
+  {
+    "check": "zero_noise_identity",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "zero_noise_process_label",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "failures_recorded",
+    "detail": {
+      "failure_records": 5000,
+      "rows_with_non_ok_status": 5000
+    },
+    "pass": true
+  }
+]

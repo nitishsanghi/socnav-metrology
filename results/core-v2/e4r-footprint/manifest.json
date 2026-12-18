@@ -1,0 +1,44 @@
+{
+  "base_protocol_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+  "command": "scripts/run_e4r_footprint.py --data-dir <THOR-MAGNI v1.1 extracted> --output results/core-v2/e4r-footprint --workers 24",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_min",
+    "ref_segment",
+    "crowdnav_danger",
+    "crowdnav_collision",
+    "crowdnav_pp_intrusion",
+    "crowdnav_pp_collision",
+    "igibson_violation",
+    "igibson_collision",
+    "srpb_violation",
+    "hunav_intimate",
+    "hunav_personal",
+    "hunav_collision",
+    "snb_closest"
+  ],
+  "outputs_sha256": {
+    "e4r_footprint_disagreement.csv": "fdbb719651fbf3b63d41c42a58738fbf98c235aaa8c5b74db7c816d7a2e960d3",
+    "e4r_footprint_verdict_counts.csv": "d68893747f1570da69d40f193db8533db036f0fd0aab21b1af2d0b7506739f75",
+    "rows.csv.gz": "17941190c35c45f987d4267740eeecbfd8eeed22ebb1fbed7f908c6937eecaaf"
+  },
+  "package_version": "0.2.0a1",
+  "person_radius_m": 0.3,
+  "protocol": "core-v2-e4r-footprint",
+  "protocol_sha256": "2d1971e2ca3277285256e47e5244e149df99c6c29556176cb78b369029d8eefa",
+  "robot_radii_m": [
+    0.3,
+    0.38,
+    0.5
+  ],
+  "rows": 819,
+  "runtime_s": 4.5,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T06:27:30Z",
+  "task": "E4-R footprint sensitivity",
+  "workers": 24
+}

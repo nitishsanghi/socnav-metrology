@@ -1,0 +1,123 @@
+# DRAFT profile record (not bundled, not registered). Mirrors src/socnav_metrology/profiles/*.yaml;
+# the lead integrates the adapter and registers it. adapter is null until then.
+schema_version: 1
+id: hunav.cumulative_heading_changes@35c2d81fc0e8:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.hunav:cumulative_heading_changes_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_function_check
+draft_note: Not registered. Adapter and registration are left to integration.
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: cumulative_heading_changes
+  lines:
+  - 152
+  - 171
+  helper_functions: []
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics via hunav_metrics.metrics['cumulative_heading_changes']
+    (inspected, not executed)
+  summary_export: metric[0] written to the results CSV (pandas.DataFrame.to_csv) without rounding
+  sequence_export: metric[1] written to the steps CSV only when len(metric) > 1 and its length equals the time-stamp count
+  record_truncation: check_data truncates agents and robot lists to their common length
+port:
+  revision: contract1-r1-draft
+  package_version: 0.1.0a2
+required_channels:
+- yaw_rad
+requirements:
+  robot_channels:
+  - xy_m
+  - yaw_rad
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 1
+helper_dependency:
+  package: ROS angles (Python module angles/__init__.py, BSD-3-Clause)
+  functions: 'shortest_angular_distance(from, to) = normalize_angle(to - from); normalize_angle(a): a % (2 pi), minus 2
+    pi when > pi (result in (-pi, pi])'
+  executed_copy: ROS 2 Jazzy angles 1.16.1 installed package, sha256 67cfe4bef41185c93046d3796c70e6e432b879c05e208756ca1a8aebcc0e6bab
+  target_distribution_note: HuNav at this commit targets ROS 2 Humble (angles 1.15.x); equivalence of the Python helpers
+    across these releases was not verified locally
+parameters: {}
+channel_semantics:
+  yaw_rad: robot heading (hunav_msgs/Agent.yaw, float32 in transport; supplied float64 values; fixture float32_message_yaw_p05_100hz
+    documents transport rounding)
+  xy_m: not used by the calculation
+  timestamps_ns: not used
+semantics:
+  quantity: sum of absolute wrapped heading steps
+  input_channel: robot yaw
+  units: rad
+  aggregation: sum over N-1 steps; per-step list with leading 0.0
+  time_source: sample order
+native_output:
+  kind: heterogeneous_list
+  shape:
+  - scalar_total
+  - step_sequence_N
+  units: rad
+  formula: total = sum_i |normalize_angle(yaw_{i+1} - yaw_i)|; steps = [0.0, |...|, ...]
+  type_note: total is the int 0 for fewer than two samples (integer accumulator)
+  rounding: none
+  added_summaries:
+    native_total: metric[0]
+supported_domain:
+  minimum_samples: 1
+  yaw: finite float64, any range (wrapped per step)
+outside_domain_behavior:
+  zero_samples: upstream returns [0, [0.0]]; release status invalid_input (empty_track)
+  nonfinite_yaw: upstream propagates NaN; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: Python float (% operator, abs, +=); int 0 when N < 2
+  rationale: the port repeats the ROS angles Python arithmetic (to - from, % (2.0*pi), -= 2.0*pi when > pi) and the left-to-right
+    accumulation; bitwise agreement is expected; the int-vs-float type of the total is compared exactly
+applicable_observation_models:
+- heading_additive
+known_limits:
+- A step of exactly pi counts pi, a step of exactly -pi also counts pi, a 2 pi step counts 0.
+- Steps larger than pi in magnitude are wrapped (aliased) per sample.
+fixtures:
+- hunav_cumulative_heading_changes__p01_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__p01_10hz_phase0__v1
+- hunav_cumulative_heading_changes__p01_100hz_phase0__v1
+- hunav_cumulative_heading_changes__p02_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__p02_10hz_phase0__v1
+- hunav_cumulative_heading_changes__p02_100hz_phase0__v1
+- hunav_cumulative_heading_changes__p03_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__p03_10hz_phase0__v1
+- hunav_cumulative_heading_changes__p03_100hz_phase0__v1
+- hunav_cumulative_heading_changes__p04_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__p04_10hz_phase0__v1
+- hunav_cumulative_heading_changes__p04_100hz_phase0__v1
+- hunav_cumulative_heading_changes__p05_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__p05_10hz_phase0__v1
+- hunav_cumulative_heading_changes__p05_100hz_phase0__v1
+- hunav_cumulative_heading_changes__v01_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__v01_100hz_phase0__v1
+- hunav_cumulative_heading_changes__v02_2p5hz_phase0__v1
+- hunav_cumulative_heading_changes__v02_100hz_phase0__v1
+- hunav_cumulative_heading_changes__stationary_n10__v1
+- hunav_cumulative_heading_changes__single_sample__v1
+- hunav_cumulative_heading_changes__rotate_in_place__v1
+- hunav_cumulative_heading_changes__heading_wrap_pm_pi__v1
+- hunav_cumulative_heading_changes__heading_half_turns__v1
+- hunav_cumulative_heading_changes__unwrapped_yaw_beyond_2pi__v1
+fixture_files:
+- fixtures/hunav_cumulative_heading_changes/golden.json
+conformance:
+  status_basis: pending integration; port-vs-fixture parity is checked by tests/test_e0_extra_conformance.py with the tolerances
+    predeclared in evidence/e0-extra-tolerance-predeclaration.json
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - hunav_cumulative_heading_changes__empty_n0__v1
+  - hunav_cumulative_heading_changes__nonfinite_yaw__v1
+  - hunav_cumulative_heading_changes__float32_message_yaw_p05_100hz__v1

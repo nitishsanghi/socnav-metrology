@@ -1,0 +1,9 @@
+{
+  "socnavbench.path_length_ratio@2724ea85ff22:contract1": {
+    "goal_policy": "explicit"
+  },
+  "ref.min_sampled@snm:v1": {
+    "mode": "clearance",
+    "clip": "none"
+  }
+}

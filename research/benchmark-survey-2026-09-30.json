@@ -1,0 +1,186 @@
+{
+ "schema_version": 1,
+ "surveyed_at": "2026-09-30",
+ "source": "benchmark metric catalogue of 2026-09-30 (agent survey, workspace file extension-research/benchmark-metric-catalogue-2026-09-30.md); table 'Benchmarks' copied verbatim",
+ "selection": "kept: permissive licence; original scoring code runs outside its simulator and reproduces exactly; shares distance, intrusion and collision scores with the others (core-v2 selection_rule and extension plan of 2026-09-30)",
+ "benchmarks_surveyed": 22,
+ "benchmarks_kept": 6,
+ "benchmarks": [
+  {
+   "id": 1,
+   "benchmark": "HuNavSim",
+   "pin": "35c2d81",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes (audited)",
+   "kept": true
+  },
+  {
+   "id": 2,
+   "benchmark": "SocNavBench (CMU)",
+   "pin": "2724ea85",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes (audited)",
+   "kept": true
+  },
+  {
+   "id": 3,
+   "benchmark": "CrowdNav",
+   "pin": "20d6780",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": true
+  },
+  {
+   "id": 4,
+   "benchmark": "CrowdNav++ (CrowdNav_Prediction_AttnGraph)",
+   "pin": "3907731",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": true
+  },
+  {
+   "id": 5,
+   "benchmark": "Social-Navigation-PyEnvs",
+   "pin": "f9cd244 (main), ead5394 (dev)",
+   "licence": "Apache-2.0",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": false
+  },
+  {
+   "id": 6,
+   "benchmark": "social-jym",
+   "pin": "9328951",
+   "licence": "Apache-2.0",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": false
+  },
+  {
+   "id": 7,
+   "benchmark": "iGibson SocNav (CVPR21 challenge)",
+   "pin": "c1bc8e8",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": true
+  },
+  {
+   "id": 8,
+   "benchmark": "Habitat 3.0 Social Nav",
+   "pin": "0fb6f43",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": false
+  },
+  {
+   "id": 9,
+   "benchmark": "SocialGym 2.0",
+   "pin": "09a8486 (sim ut_multirobot_sim b724b60 no licence)",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes (metrics side)",
+   "kept": false
+  },
+  {
+   "id": 10,
+   "benchmark": "SEAN 2.0 (social_sim_unity / social_sim_ros)",
+   "pin": "1934572 / 2211bec",
+   "licence": "BSD-3",
+   "port_shippable_in_mit_tool": "yes (C#/Unity)",
+   "kept": false
+  },
+  {
+   "id": 11,
+   "benchmark": "SRPB",
+   "pin": "92db40f",
+   "licence": "BSD-3",
+   "port_shippable_in_mit_tool": "yes (C++/ROS1 types)",
+   "kept": true
+  },
+  {
+   "id": 12,
+   "benchmark": "CrowdBot evaluation tools",
+   "pin": "70c6695",
+   "licence": "MIT",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": false
+  },
+  {
+   "id": 13,
+   "benchmark": "HRI-EU hri-metrics",
+   "pin": "5c67d0c",
+   "licence": "BSD-3",
+   "port_shippable_in_mit_tool": "yes",
+   "kept": false
+  },
+  {
+   "id": 14,
+   "benchmark": "SocNavGym",
+   "pin": "95fbc9c",
+   "licence": "GPL-3",
+   "port_shippable_in_mit_tool": "no",
+   "kept": false
+  },
+  {
+   "id": 15,
+   "benchmark": "Robot SF",
+   "pin": "32b58d2 (probe used 6797f6e)",
+   "licence": "GPL-3",
+   "port_shippable_in_mit_tool": "no",
+   "kept": false
+  },
+  {
+   "id": 16,
+   "benchmark": "Arena (2023 arena-evaluation)",
+   "pin": "5480d52",
+   "licence": "no licence file",
+   "port_shippable_in_mit_tool": "unclear",
+   "kept": false
+  },
+  {
+   "id": 17,
+   "benchmark": "Arena 3.0/4.0 (voshch/arena-evaluation)",
+   "pin": "51b5efb / 9476242",
+   "licence": "no licence file (\"BSD\" in package.xml)",
+   "port_shippable_in_mit_tool": "unclear",
+   "kept": false
+  },
+  {
+   "id": 18,
+   "benchmark": "Arena current dev (jazzy)",
+   "pin": "9139198",
+   "licence": "same",
+   "port_shippable_in_mit_tool": "unclear",
+   "kept": false
+  },
+  {
+   "id": 19,
+   "benchmark": "SEAN-ROS2 benchmark (agouguet)",
+   "pin": "5dd232b",
+   "licence": "no licence file",
+   "port_shippable_in_mit_tool": "unclear",
+   "kept": false
+  },
+  {
+   "id": 20,
+   "benchmark": "socialnav-bench (zhihaochen67)",
+   "pin": "ca92c16",
+   "licence": "no licence file",
+   "port_shippable_in_mit_tool": "unclear",
+   "kept": false
+  },
+  {
+   "id": 21,
+   "benchmark": "NavWareSet-Quant",
+   "pin": "3c10aa8",
+   "licence": "no licence file",
+   "port_shippable_in_mit_tool": "unclear",
+   "kept": false
+  },
+  {
+   "id": 22,
+   "benchmark": "SocialNavAPI",
+   "pin": "fc3d9c7",
+   "licence": "no licence file",
+   "port_shippable_in_mit_tool": "n/a (only distance_to_goal; does not compile)",
+   "kept": false
+  }
+ ]
+}

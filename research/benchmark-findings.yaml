@@ -1,0 +1,22 @@
+# Short, evidence-backed notes per benchmark for the paper's E0 table.
+# Every note points to fixtures or harness notes that demonstrate it; numbers are not typed here.
+schema_version: 1
+benchmarks:
+  HuNavSim:
+    note: jerk-style score credited to SocNavBench differences supplied speed and grows with logging rate; a contact is not counted as a collision when robot and person move equally fast in different directions
+    evidence: [fixtures/hunav_avg_overacceleration/golden.json, fixtures/hunav_avg_overacceleration/edge_domain.json, fixtures/hunav_robot_on_person_collision/golden.json]
+  SocNavBench:
+    note: path irregularity depends on the map origin; path ratio is (L+1e-5)/D although documented as D/L; float32 trajectory storage
+    evidence: [fixtures/socnavbench_path_irregularity/golden.json, fixtures/socnavbench_path_length_ratio/golden.json]
+  CrowdNav:
+    note: clearance swept over each step with the commanded action; pedestrians' stored velocity lags one step; timeouts counted by time limit
+    evidence: [dev/upstream_harness/crowdnav/NOTES.md, fixtures/crowdnav_danger_frequency/golden.json]
+  CrowdNav++:
+    note: intrusion tests the robot against people's future positions; cannot run when the logging interval exceeds its 0.25 s prediction step
+    evidence: [dev/upstream_harness/crowdnav_pp/NOTES.md, fixtures/crowdnav_pp_intrusion_ratio/golden.json]
+  iGibson Social Nav:
+    note: personal-space compliance uses centre distance 0.5 m, divided by a fixed 500 steps; collision uses the previous step's pedestrian positions
+    evidence: [dev/upstream_harness/igibson/NOTES.md, fixtures/igibson_psc/golden.json]
+  SRPB:
+    note: personal-space score relies on a function without a return statement (compiler-dependent); heading change is not unwrapped
+    evidence: [dev/upstream_harness/srpb/NOTES.md, fixtures/srpb_personal_space_intrusion/golden.json, fixtures/srpb_cumulative_heading_change/golden.json]

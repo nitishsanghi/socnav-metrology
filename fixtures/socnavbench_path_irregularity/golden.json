@@ -1,0 +1,2623 @@
+{
+  "cases": [
+    {
+      "case_id": "straight_3pt",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 1.0472022652420006,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_3pt__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "3 equally spaced points (0,0)->(2,0), zero heading, omitted goal"
+    },
+    {
+      "case_id": "straight_11pt",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.28561354724641724,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "11 equally spaced points (0,0)->(2,0), zero heading, omitted goal"
+    },
+    {
+      "case_id": "straight_101pt",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.031124825966884567,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_101pt__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.02,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.0,
+            0.0
+          ],
+          [
+            0.06,
+            0.0,
+            0.0
+          ],
+          [
+            0.08,
+            0.0,
+            0.0
+          ],
+          [
+            0.1,
+            0.0,
+            0.0
+          ],
+          [
+            0.12,
+            0.0,
+            0.0
+          ],
+          [
+            0.14,
+            0.0,
+            0.0
+          ],
+          [
+            0.16,
+            0.0,
+            0.0
+          ],
+          [
+            0.18,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.22,
+            0.0,
+            0.0
+          ],
+          [
+            0.24,
+            0.0,
+            0.0
+          ],
+          [
+            0.26,
+            0.0,
+            0.0
+          ],
+          [
+            0.28,
+            0.0,
+            0.0
+          ],
+          [
+            0.3,
+            0.0,
+            0.0
+          ],
+          [
+            0.32,
+            0.0,
+            0.0
+          ],
+          [
+            0.34,
+            0.0,
+            0.0
+          ],
+          [
+            0.36,
+            0.0,
+            0.0
+          ],
+          [
+            0.38,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.42,
+            0.0,
+            0.0
+          ],
+          [
+            0.44,
+            0.0,
+            0.0
+          ],
+          [
+            0.46,
+            0.0,
+            0.0
+          ],
+          [
+            0.48,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.52,
+            0.0,
+            0.0
+          ],
+          [
+            0.54,
+            0.0,
+            0.0
+          ],
+          [
+            0.56,
+            0.0,
+            0.0
+          ],
+          [
+            0.58,
+            0.0,
+            0.0
+          ],
+          [
+            0.6,
+            0.0,
+            0.0
+          ],
+          [
+            0.62,
+            0.0,
+            0.0
+          ],
+          [
+            0.64,
+            0.0,
+            0.0
+          ],
+          [
+            0.66,
+            0.0,
+            0.0
+          ],
+          [
+            0.68,
+            0.0,
+            0.0
+          ],
+          [
+            0.7000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.72,
+            0.0,
+            0.0
+          ],
+          [
+            0.74,
+            0.0,
+            0.0
+          ],
+          [
+            0.76,
+            0.0,
+            0.0
+          ],
+          [
+            0.78,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            0.8200000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.84,
+            0.0,
+            0.0
+          ],
+          [
+            0.86,
+            0.0,
+            0.0
+          ],
+          [
+            0.88,
+            0.0,
+            0.0
+          ],
+          [
+            0.9,
+            0.0,
+            0.0
+          ],
+          [
+            0.92,
+            0.0,
+            0.0
+          ],
+          [
+            0.9400000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.96,
+            0.0,
+            0.0
+          ],
+          [
+            0.98,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.02,
+            0.0,
+            0.0
+          ],
+          [
+            1.04,
+            0.0,
+            0.0
+          ],
+          [
+            1.06,
+            0.0,
+            0.0
+          ],
+          [
+            1.08,
+            0.0,
+            0.0
+          ],
+          [
+            1.1,
+            0.0,
+            0.0
+          ],
+          [
+            1.12,
+            0.0,
+            0.0
+          ],
+          [
+            1.1400000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.16,
+            0.0,
+            0.0
+          ],
+          [
+            1.18,
+            0.0,
+            0.0
+          ],
+          [
+            1.2,
+            0.0,
+            0.0
+          ],
+          [
+            1.22,
+            0.0,
+            0.0
+          ],
+          [
+            1.24,
+            0.0,
+            0.0
+          ],
+          [
+            1.26,
+            0.0,
+            0.0
+          ],
+          [
+            1.28,
+            0.0,
+            0.0
+          ],
+          [
+            1.3,
+            0.0,
+            0.0
+          ],
+          [
+            1.32,
+            0.0,
+            0.0
+          ],
+          [
+            1.34,
+            0.0,
+            0.0
+          ],
+          [
+            1.36,
+            0.0,
+            0.0
+          ],
+          [
+            1.3800000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.42,
+            0.0,
+            0.0
+          ],
+          [
+            1.44,
+            0.0,
+            0.0
+          ],
+          [
+            1.46,
+            0.0,
+            0.0
+          ],
+          [
+            1.48,
+            0.0,
+            0.0
+          ],
+          [
+            1.5,
+            0.0,
+            0.0
+          ],
+          [
+            1.52,
+            0.0,
+            0.0
+          ],
+          [
+            1.54,
+            0.0,
+            0.0
+          ],
+          [
+            1.56,
+            0.0,
+            0.0
+          ],
+          [
+            1.58,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.62,
+            0.0,
+            0.0
+          ],
+          [
+            1.6400000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6600000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.68,
+            0.0,
+            0.0
+          ],
+          [
+            1.7,
+            0.0,
+            0.0
+          ],
+          [
+            1.72,
+            0.0,
+            0.0
+          ],
+          [
+            1.74,
+            0.0,
+            0.0
+          ],
+          [
+            1.76,
+            0.0,
+            0.0
+          ],
+          [
+            1.78,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.82,
+            0.0,
+            0.0
+          ],
+          [
+            1.84,
+            0.0,
+            0.0
+          ],
+          [
+            1.86,
+            0.0,
+            0.0
+          ],
+          [
+            1.8800000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.9000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.92,
+            0.0,
+            0.0
+          ],
+          [
+            1.94,
+            0.0,
+            0.0
+          ],
+          [
+            1.96,
+            0.0,
+            0.0
+          ],
+          [
+            1.98,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "101 equally spaced points (0,0)->(2,0), zero heading, omitted goal"
+    },
+    {
+      "case_id": "straight_11pt_translated_y10",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 1.4894621556748964,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_translated_y10__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            10.0,
+            0.0
+          ],
+          [
+            0.2,
+            10.0,
+            0.0
+          ],
+          [
+            0.4,
+            10.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            10.0,
+            0.0
+          ],
+          [
+            0.8,
+            10.0,
+            0.0
+          ],
+          [
+            1.0,
+            10.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            10.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            10.0,
+            0.0
+          ],
+          [
+            1.6,
+            10.0,
+            0.0
+          ],
+          [
+            1.8,
+            10.0,
+            0.0
+          ],
+          [
+            2.0,
+            10.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "same path translated +10 m in y (goal moves with it)"
+    },
+    {
+      "case_id": "straight_11pt_translated_x5",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.14280552864336002,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_translated_x5__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            5.0,
+            0.0,
+            0.0
+          ],
+          [
+            5.2,
+            0.0,
+            0.0
+          ],
+          [
+            5.4,
+            0.0,
+            0.0
+          ],
+          [
+            5.6,
+            0.0,
+            0.0
+          ],
+          [
+            5.8,
+            0.0,
+            0.0
+          ],
+          [
+            6.0,
+            0.0,
+            0.0
+          ],
+          [
+            6.2,
+            0.0,
+            0.0
+          ],
+          [
+            6.4,
+            0.0,
+            0.0
+          ],
+          [
+            6.6,
+            0.0,
+            0.0
+          ],
+          [
+            6.8,
+            0.0,
+            0.0
+          ],
+          [
+            7.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "same path translated +5 m in x"
+    },
+    {
+      "case_id": "straight_11pt_rotated",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.28561354724483806,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_rotated__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            1.1
+          ],
+          [
+            0.09071922428511547,
+            0.1782414720122871,
+            1.1
+          ],
+          [
+            0.18143844857023095,
+            0.3564829440245742,
+            1.1
+          ],
+          [
+            0.2721576728553464,
+            0.5347244160368614,
+            1.1
+          ],
+          [
+            0.3628768971404619,
+            0.7129658880491484,
+            1.1
+          ],
+          [
+            0.4535961214255773,
+            0.8912073600614354,
+            1.1
+          ],
+          [
+            0.5443153457106928,
+            1.0694488320737228,
+            1.1
+          ],
+          [
+            0.6350345699958083,
+            1.2476903040860097,
+            1.1
+          ],
+          [
+            0.7257537942809238,
+            1.4259317760982968,
+            1.1
+          ],
+          [
+            0.8164730185660392,
+            1.6041732481105837,
+            1.1
+          ],
+          [
+            0.9071922428511546,
+            1.7824147201228708,
+            1.1
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "path rotated 1.1 rad about the origin"
+    },
+    {
+      "case_id": "straight_11pt_heading_changed",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.28561354724641724,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_heading_changed__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            -2.0
+          ],
+          [
+            0.2,
+            0.0,
+            -1.6
+          ],
+          [
+            0.4,
+            0.0,
+            -1.2
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            -0.7999999999999998
+          ],
+          [
+            0.8,
+            0.0,
+            -0.3999999999999999
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.40000000000000036
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.8000000000000003
+          ],
+          [
+            1.6,
+            0.0,
+            1.2000000000000002
+          ],
+          [
+            1.8,
+            0.0,
+            1.6
+          ],
+          [
+            2.0,
+            0.0,
+            2.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "heading column values changed"
+    },
+    {
+      "case_id": "straight_11pt_explicit_endpoint_goal",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.28561354724641724,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_explicit_endpoint_goal__v1",
+      "input": {
+        "goal_config": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "goal_policy": "explicit",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "explicit goal equal to endpoint"
+    },
+    {
+      "case_id": "straight_11pt_aspirational_goal",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.14280997099202006,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_aspirational_goal__v1",
+      "input": {
+        "goal_config": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "goal_policy": "explicit",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "explicit goal beyond the endpoint"
+    },
+    {
+      "case_id": "straight_11pt_goal_1x1x3",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.28561354724641724,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_goal_1x1x3__v1",
+      "input": {
+        "goal_config": [
+          [
+            [
+              2.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "goal_policy": "explicit",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "goal supplied with SystemConfig shape (1,1,3)"
+    },
+    {
+      "case_id": "two_column_input",
+      "domain": "outside_release_domain",
+      "expected": {
+        "kind": "exception",
+        "message": "",
+        "raised_in": "path_irregularity",
+        "type": "AssertionError",
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__two_column_input__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0
+          ],
+          [
+            0.4,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0
+          ],
+          [
+            0.8,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0
+          ],
+          [
+            1.6,
+            0.0
+          ],
+          [
+            1.8,
+            0.0
+          ],
+          [
+            2.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 2
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "two-column trajectory"
+    },
+    {
+      "case_id": "single_point",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 1.5707963267948966,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__single_point__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "one sample"
+    },
+    {
+      "case_id": "single_point_origin_offset",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 1.5707963267948966,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__single_point_origin_offset__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "one sample away from origin"
+    },
+    {
+      "case_id": "empty",
+      "domain": "outside_release_domain",
+      "expected": {
+        "kind": "exception",
+        "message": "index -1 is out of bounds for axis 0 with size 0",
+        "raised_in": "path_irregularity",
+        "type": "IndexError",
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__empty__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "zero samples"
+    },
+    {
+      "case_id": "straight_11pt_far_origin_x1e6",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.14279967575295763,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__straight_11pt_far_origin_x1e6__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            1000000.0,
+            0.0,
+            0.0
+          ],
+          [
+            1000000.2,
+            0.0,
+            0.0
+          ],
+          [
+            1000000.4,
+            0.0,
+            0.0
+          ],
+          [
+            1000000.6,
+            0.0,
+            0.0
+          ],
+          [
+            1000000.8,
+            0.0,
+            0.0
+          ],
+          [
+            1000001.0,
+            0.0,
+            0.0
+          ],
+          [
+            1000001.2,
+            0.0,
+            0.0
+          ],
+          [
+            1000001.4,
+            0.0,
+            0.0
+          ],
+          [
+            1000001.6,
+            0.0,
+            0.0
+          ],
+          [
+            1000001.8,
+            0.0,
+            0.0
+          ],
+          [
+            1000002.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "collinear vectors at 1e6 m: regularizer below float64 resolution"
+    },
+    {
+      "case_id": "nonfinite_position",
+      "domain": "outside_release_domain",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": {
+          "nonfinite": "nan"
+        },
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__nonfinite_position__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            {
+              "nonfinite": "nan"
+            },
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "NaN position"
+    },
+    {
+      "case_id": "p01_robot_10hz_phase0",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.5578713555161388,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__p01_robot_10hz_phase0__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            0.12,
+            2.0,
+            0.0
+          ],
+          [
+            0.24,
+            2.0,
+            0.0
+          ],
+          [
+            0.36,
+            2.0,
+            0.0
+          ],
+          [
+            0.48,
+            2.0,
+            0.0
+          ],
+          [
+            0.6,
+            2.0,
+            0.0
+          ],
+          [
+            0.72,
+            2.0,
+            0.0
+          ],
+          [
+            0.84,
+            2.0,
+            0.0
+          ],
+          [
+            0.96,
+            2.0,
+            0.0
+          ],
+          [
+            1.08,
+            2.0,
+            0.0
+          ],
+          [
+            1.2,
+            2.0,
+            0.0
+          ],
+          [
+            1.32,
+            2.0,
+            0.0
+          ],
+          [
+            1.44,
+            2.0,
+            0.0
+          ],
+          [
+            1.56,
+            2.0,
+            0.0
+          ],
+          [
+            1.68,
+            2.0,
+            0.0
+          ],
+          [
+            1.7999999999999998,
+            2.0,
+            0.0
+          ],
+          [
+            1.92,
+            2.0,
+            0.0
+          ],
+          [
+            2.04,
+            2.0,
+            0.0
+          ],
+          [
+            2.16,
+            2.0,
+            0.0
+          ],
+          [
+            2.28,
+            2.0,
+            0.0
+          ],
+          [
+            2.4,
+            2.0,
+            0.0
+          ],
+          [
+            2.52,
+            2.0,
+            0.0
+          ],
+          [
+            2.64,
+            2.0,
+            0.0
+          ],
+          [
+            2.76,
+            2.0,
+            0.0
+          ],
+          [
+            2.88,
+            2.0,
+            0.0
+          ],
+          [
+            3.0,
+            2.0,
+            0.0
+          ],
+          [
+            3.12,
+            2.0,
+            0.0
+          ],
+          [
+            3.24,
+            2.0,
+            0.0
+          ],
+          [
+            3.36,
+            2.0,
+            0.0
+          ],
+          [
+            3.48,
+            2.0,
+            0.0
+          ],
+          [
+            3.5999999999999996,
+            2.0,
+            0.0
+          ],
+          [
+            3.7199999999999998,
+            2.0,
+            0.0
+          ],
+          [
+            3.84,
+            2.0,
+            0.0
+          ],
+          [
+            3.9599999999999995,
+            2.0,
+            0.0
+          ],
+          [
+            4.08,
+            2.0,
+            0.0
+          ],
+          [
+            4.2,
+            2.0,
+            0.0
+          ],
+          [
+            4.32,
+            2.0,
+            0.0
+          ],
+          [
+            4.44,
+            2.0,
+            0.0
+          ],
+          [
+            4.56,
+            2.0,
+            0.0
+          ],
+          [
+            4.68,
+            2.0,
+            0.0
+          ],
+          [
+            4.8,
+            2.0,
+            0.0
+          ],
+          [
+            4.919999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            5.04,
+            2.0,
+            0.0
+          ],
+          [
+            5.159999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            5.28,
+            2.0,
+            0.0
+          ],
+          [
+            5.3999999999999995,
+            2.0,
+            0.0
+          ],
+          [
+            5.52,
+            2.0,
+            0.0
+          ],
+          [
+            5.64,
+            2.0,
+            0.0
+          ],
+          [
+            5.76,
+            2.0,
+            0.0
+          ],
+          [
+            5.88,
+            2.0,
+            0.0
+          ],
+          [
+            6.0,
+            2.0,
+            0.0
+          ],
+          [
+            6.119999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            6.24,
+            2.0,
+            0.0
+          ],
+          [
+            6.359999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            6.48,
+            2.0,
+            0.0
+          ],
+          [
+            6.6,
+            2.0,
+            0.0
+          ],
+          [
+            6.72,
+            2.0,
+            0.0
+          ],
+          [
+            6.84,
+            2.0,
+            0.0
+          ],
+          [
+            6.96,
+            2.0,
+            0.0
+          ],
+          [
+            7.08,
+            2.0,
+            0.0
+          ],
+          [
+            7.199999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            7.319999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            7.4399999999999995,
+            2.0,
+            0.0
+          ],
+          [
+            7.56,
+            2.0,
+            0.0
+          ],
+          [
+            7.68,
+            2.0,
+            0.0
+          ],
+          [
+            7.8,
+            2.0,
+            0.0
+          ],
+          [
+            7.919999999999999,
+            2.0,
+            0.0
+          ],
+          [
+            8.04,
+            2.0,
+            0.0
+          ],
+          [
+            8.16,
+            2.0,
+            0.0
+          ],
+          [
+            8.28,
+            2.0,
+            0.0
+          ],
+          [
+            8.4,
+            2.0,
+            0.0
+          ],
+          [
+            8.52,
+            2.0,
+            0.0
+          ],
+          [
+            8.64,
+            2.0,
+            0.0
+          ],
+          [
+            8.76,
+            2.0,
+            0.0
+          ],
+          [
+            8.88,
+            2.0,
+            0.0
+          ],
+          [
+            9.0,
+            2.0,
+            0.0
+          ],
+          [
+            9.12,
+            2.0,
+            0.0
+          ],
+          [
+            9.24,
+            2.0,
+            0.0
+          ],
+          [
+            9.36,
+            2.0,
+            0.0
+          ],
+          [
+            9.48,
+            2.0,
+            0.0
+          ],
+          [
+            9.6,
+            2.0,
+            0.0
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "P01 robot path at 10 Hz, omitted goal"
+    },
+    {
+      "case_id": "p05_robot_10hz_phase0",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 1.5776661962326133,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__p05_robot_10hz_phase0__v1",
+      "input": {
+        "goal_config": null,
+        "goal_policy": "endpoint_omitted",
+        "trajectory": [
+          [
+            5.058399044602578,
+            5.99914720608301,
+            3.1123889803846896
+          ],
+          [
+            4.978407765883466,
+            5.999883440459932,
+            -3.1307963267948966
+          ],
+          [
+            4.898451030132842,
+            5.997420287951166,
+            -3.0907963267948966
+          ],
+          [
+            4.818656751071381,
+            5.99176168907528,
+            -3.050796326794897
+          ],
+          [
+            4.73915258252371,
+            5.9829166963833735,
+            -3.010796326794897
+          ],
+          [
+            4.6600657141995185,
+            5.970899459976921,
+            -2.970796326794897
+          ],
+          [
+            4.581522668217161,
+            5.955729204870632,
+            -2.930796326794897
+          ],
+          [
+            4.503649096695255,
+            5.9374302002365305,
+            -2.890796326794897
+          ],
+          [
+            4.426569580736089,
+            5.9160317205784505,
+            -2.850796326794897
+          ],
+          [
+            4.3504074311224485,
+            5.891567998899078,
+            -2.8107963267948968
+          ],
+          [
+            4.275284491046653,
+            5.8640781719344535,
+            -2.7707963267948967
+          ],
+          [
+            4.201320941187454,
+            5.833606217543534,
+            -2.7307963267948967
+          ],
+          [
+            4.128635107446576,
+            5.800200884353011,
+            -2.6907963267948967
+          ],
+          [
+            4.05734327165252,
+            5.763915613769895,
+            -2.6507963267948966
+          ],
+          [
+            3.9875594855344434,
+            5.724808454486677,
+            -2.6107963267948966
+          ],
+          [
+            3.9193953882637205,
+            5.6829419696157935,
+            -2.5707963267948966
+          ],
+          [
+            3.8529600278550866,
+            5.6383831366019965,
+            -2.530796326794897
+          ],
+          [
+            3.7883596867130747,
+            5.591203240072732,
+            -2.4907963267948965
+          ],
+          [
+            3.7256977116028396,
+            5.541477757797939,
+            -2.4507963267948965
+          ],
+          [
+            3.6650743483173835,
+            5.489286239941719,
+            -2.4107963267948964
+          ],
+          [
+            3.606586581305669,
+            5.434712181799045,
+            -2.3707963267948964
+          ],
+          [
+            3.5503279785181894,
+            5.377842890221102,
+            -2.330796326794897
+          ],
+          [
+            3.49638854171821,
+            5.318769343942947,
+            -2.2907963267948963
+          ],
+          [
+            3.4448545624981444,
+            5.257586048036938,
+            -2.2507963267948967
+          ],
+          [
+            3.395808484231415,
+            5.194390882724784,
+            -2.210796326794897
+          ],
+          [
+            3.3493287701806436,
+            5.1292849467900705,
+            -2.1707963267948966
+          ],
+          [
+            3.3054897779731682,
+            5.062372395841767,
+            -2.1307963267948966
+          ],
+          [
+            3.2643616406447,
+            4.993760275687474,
+            -2.0907963267948966
+          ],
+          [
+            3.2260101544414317,
+            4.923558351082966,
+            -2.0507963267948965
+          ],
+          [
+            3.190496673560073,
+            4.851878930131999,
+            -2.0107963267948965
+          ],
+          [
+            3.15787801199423,
+            4.778836684617301,
+            -1.9707963267948967
+          ],
+          [
+            3.1282063526441304,
+            4.70454846655018,
+            -1.9307963267948967
+          ],
+          [
+            3.101529163835118,
+            4.629133121232235,
+            -1.8907963267948966
+          ],
+          [
+            3.0778891233784584,
+            4.552711297128228,
+            -1.850796326794897
+          ],
+          [
+            3.057324050295941,
+            4.475405252854269,
+            -1.810796326794897
+          ],
+          [
+            3.0398668443175167,
+            4.397338661590123,
+            -1.770796326794897
+          ],
+          [
+            3.0255454332487464,
+            4.318636413228493,
+            -1.730796326794897
+          ],
+          [
+            3.0143827282922677,
+            4.239424414577839,
+            -1.6907963267948969
+          ],
+          [
+            3.0063965873947613,
+            4.159829387938346,
+            -1.6507963267948969
+          ],
+          [
+            3.001599786678044,
+            4.079978668373268,
+            -1.6107963267948968
+          ],
+          [
+            3.0,
+            4.0,
+            -1.5707963267948968
+          ],
+          [
+            3.001599786678044,
+            3.920021331626732,
+            -1.5307963267948967
+          ],
+          [
+            3.006396587394761,
+            3.8401706120616548,
+            -1.4907963267948967
+          ],
+          [
+            3.0143827282922677,
+            3.760575585422161,
+            -1.4507963267948967
+          ],
+          [
+            3.0255454332487464,
+            3.681363586771508,
+            -1.4107963267948966
+          ],
+          [
+            3.0398668443175167,
+            3.6026613384098773,
+            -1.3707963267948966
+          ],
+          [
+            3.0573240502959407,
+            3.5245947471457315,
+            -1.330796326794897
+          ],
+          [
+            3.0778891233784584,
+            3.4472887028717722,
+            -1.2907963267948965
+          ],
+          [
+            3.101529163835118,
+            3.370866878767765,
+            -1.250796326794897
+          ],
+          [
+            3.1282063526441304,
+            3.29545153344982,
+            -1.2107963267948965
+          ],
+          [
+            3.15787801199423,
+            3.2211633153826993,
+            -1.1707963267948969
+          ],
+          [
+            3.190496673560073,
+            3.148121069868001,
+            -1.1307963267948968
+          ],
+          [
+            3.2260101544414317,
+            3.0764416489170343,
+            -1.0907963267948968
+          ],
+          [
+            3.2643616406447,
+            3.0062397243125267,
+            -1.0507963267948968
+          ],
+          [
+            3.3054897779731673,
+            2.937627604158233,
+            -1.0107963267948967
+          ],
+          [
+            3.3493287701806436,
+            2.8707150532099295,
+            -0.9707963267948967
+          ],
+          [
+            3.3958084842314142,
+            2.8056091172752167,
+            -0.9307963267948971
+          ],
+          [
+            3.4448545624981444,
+            2.742413951963063,
+            -0.8907963267948965
+          ],
+          [
+            3.4963885417182095,
+            2.6812306560570542,
+            -0.850796326794897
+          ],
+          [
+            3.55032797851819,
+            2.622157109778897,
+            -0.8107963267948964
+          ],
+          [
+            3.6065865813056686,
+            2.5652878182009546,
+            -0.7707963267948968
+          ],
+          [
+            3.6650743483173835,
+            2.5107137600582816,
+            -0.7307963267948968
+          ],
+          [
+            3.725697711602839,
+            2.4585222422020614,
+            -0.6907963267948968
+          ],
+          [
+            3.7883596867130738,
+            2.4087967599272684,
+            -0.6507963267948969
+          ],
+          [
+            3.8529600278550866,
+            2.3616168633980035,
+            -0.6107963267948968
+          ],
+          [
+            3.9193953882637205,
+            2.3170580303842074,
+            -0.5707963267948967
+          ],
+          [
+            3.987559485534443,
+            2.2751915455133234,
+            -0.5307963267948967
+          ],
+          [
+            4.0573432716525195,
+            2.236084386230105,
+            -0.49079632679489665
+          ],
+          [
+            4.128635107446575,
+            2.1997991156469903,
+            -0.4507963267948966
+          ],
+          [
+            4.201320941187454,
+            2.166393782456466,
+            -0.41079632679489664
+          ],
+          [
+            4.275284491046653,
+            2.1359218280655474,
+            -0.37079632679489655
+          ],
+          [
+            4.350407431122448,
+            2.1084320011009217,
+            -0.3307963267948965
+          ],
+          [
+            4.426569580736089,
+            2.08396827942155,
+            -0.2907963267948965
+          ],
+          [
+            4.503649096695255,
+            2.0625697997634695,
+            -0.25079632679489644
+          ],
+          [
+            4.581522668217161,
+            2.0442707951293677,
+            -0.2107963267948964
+          ],
+          [
+            4.6600657141995185,
+            2.0291005400230793,
+            -0.17079632679489637
+          ],
+          [
+            4.739152582523708,
+            2.0170833036166274,
+            -0.13079632679489722
+          ],
+          [
+            4.818656751071381,
+            2.00823831092472,
+            -0.09079632679489633
+          ],
+          [
+            4.898451030132841,
+            2.002579712048834,
+            -0.050796326794897165
+          ],
+          [
+            4.978407765883466,
+            2.0001165595400674,
+            -0.010796326794896243
+          ],
+          [
+            5.058399044602576,
+            2.0008527939169896,
+            0.029203673205102903
+          ]
+        ],
+        "trajectory_columns": 3
+      },
+      "layer": "cost_function:cost_functions.path_irregularity",
+      "purpose": "P05 robot path at 10 Hz, omitted goal"
+    },
+    {
+      "case_id": "wrapper_success_goal_beyond_endpoint",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.28561354724641724,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__wrapper_success_goal_beyond_endpoint__v1",
+      "input": {
+        "goal_config_3": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "positions_heading_n3": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "termination_cause": "Success",
+        "trajectory_storage_dtype": "float64"
+      },
+      "layer": "episode_score_wrapper:metrics_sim_utils.path_irregularity",
+      "purpose": "episode-score wrapper chooses endpoint on Success, configured goal otherwise"
+    },
+    {
+      "case_id": "wrapper_timeout_goal_beyond_endpoint",
+      "domain": "advertised",
+      "expected": {
+        "kind": "value",
+        "native": {
+          "dtype": "float64",
+          "python_type": "numpy.float64",
+          "shape": []
+        },
+        "value": 0.14280997099202006,
+        "warnings": []
+      },
+      "fixture_id": "socnavbench_path_irregularity__wrapper_timeout_goal_beyond_endpoint__v1",
+      "input": {
+        "goal_config_3": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "positions_heading_n3": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            0.0,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.8,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.2000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            1.4000000000000001,
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.8,
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "termination_cause": "Timeout",
+        "trajectory_storage_dtype": "float64"
+      },
+      "layer": "episode_score_wrapper:metrics_sim_utils.path_irregularity",
+      "purpose": "episode-score wrapper chooses endpoint on Success, configured goal otherwise"
+    }
+  ],
+  "generated_at_utc": "2026-09-30T12:04:19Z",
+  "generator": {
+    "common_module_sha256": "792adbc53f708830fe40a93262589f66c9b3fe2ee058f4c5eef550bd70dc7741",
+    "harness_version": "e0-harness-v1",
+    "imports_release_implementation": false,
+    "numpy_version": "2.2.6",
+    "path": "dev/upstream_harness/generate_socnavbench_fixtures.py",
+    "python_version": "3.12.3",
+    "sha256": "f280c6990a1733c6d327060157babf854eba1c2edd27e71e05da2bc7f424e45d"
+  },
+  "schema_version": 1,
+  "upstream": {
+    "commit": "2724ea85ff22ca61a88ee95285dfc3fa056656c6",
+    "execution_scope": "AST-extracted pinned functions and Trajectory accessors with simulator substitutes",
+    "files": [
+      {
+        "functions": [
+          {
+            "lines": [
+              76,
+              81
+            ],
+            "name": "path_length"
+          },
+          {
+            "lines": [
+              84,
+              105
+            ],
+            "name": "path_length_ratio"
+          },
+          {
+            "lines": [
+              108,
+              135
+            ],
+            "name": "path_irregularity"
+          }
+        ],
+        "path": "metrics/cost_functions.py",
+        "sha256": "c6cd33bab0c63f4d1a914585d84f0e25c1547fbc5127608162b9111f25e3fc90"
+      },
+      {
+        "functions": [
+          {
+            "lines": [
+              106,
+              122
+            ],
+            "name": "robot_jerk"
+          },
+          {
+            "lines": [
+              160,
+              177
+            ],
+            "name": "path_length_ratio"
+          },
+          {
+            "lines": [
+              180,
+              200
+            ],
+            "name": "path_irregularity"
+          }
+        ],
+        "path": "metrics/metrics_sim_utils.py",
+        "sha256": "d17c83dbaa5f0b3c3a99968b61c6aae5c39985ca121b6e4310a6406aebf26e1e"
+      },
+      {
+        "functions": [
+          {
+            "lines": [
+              361,
+              362
+            ],
+            "name": "Trajectory.position_nk2"
+          },
+          {
+            "lines": [
+              370,
+              371
+            ],
+            "name": "Trajectory.heading_nk1"
+          },
+          {
+            "lines": [
+              379,
+              387
+            ],
+            "name": "Trajectory.position_and_heading_nk3"
+          }
+        ],
+        "path": "trajectory/trajectory.py",
+        "sha256": "b71612f46e7aa61b0f6a9b5a7ad298c6beb4eee7aa6b5e2f7753d45e69052ef1"
+      },
+      {
+        "functions": [
+          {
+            "lines": [
+              223,
+              308
+            ],
+            "name": "Simulator.generate_episode_score_report",
+            "use": "inspected caller: eval('metrics_sim_utils.' + metric)(self); values pickled without rounding"
+          }
+        ],
+        "path": "simulators/simulator.py",
+        "sha256": "aca94d18dddf8c9524ed8e228821dc99c9a2787ee069f2d4c52ecdf16a79599e"
+      }
+    ],
+    "repository": "https://github.com/CMU-TBD/SocNavBench",
+    "substitutes": "Simulator replaced by a namespace exposing dt, robot.get_trajectory(), robot.goal_config, robot.get_goal_config() and robot.termination_cause. The trajectory/goal objects bind the pinned Trajectory.position_nk2/heading_nk1/position_and_heading_nk3 method bodies to arrays of shape (1,N,2) and (1,N,1). Arrays are float64 unless a case states float32 storage; the real Trajectory constructor defaults to float32 (trajectory.py line 24)."
+  }
+}

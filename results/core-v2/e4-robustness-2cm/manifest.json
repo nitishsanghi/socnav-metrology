@@ -1,0 +1,89 @@
+{
+  "command": "scripts/run_e4.py --config experiments/core-v2-robustness-2cm.yaml --output results/core-v2/e4-robustness-2cm --workers 24",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_min",
+    "ref_segment",
+    "crowdnav_danger",
+    "crowdnav_collision",
+    "crowdnav_pp_intrusion",
+    "crowdnav_pp_collision",
+    "igibson_violation",
+    "igibson_collision",
+    "srpb_violation",
+    "hunav_intimate",
+    "hunav_personal",
+    "hunav_collision",
+    "snb_closest"
+  ],
+  "optional_evaluations_skipped": [],
+  "outputs_sha256": {
+    "e4_clean_disagreement.csv": "8c61b24cb7555ff310e1be80a0dcd62fba77cf0ca23be0cd0c8b995192ff2256",
+    "e4_clean_distance_values.csv": "f360a6fe4dde764df8b62b7f8ce9ae0de465eef2c75a0e923255711186f4d29f",
+    "e4_clean_thresholds.csv": "5be137fcaf0ef6d5262023f2ad3e49f9eb692a5f9d445ebe87504f1862ecbaa6",
+    "e4_noisy_verdict_rates.csv": "7c2a321ebe783f36ffeab042d2496765b4f168e90618e879dd6f8ba33e4a4f9d",
+    "rows.csv.gz": "0713a11982e339741b901ba1028adb543981acb20b3da50794d3319ee96e8460"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2",
+  "protocol_sha256": "3c90c2403ccba396e5ceeec11898102bb746f039593f65963db7b919fd2f7722",
+  "rows": 139685,
+  "runtime_s": 383.6,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T05:56:16Z",
+  "status_counts": {
+    "crowdnav_collision": {
+      "ok": 139685
+    },
+    "crowdnav_danger": {
+      "ok": 139685
+    },
+    "crowdnav_pp_collision": {
+      "ok": 93730,
+      "unsupported": 45955
+    },
+    "crowdnav_pp_intrusion": {
+      "ok": 93730,
+      "unsupported": 45955
+    },
+    "hunav_collision": {
+      "ok": 139685
+    },
+    "hunav_intimate": {
+      "ok": 139685
+    },
+    "hunav_min": {
+      "ok": 139685
+    },
+    "hunav_personal": {
+      "ok": 139685
+    },
+    "igibson_collision": {
+      "ok": 139685
+    },
+    "igibson_violation": {
+      "ok": 139685
+    },
+    "ref_segment": {
+      "ok": 139685
+    },
+    "snb_closest": {
+      "ok": 139685
+    },
+    "srpb_violation": {
+      "ok": 139685
+    }
+  },
+  "summary": {
+    "clean_encounters": 3185,
+    "collision_disagreements_clean": 518,
+    "intrusion_disagreements_clean": 1660,
+    "noisy_cases": 136500
+  },
+  "task": "E4",
+  "workers": 24
+}

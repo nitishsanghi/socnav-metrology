@@ -1,0 +1,169 @@
+{
+  "base_protocol": "experiments/core-v1.yaml",
+  "base_protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "checks_passed": true,
+  "command": "scripts/run_e1g.py --output results/core-v2/e1g --workers 24",
+  "config": "experiments/core-v2-e1g.yaml",
+  "counts": {
+    "nominal": 42000,
+    "score_goal_evaluations_per_case": 21,
+    "unique": 35000
+  },
+  "environment": {
+    "PyYAML": "6.0.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "failure_records": 266476,
+  "finished_at_utc": "2026-12-16T06:33:57Z",
+  "goals": [
+    "g0",
+    "dm2",
+    "d0",
+    "dp2"
+  ],
+  "master_seed": 20260925,
+  "offsets_m": {
+    "cn": {
+      "d0": 0.3,
+      "dm2": 0.28,
+      "dp2": 0.32
+    },
+    "cnpp": {
+      "d0": 0.3,
+      "dm2": 0.28,
+      "dp2": 0.32
+    },
+    "cnppns": {
+      "d0": 0.3,
+      "dm2": 0.28,
+      "dp2": 0.32
+    },
+    "ig": {
+      "d0": 0.36,
+      "dm2": 0.34,
+      "dp2": 0.38
+    },
+    "srpb": {
+      "d0": 0.2,
+      "dm2": 0.18,
+      "dp2": 0.22
+    }
+  },
+  "outputs_sha256": {
+    "checks.json": "df040d49bd3370b19db259812656c0bc8f7d017f7a349d192ea5aa35e502d8a6",
+    "evaluations.csv": "c31fde4f737bc8382b399415c1dccb5cf61c16fb710f8c97e05a22e20018f20d",
+    "failure_accounting.csv": "50cec96a611d21ff4320823927a994f7ca3f2f238002ad2023f0cb2502eae612",
+    "failures.csv.gz": "b466cab545a2bb9d0b28f7eb0b63c7b0cd3eabac91eca4a98cf929ef4e444734",
+    "motion_efficiency_summary.csv": "b20d4a55a87b7f8f6b17dc0377a4c083a32747eac34a6cd95bca644304f4e556",
+    "navtime_summary.csv": "4caa98ef63a434b0e923be1fa1b91ee598fa5a72cc9c40bfed1f73907913e109",
+    "rows.csv.gz": "17313aea3154c4a1a8a9d18584d16f68ab897acba4521db1056f53f69717dc00",
+    "srpb_rate_invariance.csv": "cf51c3f4a183cd22173785827e1223f30995fe010be736272292175fddd346fe",
+    "success_summary.csv": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2-e1g",
+  "protocol_sha256": "d43721ef9e320c7e74b90c12682398171fc8048642889a75befe9d6a7a600f3b",
+  "runtime_s": 286.1,
+  "schema_version": 1,
+  "scores": [
+    "cn",
+    "cnpp",
+    "cnppns",
+    "ig",
+    "srpb",
+    "srpbme"
+  ],
+  "started_at_utc": "2026-12-16T06:28:50Z",
+  "status_counts": {
+    "cn_d0": {
+      "ok": 22769,
+      "unsupported": 12231
+    },
+    "cn_dm2": {
+      "ok": 29484,
+      "unsupported": 5516
+    },
+    "cn_dp2": {
+      "ok": 16947,
+      "unsupported": 18053
+    },
+    "cn_g0": {
+      "ok": 34966,
+      "unsupported": 34
+    },
+    "cnpp_d0": {
+      "ok": 8504,
+      "unsupported": 26496
+    },
+    "cnpp_dm2": {
+      "ok": 8520,
+      "unsupported": 26480
+    },
+    "cnpp_dp2": {
+      "ok": 7652,
+      "unsupported": 27348
+    },
+    "cnpp_g0": {
+      "ok": 8524,
+      "unsupported": 26476
+    },
+    "cnppns_d0": {
+      "ok": 18776,
+      "unsupported": 16224
+    },
+    "cnppns_dm2": {
+      "ok": 24765,
+      "unsupported": 10235
+    },
+    "cnppns_dp2": {
+      "ok": 13547,
+      "unsupported": 21453
+    },
+    "cnppns_g0": {
+      "ok": 29973,
+      "unsupported": 5027
+    },
+    "ig_d0": {
+      "ok": 35000
+    },
+    "ig_dm2": {
+      "ok": 35000
+    },
+    "ig_dp2": {
+      "ok": 35000
+    },
+    "ig_g0": {
+      "ok": 35000
+    },
+    "srpb_d0": {
+      "ok": 35000
+    },
+    "srpb_dm2": {
+      "ok": 35000
+    },
+    "srpb_dp2": {
+      "ok": 35000
+    },
+    "srpb_g0": {
+      "ok": 35000
+    },
+    "srpbme": {
+      "ok": 35000
+    }
+  },
+  "task": "E1-G",
+  "tolerances_m": {
+    "cn": 0.3,
+    "cnpp": 0.3,
+    "cnppns": 0.3,
+    "ig": 0.36,
+    "srpb": 0.2
+  },
+  "trial_ids": [
+    0,
+    99
+  ],
+  "workers": 24
+}

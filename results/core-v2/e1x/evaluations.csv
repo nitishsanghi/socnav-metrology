@@ -1,0 +1,14 @@
+evaluation,benchmark,profile,summary,units,heading,target,construct,params
+srpb_length,SRPB,srpb.path_linear_length@92db40f9a069:contract1,value,m,supplied,continuous_path_length,path length (sum of step lengths),{}
+srpb_velsmooth,SRPB,srpb.velocity_smoothness@92db40f9a069:contract1,value,m/s^2,supplied,mean_abs_body_velocity_rate,velocity smoothness (mean |change of body-frame velocity| per second),{}
+srpb_velsmooth_dyaw,SRPB,srpb.velocity_smoothness@92db40f9a069:contract1,value,m/s^2,derived,mean_abs_body_velocity_rate,"velocity smoothness, heading derived from positions",{}
+srpb_headsmooth,SRPB,srpb.heading_change_smoothness@92db40f9a069:contract1,value,rad/s^2,supplied,mean_abs_heading_rate_change,heading-change smoothness (mean |change of angular velocity| per second),{}
+srpb_headsmooth_dyaw,SRPB,srpb.heading_change_smoothness@92db40f9a069:contract1,value,rad/s^2,derived,mean_abs_heading_rate_change,"heading-change smoothness, heading derived from positions",{}
+srpb_chc,SRPB,srpb.cumulative_heading_change@92db40f9a069:contract1,value,rad,supplied,continuous_total_heading_change,cumulative heading change (sum of |differences of wrapped headings|),{}
+srpb_chc_dyaw,SRPB,srpb.cumulative_heading_change@92db40f9a069:contract1,value,rad,derived,continuous_total_heading_change,"cumulative heading change, heading derived from positions",{}
+cnpp_length,CrowdNav++,crowdnav_pp.path_length@390773137be0:contract1,path_length_m,m,not_read,none,path length over the scored replay (samples 0..terminal step),"{""accumulator"": ""float32"", ""goal_policy"": ""unreachable"", ""humans_config_radius_m"": 0.3, ""time_limit_s"": ""recording""}"
+hunav_chc,HuNavSim,hunav.cumulative_heading_changes@35c2d81fc0e8:contract1,value,rad,supplied,continuous_total_heading_change,cumulative heading changes (sum of |shortest angular steps|),{}
+hunav_chc_dyaw,HuNavSim,hunav.cumulative_heading_changes@35c2d81fc0e8:contract1,value,rad,derived,continuous_total_heading_change,"cumulative heading changes, heading derived from positions",{}
+hunav_length,HuNavSim,hunav.robot_path_length@35c2d81fc0e8:contract1,value,m,not_read,continuous_path_length,robot path length (sum of step lengths),{}
+snb_length,SocNavBench,socnavbench.path_length@2724ea85ff22:contract1,value,m,not_read,continuous_path_length,path length (sum of step lengths),{}
+snb_acc,SocNavBench,socnavbench.robot_acceleration@2724ea85ff22:contract1,vector_acceleration_rms,m/s^2,not_read,physical_acceleration_rms_at_stencil_centres,robot acceleration (second differences of positions; RMS of the vectors added by the project),{}

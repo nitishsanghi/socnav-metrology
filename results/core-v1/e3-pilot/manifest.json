@@ -1,0 +1,51 @@
+{
+  "checks_passed": true,
+  "command": "scripts/reproduce_paper.py --config experiments/core-v1.yaml --stage e3 --pilot --output results/core-v1/e3-pilot --workers 24",
+  "config": "experiments/core-v1.yaml",
+  "counts": {
+    "nominal": 1260,
+    "unique": 840
+  },
+  "environment": {
+    "PyYAML": "6.0.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "failure_records": 0,
+  "finished_at_utc": "2026-12-16T05:51:44Z",
+  "master_seed": 20260925,
+  "outputs_sha256": {
+    "checks.json": "a225e6621e759e94bb77a70985510f717d46fe1a0248d1f559ca68716bc0ebf4",
+    "failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "rows.csv.gz": "c9b563f7da4e9cc77aeee08ea5e3e0eefa941ba352368d15b4b9a082a98978af",
+    "traces-native.json.gz": "cb417bb175aeeac39c1f4525629a9e143e7041d7581d78b37f0247089a3a77a4",
+    "traces.npz": "d50f7ff147fb88edaa24aee04fa1e50e9fd2b7e204863016907e5eeb3373339c"
+  },
+  "package_version": "0.2.0a1",
+  "pilot": true,
+  "protocol": "core-v1",
+  "protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "rng": "numpy.Generator(PCG64(SeedSequence))",
+  "runtime_s": 0.09,
+  "schema_version": 1,
+  "stage": "e3",
+  "started_at_utc": "2026-12-16T05:51:44Z",
+  "status_counts": {
+    "hunav_min": {
+      "ok": 840
+    },
+    "ref_min_sampled": {
+      "ok": 840
+    },
+    "ref_min_segment": {
+      "ok": 840
+    }
+  },
+  "traces_retained": 84,
+  "trial_ids": [
+    10000,
+    10009
+  ],
+  "workers": 24
+}

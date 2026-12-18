@@ -1,0 +1,15 @@
+{
+  "inputs_sha256": {
+    "<artifact>/build/rerun-cr/experiments/core-v2.yaml": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "results/core-v2/e4/e4_noisy_verdict_rates.csv": "68b4676f2229ad90cf433aa494f4c36922982c914f61ea0433dbf8a20fc3b993",
+    "results/core-v2/e4/rows.csv.gz": "cb92e4a305119f7f7e4078a12d50ac59b4154f4288ca3b193fca909b73fbb411"
+  },
+  "outputs": [
+    "fig4_e4_verdicts.pdf",
+    "fig4_e4_verdicts.png",
+    "fig4_e4_verdicts.txt",
+    "fig4_e4_verdicts_thresholds.csv"
+  ],
+  "rule": "figure consumes saved E4/E4-R tables only; no value typed by hand",
+  "shown_rate_hz": 10.0
+}

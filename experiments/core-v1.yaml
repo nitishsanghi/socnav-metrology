@@ -1,0 +1,194 @@
+schema_version: 1
+protocol_id: core-v1
+status: frozen
+master_seed: 20260925
+rng: numpy.Generator(PCG64(SeedSequence))
+rng_details:
+  phase:
+    entropy: [20260925, 0, scenario_code, trial_id]
+    draw: "one Generator.integers(0, 400000000) call -> phi_ns in 0..399999999"
+  noise:
+    entropy: [20260925, branch_code, scenario_code, trial_id, process_code, agent_code]
+    draw: "one Generator.standard_normal((801, n_axes)) call; n_axes = 2 for positions, 1 for scalar speed"
+    iid: "unit errors are the draws"
+    exponential: "e[0] = xi[0]; e[k] = rho*e[k-1] + sqrt(1-rho^2)*xi[k]; rho = exp(-0.01/tau)"
+    scaling: "observed error = sigma * unit error at the base-grid indices of the requested rate"
+    excluded_from_seed: [rate, sigma]
+    zero_sigma: "reuse the clean baseline and phase; no draws; one unique case per scenario/rate/trial"
+  bootstrap:
+    entropy: [20260925, 90, branch_code, scenario_code]
+    draw: "one Generator.integers(0, 100, size=(2000, 100)) call"
+  implementation: socnav_metrology.experiments.noise
+  forbidden: Python hash() or process-dependent seed derivation
+trials:
+  pilot_ids: [10000, 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009]
+  main_id_start: 0
+  main_id_stop_inclusive: 99
+  pilot_policy: Pilot results never enter main summaries. Pilots check implementation, pairing, timing, analytic and count validity only.
+sampling:
+  window_duration_s: 8
+  window_duration_ns: 8000000000
+  phase_ns_inclusive: [0, 399999999]
+  base_grid_step_ns: 10000000
+  base_grid_samples: 801
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  intervals_ns: [400000000, 200000000, 100000000, 50000000, 40000000, 20000000, 10000000]
+  sample_counts: [21, 41, 81, 161, 201, 401, 801]
+  timestamps: "t_ns[k] = phi_ns + k*h_ns, k = 0..N-1, both window endpoints included"
+  pairing: Phase is shared across rates, sigma values and processes for the same scenario and trial. Each rate is a subset of the shared 100 Hz grid.
+  analytic_channels: evaluated directly at each timestamp; no interpolation of a sampled clean trajectory
+  resampling: none (raw branch only)
+geometry:
+  units: {position: m, time: s, speed: m/s, angle: rad}
+  footprint: circle
+  radius_m: 0.30
+  frame: analytic_cartesian
+generators:
+  implementation: socnav_metrology.experiments.scenarios
+  definitions_domain_s: [0.0, 8.4]
+  delta: 0.8/sqrt(2)
+  P01: {code: 1, robot: "(1.2t, 2)", person: "(9.6-1.2t, 2.8)", closest_centre_m: 0.8, closest_t_s: 4}
+  P02: {code: 2, robot: "(1.2t, 2)", person: "(4.8+delta, 2+delta+1.2(t-4))", closest_centre_m: 0.8, closest_t_s: 4}
+  P03: {code: 3, robot: "(1.2t, 2)", person: "(1.6+0.8t, 2.8)", closest_centre_m: 0.8, closest_t_s: 4}
+  P04:
+    code: 4
+    robot: "(x_stop(t), 2); x_stop=1.2t for t<=2; 2.4+2.4(z-2.5z^4+3z^5-z^6), z=(t-2)/2 on 2<t<4; 3.6 for t>=4"
+    robot_speed: "1.2(1-10z^3+15z^4-6z^5) on 2<t<4"
+    person: "(4.4, 2+1.2(t-5))"
+    closest_centre_m: 0.8
+    closest_t_s: 5
+  P05: {code: 5, robot: "(5+2cos(theta), 4+2sin(theta)), theta=pi+0.4(t-4)", person: "(2.2, 4)", closest_centre_m: 0.8, closest_t_s: 4, robot_speed_mps: 0.8, physical_jerk_magnitude_mps3: 0.128}
+  V01: {code: 101, robot: "(0.8t+0.05t^2, 2)", supplied_speed: "0.8+0.1t", physical_jerk: "(0, 0)"}
+  V02: {code: 102, robot: "(0.8t+t^3/300, 2)", supplied_speed: "0.8+0.01t^2", physical_jerk: "(0.02, 0)"}
+  V03: {code: 103, robot: "P05 robot arc", supplied_speed: "0.8", physical_jerk_magnitude_mps3: 0.128}
+  D075: {rng_group_code: 201, robot: "(1.2t, 2)", person: "(9.6-1.2t, 2.75)", analytic_clearance_m: 0.15}
+  D080: {rng_group_code: 201, robot: "(1.2t, 2)", person: "(9.6-1.2t, 2.80)", analytic_clearance_m: 0.20}
+  D085: {rng_group_code: 201, robot: "(1.2t, 2)", person: "(9.6-1.2t, 2.85)", analytic_clearance_m: 0.25}
+  yaw: "atan2(vy, vx); hold the last heading while stopped; 0 for an always-stationary person"
+  goal: "clean robot position (and yaw) at the end of the trial's observation window; identical across rates and noise; never perturbed"
+observation_models:
+  position_additive:
+    branch_code: 1
+    channel: xy_m of robot and person
+    operator: "observed = clean + sigma * unit_error (per axis)"
+    covariance: "stationary; independent axes; independent agents (robot agent_code 0, person agent_code 1); cross terms of relative-position covariance are zero by assumption"
+    unchanged_channels: [yaw_rad, goal_xy_m, goal_yaw_rad, radius_m, linear_vel_mps]
+  scalar_speed_additive:
+    branch_code: 2
+    channel: supplied HuNav linear_vel_mps of the robot
+    operator: "observed = clean + sigma * unit_error"
+    covariance: stationary scalar process
+    unchanged_channels: [xy_m, timestamps]
+    negative_observations: flagged and counted, never clipped
+  reserved:
+    branch_code: 3
+    note: velocity-component-to-speed branch reserved for post-submission work; unused in core-v1
+position_branch:
+  branch_code: 1
+  scenarios: [P01, P02, P03, P04, P05]
+  scenario_codes: {P01: 1, P02: 2, P03: 3, P04: 4, P05: 5}
+  sigma_m_per_axis: [0.0, 0.02, 0.05, 0.10]
+  processes:
+    - {code: 1, kind: iid}
+    - {code: 2, kind: exponential, tau_s: 0.2}
+    - {code: 3, kind: exponential, tau_s: 1.0}
+  nominal_realizations: 42000
+  unique_realizations_after_zero_noise_deduplication: 35000
+  evaluations:
+    - {key: snb_jerk, profile: socnavbench.robot_jerk@2724ea85ff22:contract1, params: {}, summary: vector_jerk_rms, summary_kind: added_aggregation, target: physical_jerk_rms_at_stencil_midpoints, extra: [jerk_vector_error_ms]}
+    - {key: ref_jerk, profile: ref.jerk_vector@snm:v1, params: {}, summary: vector_jerk_rms, summary_kind: reference, target: physical_jerk_rms_at_stencil_midpoints}
+    - {key: snb_ratio, profile: socnavbench.path_length_ratio@2724ea85ff22:contract1, params: {goal_policy: endpoint}, summary: native_value, summary_kind: native, target: continuous_ratio_plus_legacy_epsilon, primary: true}
+    - {key: snb_ratio_goal, profile: socnavbench.path_length_ratio@2724ea85ff22:contract1, params: {goal_policy: explicit}, summary: native_value, summary_kind: native, target: continuous_ratio_plus_legacy_epsilon}
+    - {key: ref_ratio, profile: ref.path_ratio@snm:v1, params: {denominator: endpoint}, summary: value, summary_kind: reference, target: continuous_ratio}
+    - {key: snb_irreg, profile: socnavbench.path_irregularity@2724ea85ff22:contract1, params: {goal_policy: endpoint}, summary: native_value, summary_kind: native, target: none, primary: true}
+    - {key: snb_irreg_goal, profile: socnavbench.path_irregularity@2724ea85ff22:contract1, params: {goal_policy: explicit}, summary: native_value, summary_kind: native, target: none}
+    - {key: hunav_min, profile: hunav.minimum_distance_to_people@35c2d81fc0e8:contract1, params: {}, summary: native_min_clearance, summary_kind: native, target: analytic_min_clearance}
+    - {key: ref_min_sampled, profile: ref.min_sampled@snm:v1, params: {mode: clearance, clip: none}, summary: value, summary_kind: reference, target: analytic_min_clearance}
+    - {key: ref_min_segment, profile: ref.min_segment@snm:v1, params: {mode: clearance, clip: none}, summary: value, summary_kind: reference, target: analytic_min_clearance}
+scalar_speed_branch:
+  branch_code: 2
+  scenarios: [V01, V02, V03]
+  scenario_codes: {V01: 101, V02: 102, V03: 103}
+  sigma_mps: [0.0, 0.02, 0.05, 0.10]
+  processes:
+    - {code: 1, kind: iid}
+    - {code: 2, kind: exponential, tau_s: 0.2}
+    - {code: 3, kind: exponential, tau_s: 1.0}
+  nominal_realizations: 25200
+  unique_realizations_after_zero_noise_deduplication: 21000
+  evaluations:
+    - {key: hunav_overacc, profile: hunav.avg_overacceleration@35c2d81fc0e8:contract1, params: {}, summary: native_mean, summary_kind: native, target: legacy_formula_prediction, extra: [signed_step_error_ms]}
+decision_demo:
+  scenario_code: 201
+  branch_code: 1
+  cases: [D075, D080, D085]
+  centre_separations_m: [0.75, 0.80, 0.85]
+  radii_m: [0.30, 0.30]
+  analytic_clearances_m: [0.15, 0.20, 0.25]
+  analytic_categories: [below, boundary, above]
+  threshold_m: 0.20
+  boundary_tolerance_m: 1.0e-9
+  rule: "below if c < 0.20-1e-9; above if c > 0.20+1e-9; otherwise boundary"
+  metric_direction: larger clearance is farther from the person; categories are evaluation labels, not validated safety or comfort classes
+  sigma_m_per_axis: [0.0, 0.05]
+  processes: [1, 2, 3]
+  nominal_realizations: 12600
+  unique_realizations_after_zero_noise_deduplication: 8400
+  evaluations:
+    - {key: hunav_min, profile: hunav.minimum_distance_to_people@35c2d81fc0e8:contract1, params: {}, summary: native_min_clearance}
+    - {key: ref_min_sampled, profile: ref.min_sampled@snm:v1, params: {mode: clearance, clip: none}, summary: value}
+    - {key: ref_min_segment, profile: ref.min_segment@snm:v1, params: {mode: clearance, clip: none}, summary: value}
+  outcomes: [match, opposite, boundary, failed]
+  flip_definition: "for D075 and D085, an opposite above/below category is a decision flip; boundary and failed are separate outcomes; all 100 planned trials are in the denominator"
+  boundary_control: "D080 reports category frequencies only; no binary flip rate"
+  interpretation: constructed near-threshold cases demonstrate possibility; they do not estimate prevalence
+core_totals:
+  nominal_realizations: 79800
+  unique_realizations_after_zero_noise_deduplication: 64400
+  excludes: [pilots, optional_e2]
+targets:
+  physical_jerk_rms_at_stencil_midpoints: "sqrt(mean_k |j(t_k + 3h/2)|^2) of the analytic robot jerk at the native sequence's stencil midpoints"
+  continuous_ratio: "arc length of the analytic robot path over [phi, phi+8] divided by its chord"
+  continuous_ratio_plus_legacy_epsilon: "(continuous arc length + 1e-5) / chord, matching the legacy definition"
+  analytic_min_clearance: "continuous minimum centre distance minus both radii (0.20 m for P01-P05)"
+  legacy_formula_prediction: "HuNav legacy formula evaluated on the clean supplied speed at the trial timestamps (checked against the clean port output); not a physical jerk"
+  none: "no compatible analytic target; observation error only"
+error_targets:
+  reproduction: port versus pinned upstream on identical input (E0 only)
+  observation: "metric(noisy input) - metric(clean input at the same timestamps)"
+  sampling_reference: "sampled clean metric - compatible analytic target (sigma = 0 rows)"
+  pooling: never pooled across the three targets
+analysis:
+  error_statistics: [bias, rmse, q05, q50, q95]
+  error_units: absolute native units; no percentage errors
+  quantile_method: linear
+  bootstrap_resamples: 2000
+  bootstrap_interval: [0.025, 0.975]
+  bootstrap_statistic_intervals: [bias, rmse, q05, q50, q95]
+  resampling_unit: trial_id
+  bootstrap_pairing: same resample indices across rates, metrics, sigma values and processes within a scenario/branch
+  interval_meaning: Monte Carlo intervals over the specified phase/noise ensemble; not calibrated intervals for an individual metric
+  reporting_unit: "scenario x evaluation summary x rate x sigma x process"
+  failures: "report n_planned, n_ok and counts by status; conditions with any failure get descriptive valid-trial statistics only and no inferential intervals"
+  independence: frames and repeated noise draws are not independent robot episodes
+  retain_all_main_rows: true
+  retain_failure_traces: true
+traces:
+  retained: "full observed inputs and native outputs for trial 0 of every scenario x process x sigma at every rate, and for every failed case"
+  storage_cap: none
+outputs:
+  per_trial_rows: "one row per unique case with clean value, observed value, observation error, sampling-reference error and status per evaluation"
+  layout: "results/core-v1/<stage>/{rows.csv.gz, traces.npz, manifest.json}"
+  manifest_fields: [protocol_sha256, package_version, numpy_version, python_version, rng, counts, failures, started_at_utc, finished_at_utc, runtime_s]
+optional_e2:
+  admitted: false
+  admission_evidence: null
+  rule: E2 may enter only if every E2 gate condition passes without inspecting metric-effect direction
+deferred:
+  - arena
+  - crowdnav_integration
+  - planner_rankings
+  - rts_ffbs_intervals
+  - human_rating_validation
+  - ttc_and_intrusion_counts
+  - velocity_component_to_speed_branch

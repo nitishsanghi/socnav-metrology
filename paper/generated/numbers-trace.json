@@ -1,0 +1,1682 @@
+{
+  "BenchCount": {
+    "selector": "rows (benchmarks)",
+    "source": "results/core-v2/e0/benchmarks.csv",
+    "source_sha256": "9887550ba4e2ff3f19bda9af84da7be82f18b5a2530d09b80794c06c00cf4622",
+    "text": "6",
+    "value": 6
+  },
+  "BenchSurveyCount": {
+    "selector": "benchmarks_surveyed",
+    "source": "research/benchmark-survey-2026-09-30.json",
+    "source_sha256": "8d7ba2a2d2b508fd1e26a8baa2643e86b4b378e970eb7656ffdea8da71d2f228",
+    "text": "22",
+    "value": 22
+  },
+  "BoundarySampledAbove": {
+    "selector": "D080 hunav_min 2.5 Hz sigma=0; n_category_above",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "100",
+    "value": 100
+  },
+  "BoundarySegmentBoundary": {
+    "selector": "D080 ref_min_segment 2.5 Hz sigma=0; n_category_boundary",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "100",
+    "value": 100
+  },
+  "CleanFlipsAboveTwoFive": {
+    "selector": "sigma=0, D075/D085, all evaluations, rates > 2.5 Hz; sum(n_opposite)",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "0",
+    "value": 0
+  },
+  "ClearObsHundred": {
+    "selector": "e1-position P01 hunav_min 100 Hz sigma=0.05 iid; bias (cm)",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "-11.9",
+    "value": -11.8925304114164
+  },
+  "ClearObsHundredMaxAll": {
+    "selector": "e1-position hunav_min 100 Hz sigma=0.05 iid all scenarios; max bias (cm)",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "-11.9",
+    "value": -11.8925304114164
+  },
+  "ClearObsHundredMinAll": {
+    "selector": "e1-position hunav_min 100 Hz sigma=0.05 iid all scenarios; min bias (cm)",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "-16.3",
+    "value": -16.300072585355764
+  },
+  "ClearObsHundredTauOne": {
+    "selector": "e1-position P01 hunav_min 100 Hz sigma=0.05 exp_tau1; bias (cm)",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "-1.6",
+    "value": -1.6100760363242195
+  },
+  "ClearSampTwoFive": {
+    "selector": "e1-position P01 hunav_min 2.5 Hz sigma=0; bias (converted to cm)",
+    "source": "results/core-v1/analysis/sampling_reference_error_summary.csv",
+    "source_sha256": "ddf848d1925d1bed2f8d3e060ba8a8f71aafd065d5471275572b2cbb421c848f",
+    "text": "4.2",
+    "value": 4.211147216167426
+  },
+  "ClearSegTwoFive": {
+    "selector": "e1-position P01 ref_min_segment 2.5 Hz sigma=0; |bias| in m",
+    "source": "results/core-v1/analysis/sampling_reference_error_summary.csv",
+    "source_sha256": "ddf848d1925d1bed2f8d3e060ba8a8f71aafd065d5471275572b2cbb421c848f",
+    "text": "2\\times10^{-16}",
+    "value": 2.220446049250313e-16
+  },
+  "ConformanceTests": {
+    "selector": "tests_run",
+    "source": "results/core-v1/e0/e0-conformance-report.json",
+    "source_sha256": "02d52f893f4a9813d2c052115da442ea7185d14b46fe6d763b2389a30cc5c1fb",
+    "text": "24",
+    "value": 24
+  },
+  "ConformanceTestsAll": {
+    "selector": "sum of tests_run over conformance modules",
+    "source": "results/core-v2/e0/report.json",
+    "source_sha256": "511232e5a96d89272365e0ac2f2474edb97d49002024e0d02e99180da741bb84",
+    "text": "187",
+    "value": 187
+  },
+  "CoreNominal": {
+    "selector": "sum of counts.nominal over e1-position, e1-velocity, e3 manifests",
+    "source": "results/core-v1/e3/manifest.json",
+    "source_sha256": "fb604d763dc696e2de463eddfb72030baefba9783fa4f3c40aaf5347ce1a3897",
+    "text": "79{,}800",
+    "value": 79800
+  },
+  "CoreUnique": {
+    "selector": "sum of counts.unique over e1-position, e1-velocity, e3 manifests",
+    "source": "results/core-v1/e3/manifest.json",
+    "source_sha256": "fb604d763dc696e2de463eddfb72030baefba9783fa4f3c40aaf5347ce1a3897",
+    "text": "64{,}400",
+    "value": 64400
+  },
+  "DemoRuntime": {
+    "selector": "demo.elapsed_s (final release wheel, fresh Python 3.11 environment, runtime dependencies only)",
+    "source": "evidence/release-clean-install-2026-10-02-py311.json",
+    "source_sha256": "2acce7ed8786973f65b6df9c273861d9849d486907748f35530376ead9cd4973",
+    "text": "0.30",
+    "value": 0.305
+  },
+  "EfourCases": {
+    "selector": "rows (clean + noisy cases)",
+    "source": "results/core-v2/e4/manifest.json",
+    "source_sha256": "e8e6844e2b0912e1b89db8d3f94c88f62f965d3b2cb84cfacc42e157fc0f2974",
+    "text": "56{,}795",
+    "value": 56795
+  },
+  "EfourCnppPredStep": {
+    "selector": "crowdnav_pp_intrusion params.pred_timestep_s",
+    "source": "experiments/core-v2-cnpp-2p5.yaml",
+    "source_sha256": "f0d2ff252af86e7bd666261bdc4838bd3d7293b783899ec2a35f55bdf58795a3",
+    "text": "0.4",
+    "value": 0.4
+  },
+  "EfourCnppTwoFiveDisagree": {
+    "selector": "intrusion_disagree at 2.5 Hz with CrowdNav++ scored",
+    "source": "results/core-v2/e4-cnpp-2p5/e4_clean_disagreement.csv",
+    "source_sha256": "9286aab65d83b4bf4a118f5c76513c42190a2ff13b346fbffec1570f8a0d6918",
+    "text": "101",
+    "value": 101
+  },
+  "EfourCnppTwoFiveOnset": {
+    "selector": "crowdnav_pp_intrusion: max largest_flagged_gap_m + 2 x radius (centre distance, m)",
+    "source": "results/core-v2/e4-cnpp-2p5/e4_clean_thresholds.csv",
+    "source_sha256": "fa602524c6db1c7201896b47caeba65ff9ed67c42255963d87bf32810e165e9c",
+    "text": "0.55",
+    "value": 0.5499999999999999
+  },
+  "EfourCollisionDisagree": {
+    "selector": "clean rows; collision disagreement",
+    "source": "results/core-v2/e4/rows.csv.gz",
+    "source_sha256": "cb92e4a305119f7f7e4078a12d50ac59b4154f4288ca3b193fca909b73fbb411",
+    "text": "203",
+    "value": 203
+  },
+  "EfourCollisionDisagreePct": {
+    "selector": "100 x collision_disagreements_clean / clean_encounters",
+    "source": "results/core-v2/e4/manifest.json",
+    "source_sha256": "e8e6844e2b0912e1b89db8d3f94c88f62f965d3b2cb84cfacc42e157fc0f2974",
+    "text": "16",
+    "value": 15.675675675675675
+  },
+  "EfourCrowdnavCollMax": {
+    "selector": "crowdnav_collision: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.60",
+    "value": 0.6
+  },
+  "EfourCrowdnavCollOpp": {
+    "selector": "crowdnav_collision: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.55",
+    "value": 0.5499999999999999
+  },
+  "EfourCrowdnavMax": {
+    "selector": "crowdnav_danger: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.80",
+    "value": 0.8
+  },
+  "EfourCrowdnavOpp": {
+    "selector": "crowdnav_danger: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.80",
+    "value": 0.8
+  },
+  "EfourCrowdnavPPCollMax": {
+    "selector": "crowdnav_pp_collision: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.55",
+    "value": 0.5499999999999999
+  },
+  "EfourCrowdnavPPCollOpp": {
+    "selector": "crowdnav_pp_collision: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.55",
+    "value": 0.5499999999999999
+  },
+  "EfourCrowdnavPPMax": {
+    "selector": "crowdnav_pp_intrusion: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.55",
+    "value": 0.5499999999999999
+  },
+  "EfourCrowdnavPPOpp": {
+    "selector": "crowdnav_pp_intrusion: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.55",
+    "value": 0.5499999999999999
+  },
+  "EfourCrowdnavPPUnsupported": {
+    "selector": "status_counts.crowdnav_pp_intrusion.unsupported",
+    "source": "results/core-v2/e4/manifest.json",
+    "source_sha256": "e8e6844e2b0912e1b89db8d3f94c88f62f965d3b2cb84cfacc42e157fc0f2974",
+    "text": "18{,}685",
+    "value": 18685
+  },
+  "EfourEncounters": {
+    "selector": "summary.clean_encounters",
+    "source": "results/core-v2/e4/manifest.json",
+    "source_sha256": "e8e6844e2b0912e1b89db8d3f94c88f62f965d3b2cb84cfacc42e157fc0f2974",
+    "text": "1{,}295",
+    "value": 1295
+  },
+  "EfourGapMax": {
+    "selector": "verdicts.gaps_m.stop (edge gap, m)",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "1.50",
+    "value": 1.5
+  },
+  "EfourGapMin": {
+    "selector": "verdicts.gaps_m.start (edge gap, m)",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "-0.30",
+    "value": -0.3
+  },
+  "EfourGapMinAbs": {
+    "selector": "-verdicts.gaps_m.start (overlap, m)",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "0.30",
+    "value": 0.3
+  },
+  "EfourHunavCollMax": {
+    "selector": "hunav_collision: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.60",
+    "value": 0.6
+  },
+  "EfourHunavIntimateMax": {
+    "selector": "hunav_intimate: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.05",
+    "value": 1.05
+  },
+  "EfourHunavIntimateOpp": {
+    "selector": "hunav_intimate: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.05",
+    "value": 1.05
+  },
+  "EfourHunavPersonalMax": {
+    "selector": "hunav_personal: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.80",
+    "value": 1.7999999999999998
+  },
+  "EfourHunavPersonalOpp": {
+    "selector": "hunav_personal: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.80",
+    "value": 1.7999999999999998
+  },
+  "EfourIgibsonCollMax": {
+    "selector": "igibson_collision: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.40",
+    "value": 0.39999999999999997
+  },
+  "EfourIgibsonMax": {
+    "selector": "igibson_violation: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.50",
+    "value": 0.5
+  },
+  "EfourIgibsonOpp": {
+    "selector": "igibson_violation: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.45",
+    "value": 0.44999999999999996
+  },
+  "EfourIntrusionDisagree": {
+    "selector": "summary.intrusion_disagreements_clean",
+    "source": "results/core-v2/e4/manifest.json",
+    "source_sha256": "e8e6844e2b0912e1b89db8d3f94c88f62f965d3b2cb84cfacc42e157fc0f2974",
+    "text": "665",
+    "value": 665
+  },
+  "EfourIntrusionDisagreePct": {
+    "selector": "100 x intrusion_disagreements_clean / clean_encounters",
+    "source": "results/core-v2/e4/manifest.json",
+    "source_sha256": "e8e6844e2b0912e1b89db8d3f94c88f62f965d3b2cb84cfacc42e157fc0f2974",
+    "text": "51",
+    "value": 51.351351351351354
+  },
+  "EfourIntrusionMax": {
+    "selector": "max over intrusion rules",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.80",
+    "value": 1.7999999999999998
+  },
+  "EfourIntrusionMin": {
+    "selector": "min over intrusion rules",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "0.50",
+    "value": 0.5
+  },
+  "EfourIntrusionPersonalPct": {
+    "selector": "clean rows; intrusion disagreement with HuNavSim's verdict = intimate or personal zone; percent of encounters",
+    "source": "results/core-v2/e4/rows.csv.gz",
+    "source_sha256": "cb92e4a305119f7f7e4078a12d50ac59b4154f4288ca3b193fca909b73fbb411",
+    "text": "78",
+    "value": 78.37837837837837
+  },
+  "EfourPorcCollisionPct": {
+    "selector": "clean rows; collision disagreement % with HuNavSim's person-on-robot collision as a further rule",
+    "source": "results/core-v2/e4-porc/rows.csv.gz",
+    "source_sha256": "fd1cfd40261927a5da133b11bae083d735d7aabe4a0dd0584d63007414ef4f1f",
+    "text": "17",
+    "value": 16.91119691119691
+  },
+  "EfourRCrowdnav": {
+    "selector": "crowdnav_danger at 10 Hz; n_verdict of 39 windows",
+    "source": "results/core-v2/e4r/e4r_verdict_counts.csv",
+    "source_sha256": "059714c4f16a4ad45e6b8490ba5db2f267c9888c9d2cd077d1fe7cf2e61574ae",
+    "text": "0",
+    "value": 0
+  },
+  "EfourRCrowdnavPP": {
+    "selector": "crowdnav_pp_intrusion at 10 Hz; n_verdict of 39 windows",
+    "source": "results/core-v2/e4r/e4r_verdict_counts.csv",
+    "source_sha256": "059714c4f16a4ad45e6b8490ba5db2f267c9888c9d2cd077d1fe7cf2e61574ae",
+    "text": "0",
+    "value": 0
+  },
+  "EfourRDisagree": {
+    "selector": "intrusion_disagree at 10 Hz (windows)",
+    "source": "results/core-v2/e4r/e4r_disagreement.csv",
+    "source_sha256": "85227f4f8af0eba97fe1d1693be04007f2390c94b92278ac6e447647bf0afce6",
+    "text": "6",
+    "value": 6
+  },
+  "EfourRDisagreeMax": {
+    "selector": "max intrusion_disagree over logging rates (windows)",
+    "source": "results/core-v2/e4r/e4r_disagreement.csv",
+    "source_sha256": "85227f4f8af0eba97fe1d1693be04007f2390c94b92278ac6e447647bf0afce6",
+    "text": "7",
+    "value": 7
+  },
+  "EfourRDisagreeMin": {
+    "selector": "min intrusion_disagree over logging rates (windows)",
+    "source": "results/core-v2/e4r/e4r_disagreement.csv",
+    "source_sha256": "85227f4f8af0eba97fe1d1693be04007f2390c94b92278ac6e447647bf0afce6",
+    "text": "6",
+    "value": 6
+  },
+  "EfourRDisagreePersonal": {
+    "selector": "rate 10 Hz; intrusion disagreement with HuNavSim's verdict = intimate or personal zone (windows)",
+    "source": "results/core-v2/e4r/rows.csv.gz",
+    "source_sha256": "f1b81df815a9bd2b363269151fccdf9761a4a2a2d3a01d6f32c1bda75f14b2ce",
+    "text": "13",
+    "value": 13
+  },
+  "EfourRHunavIntimate": {
+    "selector": "hunav_intimate at 10 Hz; n_verdict of 39 windows",
+    "source": "results/core-v2/e4r/e4r_verdict_counts.csv",
+    "source_sha256": "059714c4f16a4ad45e6b8490ba5db2f267c9888c9d2cd077d1fe7cf2e61574ae",
+    "text": "0",
+    "value": 0
+  },
+  "EfourRHunavPersonal": {
+    "selector": "hunav_personal at 10 Hz; n_verdict of 39 windows",
+    "source": "results/core-v2/e4r/e4r_verdict_counts.csv",
+    "source_sha256": "059714c4f16a4ad45e6b8490ba5db2f267c9888c9d2cd077d1fe7cf2e61574ae",
+    "text": "13",
+    "value": 13
+  },
+  "EfourRIgibson": {
+    "selector": "igibson_violation at 10 Hz; n_verdict of 39 windows",
+    "source": "results/core-v2/e4r/e4r_verdict_counts.csv",
+    "source_sha256": "059714c4f16a4ad45e6b8490ba5db2f267c9888c9d2cd077d1fe7cf2e61574ae",
+    "text": "0",
+    "value": 0
+  },
+  "EfourRRadius": {
+    "selector": "verdicts_real.radius_m_assumed",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "0.30",
+    "value": 0.3
+  },
+  "EfourRSrpb": {
+    "selector": "srpb_violation at 10 Hz; n_verdict of 39 windows",
+    "source": "results/core-v2/e4r/e4r_verdict_counts.csv",
+    "source_sha256": "059714c4f16a4ad45e6b8490ba5db2f267c9888c9d2cd077d1fe7cf2e61574ae",
+    "text": "6",
+    "value": 6
+  },
+  "EfourRadius": {
+    "selector": "verdicts.radius_m",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "0.30",
+    "value": 0.3
+  },
+  "EfourRateMax": {
+    "selector": "verdicts.noisy.rates_hz[-1]",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "100",
+    "value": 100
+  },
+  "EfourRateMin": {
+    "selector": "verdicts.noisy.rates_hz[0]",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "2.5",
+    "value": 2.5
+  },
+  "EfourShiftCollisionMaxPct": {
+    "selector": "max collision disagreement % over shift -, 0, +",
+    "source": "results/core-v2/e4-shift-plus/e4_clean_disagreement.csv",
+    "source_sha256": "7d4e145f53ff53e70e1876c1970f0fec1a4eaa823919bb89a85e3d6f4d390b95",
+    "text": "17",
+    "value": 17.2972972972973
+  },
+  "EfourShiftCollisionMinPct": {
+    "selector": "min collision disagreement % over shift -, 0, +",
+    "source": "results/core-v2/e4-shift-plus/e4_clean_disagreement.csv",
+    "source_sha256": "7d4e145f53ff53e70e1876c1970f0fec1a4eaa823919bb89a85e3d6f4d390b95",
+    "text": "16",
+    "value": 15.675675675675675
+  },
+  "EfourShiftIntrusionMaxPct": {
+    "selector": "max intrusion disagreement % over shift -, 0, +",
+    "source": "results/core-v2/e4-shift-plus/e4_clean_disagreement.csv",
+    "source_sha256": "7d4e145f53ff53e70e1876c1970f0fec1a4eaa823919bb89a85e3d6f4d390b95",
+    "text": "52",
+    "value": 51.891891891891895
+  },
+  "EfourShiftIntrusionMinPct": {
+    "selector": "min intrusion disagreement % over shift -, 0, +",
+    "source": "results/core-v2/e4-shift-plus/e4_clean_disagreement.csv",
+    "source_sha256": "7d4e145f53ff53e70e1876c1970f0fec1a4eaa823919bb89a85e3d6f4d390b95",
+    "text": "51",
+    "value": 51.27413127413127
+  },
+  "EfourShiftOffset": {
+    "selector": "verdicts.grid.offset_m (plus; minus is the negative)",
+    "source": "experiments/core-v2-shift-plus.yaml",
+    "source_sha256": "5b540f53ef0730d8308949366df2c6f9315c117dee7107688194377ef7bbd804",
+    "text": "10^{-7}",
+    "value": 1e-07
+  },
+  "EfourShownRate": {
+    "selector": "shown_rate_hz",
+    "source": "paper/figures/fig4_e4_manifest.json",
+    "source_sha256": "db16a583aecf99f99022749e18a6dd56b01383277007948eb90f98fa78f69621",
+    "text": "10",
+    "value": 10.0
+  },
+  "EfourSigma": {
+    "selector": "verdicts.noisy.sigma_m_per_axis",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "0.05",
+    "value": 0.05
+  },
+  "EfourSrpbMax": {
+    "selector": "srpb_violation: largest true centre distance reported, any encounter kind and rate (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.45",
+    "value": 1.45
+  },
+  "EfourSrpbOpp": {
+    "selector": "srpb_violation: largest true centre distance reported, opposing pass at 10 Hz (clean)",
+    "source": "paper/figures/fig4_e4_verdicts_thresholds.csv",
+    "source_sha256": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "text": "1.45",
+    "value": 1.45
+  },
+  "EfourStepCm": {
+    "selector": "verdicts.gaps_m.step (cm)",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "5",
+    "value": 5.0
+  },
+  "EfourStepCoarseCm": {
+    "selector": "largest declared grid step (cm)",
+    "source": "experiments/core-v2-robustness-10cm.yaml",
+    "source_sha256": "228f8e1637a30408d2bb438fb309a839fdeea8d7f4724ef756ebbeb0337cc24d",
+    "text": "10",
+    "value": 10.0
+  },
+  "EfourStepCollisionMaxPct": {
+    "selector": "max collision disagreement % over 10/5/2/1 cm grids",
+    "source": "results/core-v2/e4-robustness-1cm/e4_clean_disagreement.csv",
+    "source_sha256": "9ea516f077ba6104671a630ec32c6ee44b00d5311522aefabbc593faf238c4fc",
+    "text": "17",
+    "value": 16.637726913970006
+  },
+  "EfourStepCollisionMinPct": {
+    "selector": "min collision disagreement % over 10/5/2/1 cm grids",
+    "source": "results/core-v2/e4-robustness-1cm/e4_clean_disagreement.csv",
+    "source_sha256": "9ea516f077ba6104671a630ec32c6ee44b00d5311522aefabbc593faf238c4fc",
+    "text": "15",
+    "value": 14.736842105263158
+  },
+  "EfourStepFineCm": {
+    "selector": "smallest declared grid step (cm)",
+    "source": "experiments/core-v2-robustness-1cm.yaml",
+    "source_sha256": "39311625ab61c399cffb605824c9c391e2eded0259ae044526f3e8b3d3bda879",
+    "text": "1",
+    "value": 1.0
+  },
+  "EfourStepIntrusionMaxPct": {
+    "selector": "max intrusion disagreement % over 10/5/2/1 cm grids",
+    "source": "results/core-v2/e4-robustness-1cm/e4_clean_disagreement.csv",
+    "source_sha256": "9ea516f077ba6104671a630ec32c6ee44b00d5311522aefabbc593faf238c4fc",
+    "text": "52",
+    "value": 52.18626677190213
+  },
+  "EfourStepIntrusionMinPct": {
+    "selector": "min intrusion disagreement % over 10/5/2/1 cm grids",
+    "source": "results/core-v2/e4-robustness-1cm/e4_clean_disagreement.csv",
+    "source_sha256": "9ea516f077ba6104671a630ec32c6ee44b00d5311522aefabbc593faf238c4fc",
+    "text": "50",
+    "value": 50.225563909774436
+  },
+  "EfourTrials": {
+    "selector": "verdicts.noisy.trials range",
+    "source": "experiments/core-v2.yaml",
+    "source_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+    "text": "100",
+    "value": 100
+  },
+  "EfourTwoFiveDisagree": {
+    "selector": "intrusion_disagree at 2.5 Hz (CrowdNav++ unsupported, left out)",
+    "source": "results/core-v2/e4/e4_clean_disagreement.csv",
+    "source_sha256": "087c4493737a6ff840c016623139011492f75dca5fa6ed9d988b39baab840613",
+    "text": "92",
+    "value": 92
+  },
+  "EfourTwoFiveEncounters": {
+    "selector": "n_encounters at 2.5 Hz",
+    "source": "results/core-v2/e4-cnpp-2p5/e4_clean_disagreement.csv",
+    "source_sha256": "9286aab65d83b4bf4a118f5c76513c42190a2ff13b346fbffec1570f8a0d6918",
+    "text": "185",
+    "value": 185
+  },
+  "EonePosFailures": {
+    "selector": "failure_records",
+    "source": "results/core-v1/e1-position/manifest.json",
+    "source_sha256": "807789f7ccb95a9f0390794b79dbea7987ee49981dba4ff6989e19fe34c20a4f",
+    "text": "0",
+    "value": 0
+  },
+  "EonePosNominal": {
+    "selector": "counts.nominal",
+    "source": "results/core-v1/e1-position/manifest.json",
+    "source_sha256": "807789f7ccb95a9f0390794b79dbea7987ee49981dba4ff6989e19fe34c20a4f",
+    "text": "42{,}000",
+    "value": 42000
+  },
+  "EonePosRuntime": {
+    "selector": "runtime_s",
+    "source": "results/core-v1/e1-position/manifest.json",
+    "source_sha256": "807789f7ccb95a9f0390794b79dbea7987ee49981dba4ff6989e19fe34c20a4f",
+    "text": "3.0",
+    "value": 3.03
+  },
+  "EonePosUnique": {
+    "selector": "counts.unique",
+    "source": "results/core-v1/e1-position/manifest.json",
+    "source_sha256": "807789f7ccb95a9f0390794b79dbea7987ee49981dba4ff6989e19fe34c20a4f",
+    "text": "35{,}000",
+    "value": 35000
+  },
+  "EoneTrueClearance": {
+    "selector": "P01-P05 analytic_min_centre_distance_m - 2 x RADIUS_M (all equal)",
+    "source": "src/socnav_metrology/experiments/scenarios.py",
+    "source_sha256": "1eb791c625ae8db0ea42fa35389a10280b03d73aec6fe9be06389ad65af6eec7",
+    "text": "0.20",
+    "value": 0.2
+  },
+  "EoneVelFailures": {
+    "selector": "failure_records",
+    "source": "results/core-v1/e1-velocity/manifest.json",
+    "source_sha256": "673eb8d0917112eea53e5ad0a994427be306e5dcf6b81632a5326853d72c2ac6",
+    "text": "0",
+    "value": 0
+  },
+  "EoneVelNominal": {
+    "selector": "counts.nominal",
+    "source": "results/core-v1/e1-velocity/manifest.json",
+    "source_sha256": "673eb8d0917112eea53e5ad0a994427be306e5dcf6b81632a5326853d72c2ac6",
+    "text": "25{,}200",
+    "value": 25200
+  },
+  "EoneVelRuntime": {
+    "selector": "runtime_s",
+    "source": "results/core-v1/e1-velocity/manifest.json",
+    "source_sha256": "673eb8d0917112eea53e5ad0a994427be306e5dcf6b81632a5326853d72c2ac6",
+    "text": "0.8",
+    "value": 0.77
+  },
+  "EoneVelUnique": {
+    "selector": "counts.unique",
+    "source": "results/core-v1/e1-velocity/manifest.json",
+    "source_sha256": "673eb8d0917112eea53e5ad0a994427be306e5dcf6b81632a5326853d72c2ac6",
+    "text": "21{,}000",
+    "value": 21000
+  },
+  "EonegCnHigh": {
+    "selector": "cn, P01 g0 sigma 0.05 iid, 100 Hz: n_success (the rest end in Collision)",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "40",
+    "value": 40
+  },
+  "EonegCnLow": {
+    "selector": "cn, P01 g0 sigma 0.05 iid, 2.5 Hz: n_success",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "100",
+    "value": 100
+  },
+  "EonegOutsideCm": {
+    "selector": "P04 goal dp2: (goal_offset_m - tol_m) x 100 (cm)",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "2",
+    "value": 2.0000000000000018
+  },
+  "EonegSigma": {
+    "selector": "sigma of the selected rows",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "0.02",
+    "value": 0.02
+  },
+  "EonegStandFullRate": {
+    "selector": "lowest rate with n_success = n_planned",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "10",
+    "value": 10.0
+  },
+  "EonegStandLow": {
+    "selector": "cn and ig, P04 dp2 sigma 0.02 iid, 2.5 Hz: n_success",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "78",
+    "value": 78
+  },
+  "EonegTrials": {
+    "selector": "n_planned",
+    "source": "results/core-v2/e1g/success_summary.csv",
+    "source_sha256": "c60083f09dfe062c3311196f0c9e29ab754abb6ec4d0ffbf9597ee86ed29d536",
+    "text": "100",
+    "value": 100
+  },
+  "EonexPathBiasHundred": {
+    "selector": "P01 hunav_length 100.0 Hz sigma=0.05 iid; bias (m)",
+    "source": "results/core-v2/e1x/observation_error_summary.csv",
+    "source_sha256": "6d5d2070a65d870178a62b7791de524f0933d2a08848a3e98f18f1665558f490",
+    "text": "62",
+    "value": 61.622437549820276
+  },
+  "EonexPathBiasTwoFive": {
+    "selector": "P01 hunav_length 2.5 Hz sigma=0.05 iid; bias (m)",
+    "source": "results/core-v2/e1x/observation_error_summary.csv",
+    "source_sha256": "6d5d2070a65d870178a62b7791de524f0933d2a08848a3e98f18f1665558f490",
+    "text": "0.11",
+    "value": 0.10565370800301464
+  },
+  "EonexPathTrue": {
+    "selector": "P01 hunav_length target_mean (m)",
+    "source": "results/core-v2/e1x/observation_error_summary.csv",
+    "source_sha256": "6d5d2070a65d870178a62b7791de524f0933d2a08848a3e98f18f1665558f490",
+    "text": "9.6",
+    "value": 9.6
+  },
+  "EonexScores": {
+    "selector": "unique profiles evaluated",
+    "source": "results/core-v2/e1x/evaluations.csv",
+    "source_sha256": "55b116eb692495db7e7ac6f184857d324f487a8e20a339998fc7f486729bf155",
+    "text": "9",
+    "value": 9
+  },
+  "EthreeFailures": {
+    "selector": "failure_records",
+    "source": "results/core-v1/e3/manifest.json",
+    "source_sha256": "fb604d763dc696e2de463eddfb72030baefba9783fa4f3c40aaf5347ce1a3897",
+    "text": "0",
+    "value": 0
+  },
+  "EthreeNominal": {
+    "selector": "counts.nominal",
+    "source": "results/core-v1/e3/manifest.json",
+    "source_sha256": "fb604d763dc696e2de463eddfb72030baefba9783fa4f3c40aaf5347ce1a3897",
+    "text": "12{,}600",
+    "value": 12600
+  },
+  "EthreeRuntime": {
+    "selector": "runtime_s",
+    "source": "results/core-v1/e3/manifest.json",
+    "source_sha256": "fb604d763dc696e2de463eddfb72030baefba9783fa4f3c40aaf5347ce1a3897",
+    "text": "0.5",
+    "value": 0.46
+  },
+  "EthreeUnique": {
+    "selector": "counts.unique",
+    "source": "results/core-v1/e3/manifest.json",
+    "source_sha256": "fb604d763dc696e2de463eddfb72030baefba9783fa4f3c40aaf5347ce1a3897",
+    "text": "8{,}400",
+    "value": 8400
+  },
+  "EtwoCentreBiasHundred": {
+    "selector": "ref_centre_sampled 100.0 Hz sigma=0.05 iid; mean_window_bias (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "-15.1",
+    "value": -15.113997858239811
+  },
+  "EtwoCentreBiasHundredHi": {
+    "selector": "same row; mean_bias_hi (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "-14.8",
+    "value": -14.826994964769257
+  },
+  "EtwoCentreBiasHundredLo": {
+    "selector": "same row; mean_bias_lo (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "-15.4",
+    "value": -15.434680008484111
+  },
+  "EtwoCentreBiasTwoFive": {
+    "selector": "ref_centre_sampled 2.5 Hz sigma=0.05 iid; mean_window_bias (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "-2.7",
+    "value": -2.679709688423114
+  },
+  "EtwoCentreBiasTwoFiveHi": {
+    "selector": "same row; mean_bias_hi (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "-2.2",
+    "value": -2.1835741343072157
+  },
+  "EtwoCentreBiasTwoFiveLo": {
+    "selector": "same row; mean_bias_lo (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "-3.3",
+    "value": -3.2664259568494787
+  },
+  "EtwoCentreDropHundred": {
+    "selector": "same row; -mean_window_bias (cm), reduction in measured centre distance",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "15.1",
+    "value": 15.113997858239811
+  },
+  "EtwoCentreDropHundredHi": {
+    "selector": "same row; -mean_bias_lo (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "15.4",
+    "value": 15.434680008484111
+  },
+  "EtwoCentreDropHundredLo": {
+    "selector": "same row; -mean_bias_hi (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "14.8",
+    "value": 14.826994964769257
+  },
+  "EtwoCentreDropTwoFive": {
+    "selector": "same row; -mean_window_bias (cm), reduction in measured centre distance",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "2.7",
+    "value": 2.679709688423114
+  },
+  "EtwoCentreDropTwoFiveHi": {
+    "selector": "same row; -mean_bias_lo (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "3.3",
+    "value": 3.2664259568494787
+  },
+  "EtwoCentreDropTwoFiveLo": {
+    "selector": "same row; -mean_bias_hi (cm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "2.2",
+    "value": 2.1835741343072157
+  },
+  "EtwoCentreIsMin": {
+    "selector": "windows - windows_centre_not_minimum (windows whose centre sample is the clean window minimum)",
+    "source": "results/e2-v1/manifest.json",
+    "source_sha256": "44b19014a9a772740fb2cff8a9811c956c50e518beac395d8cae145bfbe10670",
+    "text": "36",
+    "value": 36
+  },
+  "EtwoDays": {
+    "selector": "days",
+    "source": "results/e2-v1/manifest.json",
+    "source_sha256": "44b19014a9a772740fb2cff8a9811c956c50e518beac395d8cae145bfbe10670",
+    "text": "4",
+    "value": 4
+  },
+  "EtwoGateDistance": {
+    "selector": "rules.minimum_detection.threshold_m",
+    "source": "evidence/e2-gate-assessment.json",
+    "source_sha256": "405ea4f1dd4bc86bc8be6d94f2bbebc6ad49f7e5b11821ad80eaeb2c4c021f7a",
+    "text": "3",
+    "value": 3.0
+  },
+  "EtwoJerkBiasHundred": {
+    "selector": "snb_jerk 100 Hz sigma=0.05 iid; mean_window_bias",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "3.15\\times10^{5}",
+    "value": 315304.1593217699
+  },
+  "EtwoJerkRecordedHundred": {
+    "selector": "snb_jerk 100.0 Hz sigma=0; median_recorded_value",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "492",
+    "value": 492.23713813009306
+  },
+  "EtwoJerkRecordedTwoFive": {
+    "selector": "snb_jerk 2.5 Hz sigma=0; median_recorded_value",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "0.23",
+    "value": 0.2252258853249502
+  },
+  "EtwoMedianClosest": {
+    "selector": "median clean_min_distance_m (centre distance, m)",
+    "source": "results/e2-v1/window_facts.csv",
+    "source_sha256": "2f1b5d1545086bb6c4594e02e177b4e68b33039de2899538ae838659cb83e0b2",
+    "text": "2.10",
+    "value": 2.0951108152154623
+  },
+  "EtwoOffCentre": {
+    "selector": "windows with centre_is_window_minimum False",
+    "source": "results/e2-v1/window_facts.csv",
+    "source_sha256": "2f1b5d1545086bb6c4594e02e177b4e68b33039de2899538ae838659cb83e0b2",
+    "text": "3",
+    "value": 3
+  },
+  "EtwoOffCentreMaxMm": {
+    "selector": "ref_centre_sampled, sigma 0: max over rates of max_decimation_difference (mm)",
+    "source": "results/e2-v1/summary.csv",
+    "source_sha256": "d1e28cdc5ad1705ffe7565140a5d3ab6103d934138bad92755a7231443dae78f",
+    "text": "8.7",
+    "value": 8.686201522108972
+  },
+  "EtwoRecordings": {
+    "selector": "recordings",
+    "source": "results/e2-v1/manifest.json",
+    "source_sha256": "44b19014a9a772740fb2cff8a9811c956c50e518beac395d8cae145bfbe10670",
+    "text": "14",
+    "value": 14
+  },
+  "EtwoRows": {
+    "selector": "rows",
+    "source": "results/e2-v1/manifest.json",
+    "source_sha256": "44b19014a9a772740fb2cff8a9811c956c50e518beac395d8cae145bfbe10670",
+    "text": "245{,}973",
+    "value": 245973
+  },
+  "EtwoStationary": {
+    "selector": "sum(robot_stationary)",
+    "source": "results/e2-v1/window_facts.csv",
+    "source_sha256": "2f1b5d1545086bb6c4594e02e177b4e68b33039de2899538ae838659cb83e0b2",
+    "text": "4",
+    "value": 4
+  },
+  "EtwoWindowSeconds": {
+    "selector": "window_duration_s (801 native 100 Hz frames, both endpoints; experiments/e2-v1.yaml windows.window)",
+    "source": "results/e2-v1/manifest.json",
+    "source_sha256": "44b19014a9a772740fb2cff8a9811c956c50e518beac395d8cae145bfbe10670",
+    "text": "8",
+    "value": 8.0
+  },
+  "EtwoWindows": {
+    "selector": "windows",
+    "source": "results/e2-v1/manifest.json",
+    "source_sha256": "44b19014a9a772740fb2cff8a9811c956c50e518beac395d8cae145bfbe10670",
+    "text": "39",
+    "value": 39
+  },
+  "FixturesAll": {
+    "selector": "sum(advertised_fixtures)",
+    "source": "results/core-v2/e0/benchmarks.csv",
+    "source_sha256": "9887550ba4e2ff3f19bda9af84da7be82f18b5a2530d09b80794c06c00cf4622",
+    "text": "1{,}365",
+    "value": 1365
+  },
+  "FlipHighIidHundred": {
+    "selector": "scenario_id=D085; evaluation=hunav_min; rate_hz=100.0; sigma=0.05; process=iid; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "100",
+    "value": 100
+  },
+  "FlipHighIidHundredExactLo": {
+    "selector": "same row; Clopper-Pearson flip_exact_lo x 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "96.4",
+    "value": 96.37833073548235
+  },
+  "FlipHighIidHundredLo": {
+    "selector": "same row; flip_lo x 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "100",
+    "value": 100.0
+  },
+  "FlipHighIidTwoFive": {
+    "selector": "scenario_id=D085; evaluation=hunav_min; rate_hz=2.5; sigma=0.05; process=iid; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "12",
+    "value": 12
+  },
+  "FlipHighSegIidHundred": {
+    "selector": "scenario_id=D085; evaluation=ref_min_segment; rate_hz=100.0; sigma=0.05; process=iid; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "100",
+    "value": 100
+  },
+  "FlipHighTauOneHundred": {
+    "selector": "scenario_id=D085; evaluation=hunav_min; rate_hz=100.0; sigma=0.05; process=exp_tau1; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "30",
+    "value": 30
+  },
+  "FlipLowIidHundred": {
+    "selector": "scenario_id=D075; evaluation=hunav_min; rate_hz=100.0; sigma=0.05; process=iid; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "0",
+    "value": 0
+  },
+  "FlipLowIidTwoFive": {
+    "selector": "scenario_id=D075; evaluation=hunav_min; rate_hz=2.5; sigma=0.05; process=iid; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "55",
+    "value": 55
+  },
+  "FlipLowSampledCleanTwoFive": {
+    "selector": "scenario_id=D075; evaluation=hunav_min; rate_hz=2.5; sigma=0.0; process=none; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "40",
+    "value": 40
+  },
+  "FlipLowSegmentCleanTwoFive": {
+    "selector": "scenario_id=D075; evaluation=ref_min_segment; rate_hz=2.5; sigma=0.0; process=none; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "0",
+    "value": 0
+  },
+  "FlipLowTauOneHundred": {
+    "selector": "scenario_id=D075; evaluation=hunav_min; rate_hz=100.0; sigma=0.05; process=exp_tau1; n_opposite of 100",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "23",
+    "value": 23
+  },
+  "FlipMax": {
+    "selector": "max n_opposite over all non-boundary hunav_min conditions (D075/D085, all rates, sigma, processes)",
+    "source": "results/core-v1/analysis/e3_decision_summary.csv",
+    "source_sha256": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "text": "100",
+    "value": 100
+  },
+  "FootDisagreeMax": {
+    "selector": "intrusion_disagree at 10 Hz; max over radii",
+    "source": "results/core-v2/e4r-footprint/e4r_footprint_disagreement.csv",
+    "source_sha256": "fdbb719651fbf3b63d41c42a58738fbf98c235aaa8c5b74db7c816d7a2e960d3",
+    "text": "7",
+    "value": 7
+  },
+  "FootDisagreeMin": {
+    "selector": "intrusion_disagree at 10 Hz; min over radii",
+    "source": "results/core-v2/e4r-footprint/e4r_footprint_disagreement.csv",
+    "source_sha256": "fdbb719651fbf3b63d41c42a58738fbf98c235aaa8c5b74db7c816d7a2e960d3",
+    "text": "6",
+    "value": 6
+  },
+  "FootHunavIntimateMax": {
+    "selector": "hunav_intimate at 10 Hz; max n_verdict over radii",
+    "source": "results/core-v2/e4r-footprint/e4r_footprint_verdict_counts.csv",
+    "source_sha256": "d68893747f1570da69d40f193db8533db036f0fd0aab21b1af2d0b7506739f75",
+    "text": "3",
+    "value": 3
+  },
+  "FootHunavIntimateMin": {
+    "selector": "hunav_intimate at 10 Hz; min n_verdict over radii",
+    "source": "results/core-v2/e4r-footprint/e4r_footprint_verdict_counts.csv",
+    "source_sha256": "d68893747f1570da69d40f193db8533db036f0fd0aab21b1af2d0b7506739f75",
+    "text": "0",
+    "value": 0
+  },
+  "FootHunavPersonalMax": {
+    "selector": "hunav_personal at 10 Hz; max n_verdict over radii",
+    "source": "results/core-v2/e4r-footprint/e4r_footprint_verdict_counts.csv",
+    "source_sha256": "d68893747f1570da69d40f193db8533db036f0fd0aab21b1af2d0b7506739f75",
+    "text": "17",
+    "value": 17
+  },
+  "FootHunavPersonalMin": {
+    "selector": "hunav_personal at 10 Hz; min n_verdict over radii",
+    "source": "results/core-v2/e4r-footprint/e4r_footprint_verdict_counts.csv",
+    "source_sha256": "d68893747f1570da69d40f193db8533db036f0fd0aab21b1af2d0b7506739f75",
+    "text": "13",
+    "value": 13
+  },
+  "FootRadii": {
+    "selector": "robot_radii_m",
+    "source": "experiments/core-v2-e4r-footprint.yaml",
+    "source_sha256": "2d1971e2ca3277285256e47e5244e149df99c6c29556176cb78b369029d8eefa",
+    "text": "0.30, 0.38 and 0.50",
+    "value": [
+      0.3,
+      0.38,
+      0.5
+    ]
+  },
+  "GenChecks": {
+    "selector": "n_checks",
+    "source": "evidence/e1-001-generator-validation.json",
+    "source_sha256": "9be82d6cf2ba37014ffbe0dc67657d272c0067b6ddd9617578cba7e0dc551f1e",
+    "text": "165",
+    "value": 165
+  },
+  "GenMaxZ": {
+    "selector": "max_abs_z",
+    "source": "evidence/e1-001-generator-validation.json",
+    "source_sha256": "9be82d6cf2ba37014ffbe0dc67657d272c0067b6ddd9617578cba7e0dc551f1e",
+    "text": "2.71",
+    "value": 2.706921613896631
+  },
+  "HunavBiasHundred": {
+    "selector": "e1-velocity V01 100 Hz sigma=0.05 iid; bias",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "553",
+    "value": 552.584125298789
+  },
+  "HunavCleanHundred": {
+    "selector": "e1-velocity V01 100 Hz sigma=0; clean_mean",
+    "source": "results/core-v1/analysis/sampling_reference_error_summary.csv",
+    "source_sha256": "ddf848d1925d1bed2f8d3e060ba8a8f71aafd065d5471275572b2cbb421c848f",
+    "text": "9.99",
+    "value": 9.987515605493133
+  },
+  "HunavCleanTwoFive": {
+    "selector": "e1-velocity V01 2.5 Hz sigma=0; clean_mean",
+    "source": "results/core-v1/analysis/sampling_reference_error_summary.csv",
+    "source_sha256": "ddf848d1925d1bed2f8d3e060ba8a8f71aafd065d5471275572b2cbb421c848f",
+    "text": "0.238",
+    "value": 0.23809523809523803
+  },
+  "HunavFiveHz": {
+    "selector": "case_id=linear_acceleration_5hz; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "4.166667",
+    "value": 4.166666666666667
+  },
+  "HunavTenHz": {
+    "selector": "case_id=linear_acceleration_10hz; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "9.090909",
+    "value": 9.090909090909092
+  },
+  "HunavTwentyHz": {
+    "selector": "case_id=linear_acceleration_20hz; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "19.047619",
+    "value": 19.047619047619044
+  },
+  "IrrBiasMaxAbs": {
+    "selector": "e1-position snb_irreg sigma=0.05 all scenarios/rates/processes; max |bias|",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "0.176",
+    "value": 0.17646587762407925
+  },
+  "IrrBiasMaxAbsMoving": {
+    "selector": "e1-position snb_irreg sigma=0.05 scenarios other than P04; max |bias|",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "0.022",
+    "value": 0.02152235268774511
+  },
+  "IrrElevenPt": {
+    "selector": "case_id=straight_11pt; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.285614",
+    "value": 0.28561354724641724
+  },
+  "IrrHundredOnePt": {
+    "selector": "case_id=straight_101pt; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.031125",
+    "value": 0.031124825966884567
+  },
+  "IrrShiftX": {
+    "selector": "case_id=straight_11pt_translated_x5; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.142806",
+    "value": 0.14280552864336002
+  },
+  "IrrShiftY": {
+    "selector": "case_id=straight_11pt_translated_y10; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "1.489462",
+    "value": 1.4894621556748964
+  },
+  "IrrThreePt": {
+    "selector": "case_id=straight_3pt; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "1.047202",
+    "value": 1.0472022652420006
+  },
+  "JerkBiasHundred": {
+    "selector": "e1-position P05 snb_jerk 100 Hz sigma=0.05 iid; bias",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "3.17\\times10^{5}",
+    "value": 316580.2820588971
+  },
+  "JerkBiasHundredTauOne": {
+    "selector": "e1-position P05 snb_jerk 100 Hz sigma=0.05 exp_tau1; bias",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "2.45\\times10^{4}",
+    "value": 24520.083909505323
+  },
+  "JerkBiasTwoFive": {
+    "selector": "e1-position P05 snb_jerk 2.5 Hz sigma=0.05 iid; bias",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "4.7",
+    "value": 4.667991912668352
+  },
+  "JerkFsixtyfourHundred": {
+    "selector": "case_id=p05_arc_float64_storage_h10000000; upstream_value (RMS)",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.128",
+    "value": 0.12799974400000863
+  },
+  "JerkFthirtytwoHundred": {
+    "selector": "case_id=p05_arc_float32_storage_h10000000; upstream_value (RMS)",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.674",
+    "value": 0.6742967585062247
+  },
+  "JerkFthirtytwoTwenty": {
+    "selector": "case_id=p05_arc_float32_storage_h50000000; upstream_value (RMS)",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.128",
+    "value": 0.12803500598109288
+  },
+  "LagChangedPctMax": {
+    "selector": "max over lag = +/-100 ms of % encounters with any verdict changed vs lag 0",
+    "source": "results/core-v2/lag/rows.csv.gz",
+    "source_sha256": "bb69e8be3ead8b5d041843bfcc6df4213d93fa094151b09a41b76eb763d8183b",
+    "text": "10",
+    "value": 9.652509652509652
+  },
+  "LagChangedPctMin": {
+    "selector": "min over lag = +/-20 ms of % encounters with any verdict changed vs lag 0",
+    "source": "results/core-v2/lag/rows.csv.gz",
+    "source_sha256": "bb69e8be3ead8b5d041843bfcc6df4213d93fa094151b09a41b76eb763d8183b",
+    "text": "4",
+    "value": 4.401544401544402
+  },
+  "LagCrossClearCm": {
+    "selector": "ref_segment, crossing, |lag| 100 ms: max_abs_change_m (cm)",
+    "source": "results/core-v2/lag/lag_clearance_change.csv",
+    "source_sha256": "c5c50f4e21ab11a233c7a4fbf5a923c58048416ffd51c88ca77fd025c7a91de3",
+    "text": "8.5",
+    "value": 8.485281374238607
+  },
+  "LagMax": {
+    "selector": "largest |lag| (ms)",
+    "source": "experiments/core-v2-lag.yaml",
+    "source_sha256": "cbd1a6f0c77b705d69a1984b3b774212a1147a593c786fd98c1f6eb8298f8c74",
+    "text": "100",
+    "value": 100
+  },
+  "LagMin": {
+    "selector": "smallest nonzero |lag| (ms)",
+    "source": "experiments/core-v2-lag.yaml",
+    "source_sha256": "cbd1a6f0c77b705d69a1984b3b774212a1147a593c786fd98c1f6eb8298f8c74",
+    "text": "20",
+    "value": 20
+  },
+  "LagOtherClearCm": {
+    "selector": "ref_segment, other kinds, |lag| 100 ms: max_abs_change_m (cm)",
+    "source": "results/core-v2/lag/lag_clearance_change.csv",
+    "source_sha256": "c5c50f4e21ab11a233c7a4fbf5a923c58048416ffd51c88ca77fd025c7a91de3",
+    "text": "0.0",
+    "value": 0.0
+  },
+  "ModelHunavMax": {
+    "selector": "quantity=hunav_overacc__signed_step_error_ms; max(ratio_mean)",
+    "source": "results/core-v1/analysis/noise_model_checks.csv",
+    "source_sha256": "8fbc2dccf138d207162e990c9f07c043273d22015be2cbddd6c430c561953c3f",
+    "text": "1.04",
+    "value": 1.042157197546989
+  },
+  "ModelHunavMin": {
+    "selector": "quantity=hunav_overacc__signed_step_error_ms; min(ratio_mean) over scenario x rate x sigma x process",
+    "source": "results/core-v1/analysis/noise_model_checks.csv",
+    "source_sha256": "8fbc2dccf138d207162e990c9f07c043273d22015be2cbddd6c430c561953c3f",
+    "text": "0.94",
+    "value": 0.9402310454040407
+  },
+  "ModelJerkMax": {
+    "selector": "quantity=snb_jerk__jerk_vector_error_ms; max(ratio_mean)",
+    "source": "results/core-v1/analysis/noise_model_checks.csv",
+    "source_sha256": "8fbc2dccf138d207162e990c9f07c043273d22015be2cbddd6c430c561953c3f",
+    "text": "1.07",
+    "value": 1.0708911872792821
+  },
+  "ModelJerkMin": {
+    "selector": "quantity=snb_jerk__jerk_vector_error_ms; min(ratio_mean) over scenario x rate x sigma x process",
+    "source": "results/core-v1/analysis/noise_model_checks.csv",
+    "source_sha256": "8fbc2dccf138d207162e990c9f07c043273d22015be2cbddd6c430c561953c3f",
+    "text": "0.94",
+    "value": 0.9373132759519075
+  },
+  "NativeDisagree": {
+    "selector": "intrusion_disagree at those rates, native step",
+    "source": "results/core-v2/e4-native-step/e4_clean_disagreement.csv",
+    "source_sha256": "de814062245e54548a87e643bcfa16cf5c5dd5f6b8dc99231c292e308f93f468",
+    "text": "190",
+    "value": 190
+  },
+  "NativeEncounters": {
+    "selector": "n_encounters at those rates",
+    "source": "results/core-v2/e4-native-step/e4_clean_disagreement.csv",
+    "source_sha256": "de814062245e54548a87e643bcfa16cf5c5dd5f6b8dc99231c292e308f93f468",
+    "text": "370",
+    "value": 370
+  },
+  "NativePrimaryDisagree": {
+    "selector": "intrusion_disagree at those rates, logging-interval replay (primary)",
+    "source": "results/core-v2/e4/e4_clean_disagreement.csv",
+    "source_sha256": "087c4493737a6ff840c016623139011492f75dca5fa6ed9d988b39baab840613",
+    "text": "189",
+    "value": 189
+  },
+  "NativeRates": {
+    "selector": "rates where CrowdNav and iGibson both thin exactly",
+    "source": "results/core-v2/e4-native-step/e4_clean_disagreement.csv",
+    "source_sha256": "de814062245e54548a87e643bcfa16cf5c5dd5f6b8dc99231c292e308f93f468",
+    "text": "20 and 100",
+    "value": [
+      20.0,
+      100.0
+    ]
+  },
+  "NativeStepCrowdnav": {
+    "selector": "crowdnav_danger params.replay_step_s",
+    "source": "experiments/core-v2-native-step.yaml",
+    "source_sha256": "d9d34255d0d7d9c4d484bed7831ecc1ef96f2987f83f0dd1314dedc2d195eea9",
+    "text": "0.25",
+    "value": 0.25
+  },
+  "NativeStepIgibson": {
+    "selector": "igibson_violation params.replay_step_s",
+    "source": "experiments/core-v2-native-step.yaml",
+    "source_sha256": "d9d34255d0d7d9c4d484bed7831ecc1ef96f2987f83f0dd1314dedc2d195eea9",
+    "text": "0.1",
+    "value": 0.1
+  },
+  "OutsideDomainFixturesTotal": {
+    "selector": "sum(documented_outside_domain_fixtures)",
+    "source": "results/core-v1/e0/table1_profiles.csv",
+    "source_sha256": "7b5f861cc005a3f91b01d9dad159cef652b775c79892736888af3d186511dc5d",
+    "text": "21",
+    "value": 21
+  },
+  "ParityFixturesTotal": {
+    "selector": "sum(parity_fixtures)",
+    "source": "results/core-v1/e0/table1_profiles.csv",
+    "source_sha256": "7b5f861cc005a3f91b01d9dad159cef652b775c79892736888af3d186511dc5d",
+    "text": "80",
+    "value": 80
+  },
+  "ParityMaxAbsDiff": {
+    "selector": "max(max_abs_diff)",
+    "source": "results/core-v1/e0/table1_profiles.csv",
+    "source_sha256": "7b5f861cc005a3f91b01d9dad159cef652b775c79892736888af3d186511dc5d",
+    "text": "0",
+    "value": 0.0
+  },
+  "ProfileCount": {
+    "selector": "sum(profiles)",
+    "source": "results/core-v2/e0/benchmarks.csv",
+    "source_sha256": "9887550ba4e2ff3f19bda9af84da7be82f18b5a2530d09b80794c06c00cf4622",
+    "text": "36",
+    "value": 36
+  },
+  "ProtoClearHigh": {
+    "selector": "decision_demo.analytic_clearances_m[2]",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.25",
+    "value": 0.25
+  },
+  "ProtoClearLow": {
+    "selector": "decision_demo.analytic_clearances_m[0]",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.15",
+    "value": 0.15
+  },
+  "ProtoClearMid": {
+    "selector": "decision_demo.analytic_clearances_m[1]",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.20",
+    "value": 0.2
+  },
+  "ProtoPhysicalArcJerk": {
+    "selector": "generators.P05.physical_jerk_magnitude_mps3",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.128",
+    "value": 0.128
+  },
+  "ProtoRadius": {
+    "selector": "geometry.radius_m",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.30",
+    "value": 0.3
+  },
+  "ProtoRateMax": {
+    "selector": "sampling.rates_hz[-1]",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "100",
+    "value": 100
+  },
+  "ProtoRateMin": {
+    "selector": "sampling.rates_hz[0]",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "2.5",
+    "value": 2.5
+  },
+  "ProtoRates": {
+    "selector": "sampling.rates_hz",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "2.5, 5, 10, 20, 25, 50, 100",
+    "value": [
+      2.5,
+      5,
+      10,
+      20,
+      25,
+      50,
+      100
+    ]
+  },
+  "ProtoSigmaShown": {
+    "selector": "position_branch.sigma_m_per_axis[2] (figure level)",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.05",
+    "value": 0.05
+  },
+  "ProtoSigmas": {
+    "selector": "position_branch.sigma_m_per_axis",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0, 0.02, 0.05, 0.1",
+    "value": [
+      0.0,
+      0.02,
+      0.05,
+      0.1
+    ]
+  },
+  "ProtoSpeedSigmas": {
+    "selector": "scalar_speed_branch.sigma_mps",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0, 0.02, 0.05, 0.1",
+    "value": [
+      0.0,
+      0.02,
+      0.05,
+      0.1
+    ]
+  },
+  "ProtoTaus": {
+    "selector": "position_branch.processes[].tau_s",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.2 and 1",
+    "value": [
+      0.2,
+      1.0
+    ]
+  },
+  "ProtoThreshold": {
+    "selector": "decision_demo.threshold_m",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "0.20",
+    "value": 0.2
+  },
+  "ProtoTolerance": {
+    "selector": "decision_demo.boundary_tolerance_m",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "10^{-9}",
+    "value": 1e-09
+  },
+  "ProtoTrials": {
+    "selector": "trials main id range",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "100",
+    "value": 100
+  },
+  "ProtoWindow": {
+    "selector": "sampling.window_duration_s",
+    "source": "experiments/core-v1.yaml",
+    "source_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+    "text": "8",
+    "value": 8
+  },
+  "RadiusShift": {
+    "selector": "float32_message_radii.upstream_value - float64_radii_same_geometry.upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "-2.4\\times10^{-8}",
+    "value": -2.384185787684956e-08
+  },
+  "RatioAspirational": {
+    "selector": "case_id=wrapper_goal_beyond_endpoint; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "0.942812",
+    "value": 0.9428123749153968
+  },
+  "RatioBiasHundred": {
+    "selector": "e1-position P01 snb_ratio 100 Hz sigma=0.05 iid; bias",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "6.42",
+    "value": 6.422480441264525
+  },
+  "RatioBiasTwoFive": {
+    "selector": "e1-position P01 snb_ratio 2.5 Hz sigma=0.05 iid; bias",
+    "source": "results/core-v1/analysis/observation_error_summary.csv",
+    "source_sha256": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "text": "0.011",
+    "value": 0.011459702911389378
+  },
+  "RatioDetour": {
+    "selector": "case_id=detour_2col; upstream_value",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "1.414219",
+    "value": 1.4142185623730952
+  },
+  "SearchQueries": {
+    "selector": "rows whose request succeeded (excludes failed requests and connectivity probes)",
+    "source": "research/search-update-log.csv",
+    "source_sha256": "d06f875f76fd412cee9e6d44d2bd5e35c3d6f23ca46f54673a3dcbaa41b76bb9",
+    "text": "237",
+    "value": 237
+  },
+  "SearchQueriesTwo": {
+    "selector": "rows whose request succeeded (excludes the 301, 403, 404 and interstitial failures)",
+    "source": "research/search-2026-10-02/search-log-2026-10-02.csv",
+    "source_sha256": "682f0a3edb376bc918b6ca87b80bf4379f1ea81812b55f3ce218ebc0ae397622",
+    "text": "60",
+    "value": 60
+  },
+  "SearchRequestsLogged": {
+    "selector": "all logged requests",
+    "source": "research/search-update-log.csv",
+    "source_sha256": "d06f875f76fd412cee9e6d44d2bd5e35c3d6f23ca46f54673a3dcbaa41b76bb9",
+    "text": "252",
+    "value": 252
+  },
+  "SffDropHundred": {
+    "selector": "ref_centre_sampled 100.0 Hz sigma=0.05 iid; -mean_window_bias (cm)",
+    "source": "results/e2-v2-s45/summary.csv",
+    "source_sha256": "9e54f1e82bf0e084b42af88470b422decd73076b182fc76a84a3561b20d6f3d7",
+    "text": "15.3",
+    "value": 15.280316738092022
+  },
+  "SffDropTwoFive": {
+    "selector": "ref_centre_sampled 2.5 Hz sigma=0.05 iid; -mean_window_bias (cm)",
+    "source": "results/e2-v2-s45/summary.csv",
+    "source_sha256": "9e54f1e82bf0e084b42af88470b422decd73076b182fc76a84a3561b20d6f3d7",
+    "text": "3.5",
+    "value": 3.5167939010696454
+  },
+  "SffJerkHundred": {
+    "selector": "snb_jerk 100.0 Hz sigma=0; median_recorded_value",
+    "source": "results/e2-v2-s45/summary.csv",
+    "source_sha256": "9e54f1e82bf0e084b42af88470b422decd73076b182fc76a84a3561b20d6f3d7",
+    "text": "298",
+    "value": 298.10447559925717
+  },
+  "SffJerkTwoFive": {
+    "selector": "snb_jerk 2.5 Hz sigma=0; median_recorded_value",
+    "source": "results/e2-v2-s45/summary.csv",
+    "source_sha256": "9e54f1e82bf0e084b42af88470b422decd73076b182fc76a84a3561b20d6f3d7",
+    "text": "0.17",
+    "value": 0.17224988486830134
+  },
+  "SffMedianClosest": {
+    "selector": "median clean_min_distance_m (centre distance, m)",
+    "source": "results/e2-v2-s45/window_facts.csv",
+    "source_sha256": "55dc2f5b11c8426da2b6fdde4ba73c5fc65d6eb97c5d9d3c3340a4fc8bc511f9",
+    "text": "1.24",
+    "value": 1.2419437381998657
+  },
+  "SffRDisagree": {
+    "selector": "intrusion_disagree at 10 Hz (windows)",
+    "source": "results/core-v2/e4r-s45/e4r_disagreement.csv",
+    "source_sha256": "0f7d5d4a65edc472d6a5cfab5a3a9cd03921583189e3c11050aefc6bd37e6d9b",
+    "text": "16",
+    "value": 16
+  },
+  "SffRDisagreeMax": {
+    "selector": "max intrusion_disagree over logging rates (windows)",
+    "source": "results/core-v2/e4r-s45/e4r_disagreement.csv",
+    "source_sha256": "0f7d5d4a65edc472d6a5cfab5a3a9cd03921583189e3c11050aefc6bd37e6d9b",
+    "text": "16",
+    "value": 16
+  },
+  "SffRDisagreeMin": {
+    "selector": "min intrusion_disagree over logging rates (windows)",
+    "source": "results/core-v2/e4r-s45/e4r_disagreement.csv",
+    "source_sha256": "0f7d5d4a65edc472d6a5cfab5a3a9cd03921583189e3c11050aefc6bd37e6d9b",
+    "text": "11",
+    "value": 11
+  },
+  "SffRHunavIntimate": {
+    "selector": "hunav_intimate at 10 Hz; n_verdict",
+    "source": "results/core-v2/e4r-s45/e4r_verdict_counts.csv",
+    "source_sha256": "60ecd0e10cbbe89bed4ddd5903764fbfb041e000127707762f6f0dc73c2e43df",
+    "text": "8",
+    "value": 8
+  },
+  "SffRHunavPersonal": {
+    "selector": "hunav_personal at 10 Hz; n_verdict",
+    "source": "results/core-v2/e4r-s45/e4r_verdict_counts.csv",
+    "source_sha256": "60ecd0e10cbbe89bed4ddd5903764fbfb041e000127707762f6f0dc73c2e43df",
+    "text": "25",
+    "value": 25
+  },
+  "SffRSrpb": {
+    "selector": "srpb_violation at 10 Hz; n_verdict",
+    "source": "results/core-v2/e4r-s45/e4r_verdict_counts.csv",
+    "source_sha256": "60ecd0e10cbbe89bed4ddd5903764fbfb041e000127707762f6f0dc73c2e43df",
+    "text": "16",
+    "value": 16
+  },
+  "SffRecordings": {
+    "selector": "recordings",
+    "source": "results/e2-v2-s45/manifest.json",
+    "source_sha256": "50c7cf6e78fa53d6ce7d6cf222e22815955cd66f3db1ec49a5c7bb99a80a9809",
+    "text": "12",
+    "value": 12
+  },
+  "SffStationary": {
+    "selector": "sum(robot_stationary)",
+    "source": "results/e2-v2-s45/window_facts.csv",
+    "source_sha256": "55dc2f5b11c8426da2b6fdde4ba73c5fc65d6eb97c5d9d3c3340a4fc8bc511f9",
+    "text": "10",
+    "value": 10
+  },
+  "SffWindows": {
+    "selector": "windows",
+    "source": "results/e2-v2-s45/manifest.json",
+    "source_sha256": "50c7cf6e78fa53d6ce7d6cf222e22815955cd66f3db1ec49a5c7bb99a80a9809",
+    "text": "36",
+    "value": 36
+  },
+  "SpeedFthirtytwoRel": {
+    "selector": "(float32 - float64)/float64 for 100 Hz speeds",
+    "source": "results/core-v1/e0/semantic_diagnostics.csv",
+    "source_sha256": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "text": "2.4\\times10^{-7}",
+    "value": 2.3841857807838071e-07
+  },
+  "SrpbSmoothCleanChanged": {
+    "selector": "srpb_violation clean threshold rows that differ from the primary (0 = no clean verdict moved)",
+    "source": "results/core-v2/e4-srpb-smooth/e4_clean_thresholds.csv",
+    "source_sha256": "6b2118dda4252a3e7cc7fd3114f8eda6adb2e8f0bc3c09cebc5bc0ffaa83181a",
+    "text": "0",
+    "value": 0
+  },
+  "SrpbSmoothNoisyDropPct": {
+    "selector": "100 x (primary - smoothed) / primary, sum of srpb_violation n_verdict over noisy cases",
+    "source": "results/core-v2/e4-srpb-smooth/e4_noisy_verdict_rates.csv",
+    "source_sha256": "ef88a2cba1db2b756d4a1130f5b908ebba413a4ee38e939358528e1bec5769b2",
+    "text": "18",
+    "value": 17.758160065048205
+  },
+  "SrpbSmoothWindow": {
+    "selector": "srpb_violation params.person_velocity_window_s",
+    "source": "experiments/core-v2-srpb-smooth.yaml",
+    "source_sha256": "1c93909dd24049bd0f3533fe21997c71db867dc0f3c46c29b2a0573bac0dcb2b",
+    "text": "0.2",
+    "value": 0.2
+  },
+  "VendoredDetourRatio": {
+    "selector": "path_fixtures.detour.robot_sf_vendored_socnavbench_copy.path_length_ratio",
+    "source": "research/refresh-2026-09-25/probe_pin_6797f6e.json",
+    "source_sha256": "7aec3893437bbb417b715353c2ff665e327872a3b63d5fcb2b9678da1c3340b5",
+    "text": "0.707104",
+    "value": 0.7071042811953863
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "units": {
+    "position": "m",
+    "time": "s",
+    "linear_speed": "m/s"
+  },
+  "coordinate_frame": "analytic_cartesian",
+  "source": "VS1 analytic fixture s(t)=1+t",
+  "timestamp_source": "agents.header.stamp",
+  "preprocessing": "none",
+  "channel_provenance": {
+    "timestamp_s": "analytic",
+    "x_m": "analytic",
+    "y_m": "analytic",
+    "linear_vel_mps": "analytic supplied scalar channel"
+  }
+}
+

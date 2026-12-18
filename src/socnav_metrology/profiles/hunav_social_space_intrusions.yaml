@@ -1,0 +1,193 @@
+schema_version: 1
+id: hunav.social_space_intrusions@35c2d81fc0e8:contract1
+family: proximity
+implementation: socnav_metrology.metrics.hunav:social_space_intrusions_native
+adapter: socnav_metrology.adapters_ext:hunav_social_space_intrusions
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: social_space_intrusions
+  lines:
+  - 324
+  - 331
+  helper_functions:
+  - space_intrusions (252-283)
+  - indicator_function_space (23-43)
+  - SpaceType (16-20)
+  - agent_distance (53-58)
+  - euclidean_distance (46-50)
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics via hunav_metrics.metrics['social_space_intrusions']
+    (inspected, not executed)
+  summary_export: metric[0] written to the results CSV (pandas.DataFrame.to_csv) without rounding
+  sequence_export: metric[1] written to the steps CSV only when len(metric) > 1 and its length equals the time-stamp
+    count
+  record_truncation: check_data truncates agents and robot lists to their common length
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- xy_m
+- radius_m
+- person_xy_m
+- person_radius_m
+fixed_constants:
+  band: social
+  band_limits_m: '[1.2, 3.6) m'
+  source: indicator_function_space (hard-coded; no parameter)
+channel_semantics:
+  xy_m: robot and person centre positions (geometry_msgs/Pose, float64)
+  radius_m: constant circular radii (hunav_msgs/Agent.radius is float32 in ROS transport; the contract consumes
+    supplied values; fixture float32_message_fields_opposing_g360cm_10hz documents a band flip caused by float32
+    radii)
+  timestamps_ns: not used; sample-index synchronization (identical robot/person timestamp arrays)
+  yaw_rad, linear_vel_mps: not used
+semantics:
+  quantity: percentage of robot samples whose minimum edge clearance to any person lies in the social band [1.2,
+    3.6) m
+  input_channel: position and radius
+  units: percent of samples
+  aggregation: count of samples in band / N * 100.0 (N = robot samples, including samples without people)
+  time_source: sample index (no time weighting; the value depends on the sampling rate only through which instants
+    are sampled)
+native_output:
+  kind: heterogeneous_list
+  shape:
+  - scalar_percentage
+  - int_flags_N
+  units: percent; flags 0/1
+  formula: m_i = running max(min(m, d_ij), 0.0) over people j from +inf, d_ij = sqrt(dx^2+dy^2) - r_robot - r_j;
+    flag_i = band(m_i); percentage = (sum flag_i / N) * 100.0
+  clipping: clearance clipped at 0.0 after each person (irrelevant to band membership)
+  rounding: none
+  added_summaries:
+    native_percentage: metric[0]
+supported_domain:
+  minimum_samples: 1
+  persons: 'zero or more complete tracks with identical timestamps (zero people: percentage 0.0)'
+  radii: finite, non-negative, constant per track
+  positions: finite float64
+outside_domain_behavior:
+  zero_samples: upstream raises ZeroDivisionError (0/0 percentage); release status invalid_input (empty_track)
+  person_absent_in_some_frames: upstream treats the sample as having no person (clearance stays +inf, never in a
+    band); not representable with complete tracks
+  unequal_list_lengths: upstream ignores extra Agents or raises IndexError; release status invalid_input (unsynchronized_tracks)
+  nonfinite_position: min(m, nan) returns the running minimum m, so a NaN person is silently ignored at that sample;
+    release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: Python float (math.sqrt, min/max) and int counts
+  rationale: the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot
+    then person radius, running max(min(.), 0.0) from +inf, half-open band tests, (count / N) * 100.0); bitwise
+    agreement is expected; per-sample flags are compared exactly (a flipped band decision is never absorbed)
+applicable_observation_models:
+- position_additive (E1-P)
+- decision_threshold (E3/E4)
+known_limits:
+- Band edges are applied to a float64 clearance computed as centre distance - r_robot - r_person; at true clearances
+  exactly on an edge the rounding decides the band (opposing gaps 0.45 m and 1.20 m compute as 0.4499999999999998
+  and 1.1999999999999997 and fall in the lower band; 3.60 m computes as 3.6000000000000005).
+- 'Per-sample percentage over robot samples: the denominator includes samples with no person present.'
+- 'Minimum over people only: a sample counts once however many people are in the band.'
+fixtures:
+- hunav_social_space_intrusions__p01_2p5hz_phase0__v1
+- hunav_social_space_intrusions__p01_10hz_phase0__v1
+- hunav_social_space_intrusions__p01_100hz_phase0__v1
+- hunav_social_space_intrusions__p02_2p5hz_phase0__v1
+- hunav_social_space_intrusions__p02_10hz_phase0__v1
+- hunav_social_space_intrusions__p02_100hz_phase0__v1
+- hunav_social_space_intrusions__p03_2p5hz_phase0__v1
+- hunav_social_space_intrusions__p03_10hz_phase0__v1
+- hunav_social_space_intrusions__p03_100hz_phase0__v1
+- hunav_social_space_intrusions__p04_2p5hz_phase0__v1
+- hunav_social_space_intrusions__p04_10hz_phase0__v1
+- hunav_social_space_intrusions__p04_100hz_phase0__v1
+- hunav_social_space_intrusions__p05_2p5hz_phase0__v1
+- hunav_social_space_intrusions__p05_10hz_phase0__v1
+- hunav_social_space_intrusions__p05_100hz_phase0__v1
+- hunav_social_space_intrusions__opposing_gm005cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g000cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g001cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g002cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g003cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g040cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g045cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g050cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g115cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g120cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g125cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g355cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g360cm_10hz__v1
+- hunav_social_space_intrusions__opposing_g365cm_10hz__v1
+- hunav_social_space_intrusions__crossing_g000cm_10hz__v1
+- hunav_social_space_intrusions__crossing_gm005cm_10hz__v1
+- hunav_social_space_intrusions__overtaking_g000cm_10hz__v1
+- hunav_social_space_intrusions__overtaking_gm005cm_10hz__v1
+- hunav_social_space_intrusions__stop_g000cm_10hz__v1
+- hunav_social_space_intrusions__stop_gm005cm_10hz__v1
+- hunav_social_space_intrusions__curved_g000cm_10hz__v1
+- hunav_social_space_intrusions__curved_gm005cm_10hz__v1
+- hunav_social_space_intrusions__overtaking_gm005cm_2p5hz__v1
+- hunav_social_space_intrusions__overtaking_gm005cm_100hz__v1
+- hunav_social_space_intrusions__stationary_robot_g020cm_10hz__v1
+- hunav_social_space_intrusions__stationary_robot_gm005cm_10hz__v1
+- hunav_social_space_intrusions__multiple_people_10hz__v1
+- hunav_social_space_intrusions__single_sample__v1
+- hunav_social_space_intrusions__no_people_10hz__v1
+- hunav_social_space_intrusions__band_edges_exact__v1
+- hunav_social_space_intrusions__contact_head_on_robot_faster__v1
+- hunav_social_space_intrusions__contact_head_on_equal_speeds__v1
+- hunav_social_space_intrusions__contact_rear_person_faster__v1
+- hunav_social_space_intrusions__contact_left_side_person_faster__v1
+- hunav_social_space_intrusions__contact_right_side_person_faster__v1
+- hunav_social_space_intrusions__contact_equal_angles_equal_speeds__v1
+- hunav_social_space_intrusions__contact_equal_angles_unequal_speeds__v1
+- hunav_social_space_intrusions__coincident_equal_speeds__v1
+- hunav_social_space_intrusions__coincident_unequal_speeds__v1
+- hunav_social_space_intrusions__contact_reverse_robot_speed_signed__v1
+- hunav_social_space_intrusions__three_people_contact_same_sample__v1
+fixture_files:
+- fixtures/hunav_social_space_intrusions/golden.json
+conformance:
+  status_basis: every advertised fixture matched the executed upstream output (tests/test_e0_extra_conformance.py, tolerances predeclared in evidence/e0-extra-tolerance-predeclaration.json); promoted 2026-09-30
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator
+    or ROS run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - hunav_social_space_intrusions__person_absent_some_frames__v1
+  - hunav_social_space_intrusions__agents_longer_than_robot__v1
+  - hunav_social_space_intrusions__agents_shorter_than_robot__v1
+  - hunav_social_space_intrusions__nonfinite_position__v1
+  - hunav_social_space_intrusions__nonfinite_yaw__v1
+  - hunav_social_space_intrusions__empty_n0__v1
+  - hunav_social_space_intrusions__float32_message_fields_opposing_g360cm_10hz__v1
+native_parameters: {}
+parameters: {}
+requirements_native:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  - radius_m
+  robot_radius: true
+  humans: optional_synchronized
+  time_grid: strictly_increasing
+  min_samples: 1
+requirements:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  - radius_m
+  robot_radius: true
+  humans: required_synchronized
+  time_grid: strictly_increasing
+  min_samples: 1
+adapter_channel_rule: supplied channels only; nothing is derived for this score
+registered_from_draft: dev/upstream_harness/extra-profile-drafts/hunav_social_space_intrusions.yaml

@@ -1,0 +1,100 @@
+[
+  {
+    "check": "counts_reconcile",
+    "detail": {
+      "expected": {
+        "nominal": 42000,
+        "unique": 35000
+      },
+      "observed": {
+        "nominal": 42000,
+        "unique": 35000
+      }
+    },
+    "pass": true
+  },
+  {
+    "check": "case_keys_equal_enumeration",
+    "detail": {
+      "missing": 0,
+      "unexpected": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "trial_ids",
+    "detail": {
+      "first": [
+        0,
+        1,
+        2
+      ],
+      "last": [
+        97,
+        98,
+        99
+      ]
+    },
+    "pass": true
+  },
+  {
+    "check": "unique_case_keys",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "pairing_single_phase_per_scenario_trial",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "exact_sample_counts",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "paired_8s_durations",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "pairing_with_e1p_phase_and_observed_sha256",
+    "detail": {
+      "cases": 35000,
+      "e1p_rows": "results/core-v1/e1-position/rows.csv.gz",
+      "identical": 35000,
+      "matched_keys": 35000
+    },
+    "pass": true
+  },
+  {
+    "check": "zero_noise_identity",
+    "detail": {
+      "differing_columns": []
+    },
+    "pass": true
+  },
+  {
+    "check": "zero_noise_process_label",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "cnppns_equals_cnpp_where_cnpp_ok",
+    "detail": {
+      "compared_values": 51200,
+      "mismatches": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "failures_recorded",
+    "detail": {
+      "case_evaluation_pairs_non_ok": 266476,
+      "failure_cases": 35000,
+      "failure_records": 266476,
+      "rows_with_non_ok_status": 35000
+    },
+    "pass": true
+  }
+]

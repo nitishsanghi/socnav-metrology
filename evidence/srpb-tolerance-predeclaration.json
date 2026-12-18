@@ -1,0 +1,122 @@
+{
+  "amendments": [
+    {
+      "at_utc": "2026-09-30T12:25:27Z",
+      "change": "fixture build records anonymized: the local Docker image name used for the g++ 12.2.0 build was replaced by a neutral description",
+      "hashes": "fixture_files_sha256 now holds the anonymized files' hashes; the original hashes are kept in fixture_files_sha256_at_predeclaration",
+      "verified": "all fixture content other than the build-record 'image' strings is identical (checked field by field); expected values and tolerances unchanged"
+    }
+  ],
+  "change_policy": "these atol/rtol values may be tightened but never loosened after a parity failure; other profile fields (conformance status, adapter) may change later, so profile sha256 values identify the declaration-time drafts",
+  "comparison_rule": "math.isclose(actual, expected, rel_tol=rtol, abs_tol=atol) per finite element; nonfinite positions, list lengths and non-value outcomes (exception/indeterminate) must match exactly",
+  "fixture_files_sha256": {
+    "fixtures/srpb_cumulative_heading_change/golden.json": "358b693a03bf22185eeeed71f7a6dec24a3915518334c47f2c04357a6d879678",
+    "fixtures/srpb_goal_reached/golden.json": "82738cbb644cc0b3edf0ae1b39cafd1d72463134db381ba36dbf23f158b8ca36",
+    "fixtures/srpb_heading_change_smoothness/golden.json": "eb6ba9c184aa06e21cd344abf9090576da39b7fe806d7183e04fc58e56a73abc",
+    "fixtures/srpb_motion_efficiency/golden.json": "b4f7790e4f8621869c8a1040336b5832ccab2b9eedb5b31bc3542332e73fb850",
+    "fixtures/srpb_path_linear_length/golden.json": "f16c6cc8113be7280c8f37eb35e8559631978b90d0bb65e23ecc33e9fbc1134e",
+    "fixtures/srpb_personal_space_intrusion/golden.json": "6ead9c89b9e973d29cb215e4c5733faca4c1bbee01eaf6c4ba6510ad276167b6",
+    "fixtures/srpb_velocity_smoothness/golden.json": "b14a6a48c6e13c39175dad51b49c22253872ac64485ab338dfc704a70ca5e114"
+  },
+  "fixture_files_sha256_at_predeclaration": {
+    "fixtures/srpb_cumulative_heading_change/golden.json": "249e1111aaad0f439b693ede81c6998a206041073d57a027daeefc5ab58ed689",
+    "fixtures/srpb_goal_reached/golden.json": "08ae6dc422254da9d1fc9b36206d39f4c6169906111b498945e3677c32a1fd8e",
+    "fixtures/srpb_heading_change_smoothness/golden.json": "ee1da761b1a0c55042198aea31f0621b30cf27abe5c9b534a47b1d19faf8bb3a",
+    "fixtures/srpb_motion_efficiency/golden.json": "f98ffe617f596a3151ce7b6652c5406816ecf53b7873cc05df016690b7e25ce2",
+    "fixtures/srpb_path_linear_length/golden.json": "6e96a625a72baa648a897d4a7bfd914d0c05d6a77881ff98b12d4b3943c6592a",
+    "fixtures/srpb_personal_space_intrusion/golden.json": "84c3ec3b73a3858805598c5220942ac6150c967a74448827b3af35b5200b7bea",
+    "fixtures/srpb_velocity_smoothness/golden.json": "13939f5c426c842540d43ae4e43bea8247fdcf8f3218c056449e2f25421d925d"
+  },
+  "parity_tests_run_before_this_record": false,
+  "port_existed_before_this_record": false,
+  "profiles": [
+    {
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_cumulative_heading_change.yaml",
+      "fixture_file": "fixtures/srpb_cumulative_heading_change/golden.json",
+      "profile_id": "srpb.cumulative_heading_change@92db40f9a069:contract1",
+      "sha256": "f5fa5cb8d46726abfcb6ee6bad4bc4c567440313a6da6841b3de8d3b37156dc6",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "setRPY/getYaw round trip and summation repeated with the same libm; bitwise agreement expected; atol absorbs cross-platform libm ulp effects only",
+        "rtol": 1e-12,
+        "upstream_dtype": "C++ double (IEEE binary64); libm hypot/sin/cos/atan2"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_goal_reached.yaml",
+      "fixture_file": "fixtures/srpb_goal_reached/golden.json",
+      "profile_id": "srpb.goal_reached@92db40f9a069:contract1",
+      "sha256": "388e5b58c05b350e260056be504ab238accb96c93aad0fbbbf852be847881589",
+      "tolerances": {
+        "atol": 0.0,
+        "rationale": "boolean outcome of strict comparisons; exact agreement required (including the hypot rounding at exactly 0.2 m, fixture goal_offset_xy_pythagorean_0p2)",
+        "rtol": 0.0,
+        "upstream_dtype": "bool reported as double"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_heading_change_smoothness.yaml",
+      "fixture_file": "fixtures/srpb_heading_change_smoothness/golden.json",
+      "profile_id": "srpb.heading_change_smoothness@92db40f9a069:contract1",
+      "sha256": "fa10327d467ef0ae404838195290e22a8096f13e6e2cc9a27af2df068f760dc1",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats setRPY (sin/cos of w/2) and getYaw (atan2) with the same libm and the same step arithmetic; bitwise agreement expected on the fixture platform; atol 1e-12 absorbs cross-platform libm ulp effects only",
+        "rtol": 1e-12,
+        "upstream_dtype": "C++ double (IEEE binary64); libm hypot/sin/cos/atan2"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_motion_efficiency.yaml",
+      "fixture_file": "fixtures/srpb_motion_efficiency/golden.json",
+      "profile_id": "srpb.motion_efficiency@92db40f9a069:contract1",
+      "sha256": "7590522656c258168ff5819d2e5123451c1a56481a8ab1bedc093e043423e509",
+      "tolerances": {
+        "atol": 0.0,
+        "rationale": "a single IEEE subtraction of the supplied seconds; exact agreement required",
+        "rtol": 0.0,
+        "upstream_dtype": "C++ double"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_path_linear_length.yaml",
+      "fixture_file": "fixtures/srpb_path_linear_length/golden.json",
+      "profile_id": "srpb.path_linear_length@92db40f9a069:contract1",
+      "sha256": "232d1b2a06dd8d3d555fc295f55327af4714564dd93964b8008909cd02882790",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "differences, fabs and libm hypot (numpy.hypot) summed in sample order; bitwise agreement expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "C++ double (IEEE binary64); libm hypot/sin/cos/atan2"
+      }
+    },
+    {
+      "applies_also_to": "component layer cases (social_nav_utils::PersonalSpaceIntrusion raw and normalized values) in the same fixture file",
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_personal_space_intrusion.yaml",
+      "fixture_file": "fixtures/srpb_personal_space_intrusion/golden.json",
+      "profile_id": "srpb.personal_space_intrusion@92db40f9a069:contract1",
+      "sha256": "1a7190ba0b68f5fcbb93ed08e8ebd1dc4333f84b8abd5c8e2f8112bc344724fa",
+      "tolerances": {
+        "atol": 0.0,
+        "rationale": "the port repeats the upstream operation order (Matrix2 products and inverse with the determinant recomputed per element, libm pow for (2*pi)^-1 and det^-0.5, exp, Rewinder bookkeeping including the last-sample carry-over, dt/duration weighting); bitwise agreement is expected on the fixture platform. atol is 0 because getValueMin is often ~1e-15 % and an absolute tolerance would accept wrong minima; rtol 1e-12 absorbs cross-platform libm ulp effects only",
+        "rtol": 1e-12,
+        "upstream_dtype": "C++ double; libm sin/cos/atan2/fmod/pow/exp/hypot"
+      }
+    },
+    {
+      "file": "dev/upstream_harness/srpb/profile-drafts/srpb_velocity_smoothness.yaml",
+      "fixture_file": "fixtures/srpb_velocity_smoothness/golden.json",
+      "profile_id": "srpb.velocity_smoothness@92db40f9a069:contract1",
+      "sha256": "f6f91e5c76c627d844b557ed17be9c7f9fa8261f47187ed423447441ab1c4cf3",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the upstream double operation sequence (difference, fabs, /dt, libm hypot through numpy.hypot, running sum, /(N-1)); bitwise agreement is expected on the fixture platform. math.hypot is NOT glibc hypot (1-ulp differences in ~0.07% of inputs) and must not be used. atol 1e-12 m/s^2 only absorbs cross-platform libm ulp effects on rounding-noise outputs (P05 body-frame values are ~1e-15)",
+        "rtol": 1e-12,
+        "upstream_dtype": "C++ double (IEEE binary64); libm hypot/sin/cos/atan2"
+      }
+    }
+  ],
+  "purpose": "Tolerances for the SRPB draft profiles declared before the Python port (src/socnav_metrology/metrics/srpb.py) and its conformance tests existed, and before any port-vs-fixture comparison was executed",
+  "recorded_at_utc": "2026-09-30T12:09:39Z",
+  "schema_version": 1
+}

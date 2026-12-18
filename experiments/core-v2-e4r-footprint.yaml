@@ -1,0 +1,17 @@
+schema_version: 1
+protocol_id: core-v2-e4r-footprint
+title: E4-R robot-footprint sensitivity (declared secondary check of protocol core-v2)
+relation_to_core_v2: >
+  The primary E4-R (core-v2 verdicts_real) assumes a 0.30 m radius for both the robot and the person because THÖR-MAGNI
+  does not document where the robot's markers sit relative to its base. The dataset paper gives the RB-Kairos base size as
+  760 x 665 mm, so 0.30 m is smaller than the robot. This check repeats E4-R with larger robot radii; it does not replace
+  the primary result.
+robot_radii_m:
+  - {value: 0.30, reason: primary assumption (core-v2)}
+  - {value: 0.38, reason: half the documented base length (0.760 m / 2)}
+  - {value: 0.50, reason: half the documented base diagonal (sqrt(0.760^2 + 0.665^2) / 2 = 0.505 m), rounded to 0.50}
+person_radius_m: 0.30
+not_modelled: the unknown offset between the robot marker centroid and the base centre; the NAO is not present in Scenario 3
+windows: e2-v1 windows (39 windows, 14 recordings), rates and evaluations exactly as core-v2 verdicts_real
+analysis: per robot radius and rate, the number of windows reporting each verdict and the number of windows whose intrusion and collision verdicts disagree (same rules as core-v2)
+reporting_commitment: the window counts at all three radii are reported in the artifact whatever they show; the paper may give the range

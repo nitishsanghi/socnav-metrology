@@ -1,0 +1,49 @@
+{
+  "base_protocol_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+  "command": "scripts/run_lag.py --output results/core-v2/lag --workers 24",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_min",
+    "ref_segment",
+    "crowdnav_danger",
+    "crowdnav_collision",
+    "crowdnav_pp_intrusion",
+    "crowdnav_pp_collision",
+    "igibson_violation",
+    "igibson_collision",
+    "srpb_violation",
+    "hunav_intimate",
+    "hunav_personal",
+    "hunav_collision",
+    "snb_closest"
+  ],
+  "lags_ms": [
+    -100,
+    -50,
+    -20,
+    0,
+    20,
+    50,
+    100
+  ],
+  "optional_evaluations_skipped": [],
+  "outputs_sha256": {
+    "lag_clearance_change.csv": "c5c50f4e21ab11a233c7a4fbf5a923c58048416ffd51c88ca77fd025c7a91de3",
+    "lag_disagreement.csv": "f0f536f599d8d9aaef7bd76c84b3c4ad95975928812b23a59747caef9ca512cc",
+    "lag_verdict_changes.csv": "6d3d443b8905657bb8d94827f1f42736facde1ad431a1092cdf6eada09de799f",
+    "rows.csv.gz": "bb69e8be3ead8b5d041843bfcc6df4213d93fa094151b09a41b76eb763d8183b"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2-lag",
+  "protocol_sha256": "cbd1a6f0c77b705d69a1984b3b774212a1147a593c786fd98c1f6eb8298f8c74",
+  "rows": 9065,
+  "runtime_s": 19.61,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T06:27:09Z",
+  "task": "clock offset",
+  "workers": 24
+}

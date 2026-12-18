@@ -1,0 +1,15 @@
+stage,evaluation,profile,params,summary,summary_kind,units,conformance_status,target,target_meaning
+e1-position,snb_jerk,socnavbench.robot_jerk@2724ea85ff22:contract1,{},vector_jerk_rms,added_aggregation,m/s^3,faithful,physical_jerk_rms_at_stencil_midpoints,physical jerk RMS at the stencil midpoints
+e1-position,ref_jerk,ref.jerk_vector@snm:v1,{},vector_jerk_rms,reference,m/s^3,project_reference,physical_jerk_rms_at_stencil_midpoints,physical jerk RMS at the stencil midpoints
+e1-position,snb_ratio,socnavbench.path_length_ratio@2724ea85ff22:contract1,"{""goal_policy"": ""endpoint""}",native_value,native,dimensionless,faithful,continuous_ratio_plus_legacy_epsilon,continuous path ratio with the legacy +1e-5 m numerator term
+e1-position,snb_ratio_goal,socnavbench.path_length_ratio@2724ea85ff22:contract1,"{""goal_policy"": ""explicit""}",native_value,native,dimensionless,faithful,continuous_ratio_plus_legacy_epsilon,continuous path ratio with the legacy +1e-5 m numerator term
+e1-position,ref_ratio,ref.path_ratio@snm:v1,"{""denominator"": ""endpoint""}",value,reference,dimensionless,project_reference,continuous_ratio,continuous path ratio of the analytic window
+e1-position,snb_irreg,socnavbench.path_irregularity@2724ea85ff22:contract1,"{""goal_policy"": ""endpoint""}",native_value,native,rad,faithful,none,no analytic target
+e1-position,snb_irreg_goal,socnavbench.path_irregularity@2724ea85ff22:contract1,"{""goal_policy"": ""explicit""}",native_value,native,rad,faithful,none,no analytic target
+e1-position,hunav_min,hunav.minimum_distance_to_people@35c2d81fc0e8:contract1,{},native_min_clearance,native,m,faithful,analytic_min_clearance,physical minimum clearance of the analytic encounter
+e1-position,ref_min_sampled,ref.min_sampled@snm:v1,"{""clip"": ""none"", ""mode"": ""clearance""}",value,reference,m,project_reference,analytic_min_clearance,physical minimum clearance of the analytic encounter
+e1-position,ref_min_segment,ref.min_segment@snm:v1,"{""clip"": ""none"", ""mode"": ""clearance""}",value,reference,m,project_reference,analytic_min_clearance,physical minimum clearance of the analytic encounter
+e1-velocity,hunav_overacc,hunav.avg_overacceleration@35c2d81fc0e8:contract1,{},native_mean,native,m/s^3 (legacy implementation label),faithful,legacy_formula_prediction,"closed-form value of the legacy formula itself, not a physical quantity: a bias near 0 shows the port follows the formula, not that sampling is harmless"
+e3,hunav_min,hunav.minimum_distance_to_people@35c2d81fc0e8:contract1,{},native_min_clearance,native,m,faithful,analytic_min_clearance,physical minimum clearance of the analytic encounter
+e3,ref_min_sampled,ref.min_sampled@snm:v1,"{""clip"": ""none"", ""mode"": ""clearance""}",value,reference,m,project_reference,analytic_min_clearance,physical minimum clearance of the analytic encounter
+e3,ref_min_segment,ref.min_segment@snm:v1,"{""clip"": ""none"", ""mode"": ""clearance""}",value,reference,m,project_reference,analytic_min_clearance,physical minimum clearance of the analytic encounter

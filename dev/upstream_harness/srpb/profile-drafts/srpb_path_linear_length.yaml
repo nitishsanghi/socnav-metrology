@@ -1,0 +1,114 @@
+schema_version: 1
+id: srpb.path_linear_length@92db40f9a069:contract1
+family: path_geometry
+implementation: socnav_metrology.metrics.srpb:path_linear_length_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_compiled_upstream
+draft_note: Not registered. Adapter, data-model channels and conformance promotion are left to integration.
+source:
+  repository: https://github.com/rayvburn/srpb
+  commit: 92db40f9a069d8f4427a09548a32505b2ecf951d
+  path: srpb_evaluation/include/srpb_evaluation/metrics/path_linear_length.h
+  class: srpb::evaluation::PathLinearLength
+  lines:
+  - 8
+  - 40
+  sha256: e5f71e2bceadb4b163b3d3cd7d05fa363da9e715ec2c232ff9934e6af366acb6
+  helpers:
+  - path: srpb_evaluation/src/rewinder.cpp
+    lines:
+    - 66
+    - 230
+    sha256: 16e072a1d7399a06c0a465c35017803119edfc0fb2c57e6f9434da67a00ab2d7
+    use: 'Rewinder::perform: N < 2 returns false before any handler; next-timestamp handler at samples 0..N-2 (dt
+      = t[k+1]-t[k]); last-timestamp handler at sample N-1'
+  - path: srpb_evaluation/src/main.cpp
+    sha256: 76dcf746b66ee27fa0832c902b1d1bafb2fe16a7c23bc84e00261d550c7e9955
+    use: default parameters (inspected); the file does not compile at this commit (line 98 uses the undeclared osc_vel_lin_x_threshold;
+      line 32 declares osc_vel_lin_xy_threshold)
+  licence: BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)
+caller_and_reporting_layer:
+  caller: srpb_evaluation/src/main.cpp constructs the metric class from parsed log files (inspected; the harness
+    stands in for main.cpp because main.cpp does not compile at the pinned commit)
+  summary_export: createResultsFile (srpb_evaluation/src/utils.cpp) writes getValue() with std::fixed setprecision(4);
+    printResults prints %.4f; the contract is the unrounded getter
+  input_transport: robot and people logs are text with fixed 4 decimals (people covariances 6); the contract consumes
+    supplied float64 values (fixture logger_text_p01_100hz documents the effect)
+port:
+  revision: contract1-r1
+  package_version: draft
+required_channels:
+- timestamps_ns
+- xy_m
+requirements:
+  robot_channels:
+  - xy_m
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+parameters: {}
+channel_semantics:
+  xy_m: robot position (logger frame)
+semantics:
+  quantity: polyline length
+  input_channel: position
+  units: m
+  aggregation: sum
+  time_source: sample order
+native_output:
+  kind: scalar_float64
+  units: m
+  formula: sum_k hypot(|dx_k|, |dy_k|)
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+  positions: finite float64
+outside_domain_behavior:
+  fewer_than_two_samples: 0.0 (perform() returns false)
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: C++ double (IEEE binary64); libm hypot/sin/cos/atan2
+  rationale: differences, fabs and libm hypot (numpy.hypot) summed in sample order; bitwise agreement expected
+known_limits:
+- float64 cancellation at large coordinates (fixture p01_far_origin_1e6_10hz).
+fixtures:
+- srpb_path_linear_length__p01_2p5hz_phase0__v1
+- srpb_path_linear_length__p01_10hz_phase0__v1
+- srpb_path_linear_length__p01_100hz_phase0__v1
+- srpb_path_linear_length__p02_2p5hz_phase0__v1
+- srpb_path_linear_length__p02_10hz_phase0__v1
+- srpb_path_linear_length__p02_100hz_phase0__v1
+- srpb_path_linear_length__p03_2p5hz_phase0__v1
+- srpb_path_linear_length__p03_10hz_phase0__v1
+- srpb_path_linear_length__p03_100hz_phase0__v1
+- srpb_path_linear_length__p04_2p5hz_phase0__v1
+- srpb_path_linear_length__p04_10hz_phase0__v1
+- srpb_path_linear_length__p04_100hz_phase0__v1
+- srpb_path_linear_length__p05_2p5hz_phase0__v1
+- srpb_path_linear_length__p05_10hz_phase0__v1
+- srpb_path_linear_length__p05_100hz_phase0__v1
+- srpb_path_linear_length__v01_10hz_phase0__v1
+- srpb_path_linear_length__v01_100hz_phase0__v1
+- srpb_path_linear_length__v02_10hz_phase0__v1
+- srpb_path_linear_length__v02_100hz_phase0__v1
+- srpb_path_linear_length__v03_10hz_phase0__v1
+- srpb_path_linear_length__v03_100hz_phase0__v1
+- srpb_path_linear_length__n2__v1
+- srpb_path_linear_length__irregular_timestamps__v1
+- srpb_path_linear_length__p01_far_origin_1e6_10hz__v1
+- srpb_path_linear_length__stationary_10hz__v1
+- srpb_path_linear_length__zigzag_path__v1
+fixture_files:
+- fixtures/srpb_path_linear_length/golden.json
+documented_outside_domain_or_diagnostic_fixtures:
+- srpb_path_linear_length__n1__v1
+- srpb_path_linear_length__n0__v1
+- srpb_path_linear_length__duplicate_timestamp__v1
+harness:
+  generator: dev/upstream_harness/srpb/generate_srpb_fixtures.py
+  build: dev/upstream_harness/srpb/build_harness.sh
+  notes: dev/upstream_harness/srpb/NOTES.md
+conformance:
+  status_basis: 'pending: parity recorded in tests/test_srpb_conformance.py; promotion by the lead'

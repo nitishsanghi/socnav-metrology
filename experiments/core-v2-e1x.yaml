@@ -1,0 +1,172 @@
+schema_version: 1
+protocol_id: core-v2-e1x
+id: E1-X
+title: >
+  E1-X: position observation error and logging rate for the path-length, smoothness, acceleration and
+  heading-change scores reproduced after core-v1 was frozen
+extends: core-v1
+relation_to_core_v1: >
+  Secondary extension, added after the core-v1 (E1-P, E1-V, E3), e2-v1 (E2) and core-v2 (E4, E4-R)
+  results had been seen. It is not part of the design frozen in core-v1. It applies E1-P's design
+  (core-v1 position_branch) without change to scores of the six benchmarks that were reproduced after core-v1 was
+  frozen and that E1-P did not evaluate. core-v1, e2-v1 and core-v2 and their saved results are unchanged; E1-X
+  results are written to results/core-v2/e1x only.
+pre_freeze_check: >
+  Status-only feasibility check (before this file was written): each candidate profile was evaluated on
+  the clean (sigma = 0) P01-P05 episodes of trials 0-99 at all seven rates, and only status and diagnostic codes were
+  printed; no score value was printed, stored or inspected. Outcome: ok everywhere for the included scores except
+  crowdnav_pp.path_length at 2.5 Hz (unsupported: outside_native_domain:pred_interval_zero, 500 of 500);
+  hunav.avg_acceleration invalid_input (missing_linear_vel_mps) at every rate; hunav.path_efficiency and
+  hunav.path_irregularity unsupported (implementation_not_available) at every rate; srpb.motion_efficiency ok.
+  The expectations below were derived from the scenario definitions, the profile records and the port code, not
+  from runs.
+reporting_commitment: >
+  Every E1-X table (results/core-v2/e1x) is reported in the artifact whatever it shows: failures, values that do not
+  change, values that grow with rate, and the derived-heading variants. No evaluation, scenario, rate, sigma value,
+  process or trial is dropped, merged or replaced after results are seen.
+master_seed: 20260925
+pairing_with_e1p:
+  source: experiments/core-v1.yaml (position_branch, sampling, trials, rng_details, observation_models.position_additive)
+  scenarios: [P01, P02, P03, P04, P05]
+  scenario_codes: {P01: 1, P02: 2, P03: 3, P04: 4, P05: 5}
+  noise_branch_code: 1
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  intervals_ns: [400000000, 200000000, 100000000, 50000000, 40000000, 20000000, 10000000]
+  sigma_m_per_axis: [0.0, 0.02, 0.05, 0.10]
+  processes:
+    - {code: 1, kind: iid}
+    - {code: 2, kind: exponential, tau_s: 0.2}
+    - {code: 3, kind: exponential, tau_s: 1.0}
+  trials: {main_id_start: 0, main_id_stop_inclusive: 99}
+  counts: {unique: 35000, nominal: 42000}
+  statement: >
+    E1-X is paired with E1-P case by case. Phase, timestamps and noisy robot and person positions of every E1-X case
+    are exactly those of the E1-P case with the same scenario, trial, rate, sigma and process: same seeds and entropy
+    ([20260925, 1, scenario_code, trial_id, process_code, agent_code]), same generator code
+    (socnav_metrology.experiments.noise and .scenarios) and the same runner function
+    (socnav_metrology.experiments.runner.run_scenario_trial) with a different evaluation list. The run refuses to
+    start if any value above differs from core-v1, and checks per case that phase_ns and observed_sha256 equal
+    those in results/core-v1/e1-position/rows.csv.gz.
+  channel_rule: >
+    As core-v1 observation_models.position_additive: robot and person positions carry the error; heading (yaw_rad),
+    goal, radius and linear speed are the clean analytic channels. The robot has no supplied linear speed in P01-P05.
+
+heading_channel_variants:
+  supplied: >
+    Primary for every evaluation. Robot heading = clean analytic heading (core-v1 generators.yaw), as in E1-P.
+    Position error does not reach this channel.
+  derived: >
+    Declared secondary variant, only for the four evaluations that read the robot heading (keys ending in _dyaw).
+    Robot heading = direction of the robot velocity derived from the (clean or observed) positions by central
+    differences (numpy.gradient over the sample times; one-sided at the two ends), and 0 where that velocity is
+    exactly zero. This is the rule the profiles already use for people (SRPB adapter) and for agents without a
+    heading channel (HuNavSim collision adapters). It represents a log without a separate heading channel. Positions
+    are unchanged (still paired with E1-P); a separate heading-error model is not tested.
+  derived_velocity_form: uniform_scalar_interval  # numpy.gradient with the scalar sampling interval
+
+evaluations:
+  - {key: srpb_length, benchmark: SRPB, profile: "srpb.path_linear_length@92db40f9a069:contract1", params: {}, summary: value, heading: supplied, target: continuous_path_length, construct: "path length (sum of step lengths)"}
+  - {key: srpb_velsmooth, benchmark: SRPB, profile: "srpb.velocity_smoothness@92db40f9a069:contract1", params: {}, summary: value, heading: supplied, target: mean_abs_body_velocity_rate, construct: "velocity smoothness (mean |change of body-frame velocity| per second)"}
+  - {key: srpb_velsmooth_dyaw, benchmark: SRPB, profile: "srpb.velocity_smoothness@92db40f9a069:contract1", params: {}, summary: value, heading: derived, target: mean_abs_body_velocity_rate, construct: "velocity smoothness, heading derived from positions"}
+  - {key: srpb_headsmooth, benchmark: SRPB, profile: "srpb.heading_change_smoothness@92db40f9a069:contract1", params: {}, summary: value, heading: supplied, target: mean_abs_heading_rate_change, construct: "heading-change smoothness (mean |change of angular velocity| per second)"}
+  - {key: srpb_headsmooth_dyaw, benchmark: SRPB, profile: "srpb.heading_change_smoothness@92db40f9a069:contract1", params: {}, summary: value, heading: derived, target: mean_abs_heading_rate_change, construct: "heading-change smoothness, heading derived from positions"}
+  - {key: srpb_chc, benchmark: SRPB, profile: "srpb.cumulative_heading_change@92db40f9a069:contract1", params: {}, summary: value, heading: supplied, target: continuous_total_heading_change, construct: "cumulative heading change (sum of |differences of wrapped headings|)"}
+  - {key: srpb_chc_dyaw, benchmark: SRPB, profile: "srpb.cumulative_heading_change@92db40f9a069:contract1", params: {}, summary: value, heading: derived, target: continuous_total_heading_change, construct: "cumulative heading change, heading derived from positions"}
+  - {key: cnpp_length, benchmark: CrowdNav++, profile: "crowdnav_pp.path_length@390773137be0:contract1", params: {goal_policy: unreachable, time_limit_s: recording, humans_config_radius_m: 0.3, accumulator: float32}, summary: path_length_m, heading: not_read, target: none, construct: "path length over the scored replay (samples 0..terminal step)"}
+  - {key: hunav_chc, benchmark: HuNavSim, profile: "hunav.cumulative_heading_changes@35c2d81fc0e8:contract1", params: {}, summary: value, heading: supplied, target: continuous_total_heading_change, construct: "cumulative heading changes (sum of |shortest angular steps|)"}
+  - {key: hunav_chc_dyaw, benchmark: HuNavSim, profile: "hunav.cumulative_heading_changes@35c2d81fc0e8:contract1", params: {}, summary: value, heading: derived, target: continuous_total_heading_change, construct: "cumulative heading changes, heading derived from positions"}
+  - {key: hunav_length, benchmark: HuNavSim, profile: "hunav.robot_path_length@35c2d81fc0e8:contract1", params: {}, summary: value, heading: not_read, target: continuous_path_length, construct: "robot path length (sum of step lengths)"}
+  - {key: snb_length, benchmark: SocNavBench, profile: "socnavbench.path_length@2724ea85ff22:contract1", params: {}, summary: value, heading: not_read, target: continuous_path_length, construct: "path length (sum of step lengths)"}
+  - {key: snb_acc, benchmark: SocNavBench, profile: "socnavbench.robot_acceleration@2724ea85ff22:contract1", params: {}, summary: vector_acceleration_rms, summary_kind: added_aggregation, heading: not_read, target: physical_acceleration_rms_at_stencil_centres, construct: "robot acceleration (second differences of positions; RMS of the vectors added by the project)"}
+summary_names: >
+  Summary names are the keys the registered adapters expose. For hunav.cumulative_heading_changes,
+  hunav.robot_path_length and socnavbench.path_length the profile records name the same quantity native_total,
+  native_path_length and native_value (metric[0] / the scalar), while the adapters expose it as value; E1-X reads
+  value, which is that quantity. snb_acc reads the project-added vector_acceleration_rms (not an upstream output;
+  same convention as E1-P's snb_jerk vector_jerk_rms).
+parameters_note: >
+  cnpp_length uses the profile defaults, written out: the replay runs to the timeout (unreachable goal), time limit =
+  floor(recording duration - prediction horizon), so its scored window is shorter than 8 s and depends on the rate;
+  a collision (sampled edge gap < 0) ends it earlier.
+
+excluded:
+  - {profile: "srpb.motion_efficiency@92db40f9a069:contract1", reason: "time-to-goal construct (t[N-1] - t[0], seconds); it reads only timestamps, which the position-error model never changes, so it is the window length (8 s) at every rate, sigma and process by construction"}
+  - {profile: "hunav.avg_acceleration@35c2d81fc0e8:contract1", reason: "reads the supplied scalar linear speed (linear_vel_mps), which P01-P05 do not carry (status invalid_input: missing_linear_vel_mps at every rate) and which the position-error model leaves unchanged; speed-error sensitivity belongs to the E1-V design (its sibling avg_overacceleration is evaluated there); not run in E1-X"}
+  - {profile: "hunav.path_efficiency@35c2d81fc0e8:contract1", reason: "pinned upstream function is a pass stub; profile status unavailable (implementation_not_available); nothing to test"}
+  - {profile: "hunav.path_irregularity@35c2d81fc0e8:contract1", reason: "pinned upstream function is a pass stub; profile status unavailable (implementation_not_available); nothing to test"}
+domain_exceptions:
+  - {key: cnpp_length, rates_hz: [2.5], status: unsupported, reason: "int(0.25 // 0.4) = 0: upstream slices its future buffer with step 0 and raises; documented in the profile record. Kept in the run, counted and reported; never replaced"}
+
+targets:
+  rule: >
+    Observation error = score(noisy input) - score(clean input) at the same scenario, trial, rate and timestamps
+    (the clean sigma = 0 value is the reference). Sampling dependence = the clean value as a function of the logging
+    rate. Where an analytic value of the construct follows exactly from the scenario definitions (core-v1 generators),
+    it is reported as well, with sampling-reference error = clean value - analytic value. Observation and
+    sampling-reference errors are never pooled.
+  continuous_path_length:
+    definition: arc length of the analytic robot path over the observation window [phi, phi + 8 s]
+    values_m: {P01: "9.6", P02: "9.6", P03: "9.6", P04: "3.6 - 1.2*phi_s", P05: "6.4"}
+    derivation: >
+      P01-P03: robot (1.2t, 2), speed 1.2 m/s for 8 s. P04: y is constant and x_stop is non-decreasing (its speed
+      1.2(1 - 10z^3 + 15z^4 - 6z^5) >= 0 for 0 <= z <= 1), so the arc is x(phi + 8) - x(phi) = 3.6 - 1.2*phi
+      (phi < 0.4 s <= 2 s and phi + 8 s >= 4 s). P05: radius 2 m at 0.4 rad/s, speed 0.8 m/s for 8 s.
+    applies_to: [srpb_length, hunav_length, snb_length]
+  continuous_total_heading_change:
+    definition: integral of |d heading/dt| over the window (total turning, rad)
+    values_rad: {P01: 0, P02: 0, P03: 0, P04: 0, P05: 3.2}
+    derivation: >
+      P01-P04: heading constant 0 (P04 moves along +x and holds heading 0 after stopping). P05: heading turns at
+      0.4 rad/s for 8 s.
+    applies_to: [srpb_chc, srpb_chc_dyaw, hunav_chc, hunav_chc_dyaw]
+  mean_abs_body_velocity_rate:
+    definition: (1 / 8 s) times the integral of |d v_body/dt|, v_body = robot velocity in the robot's heading frame
+      (the continuous form of SRPB's sum_k |delta v_body,k| / dt_k / (N - 1) with (N - 1) dt = 8 s)
+    values_mps2: {P01: 0, P02: 0, P03: 0, P04: 0.15, P05: 0}
+    derivation: >
+      P01-P03: constant velocity. P05: on a constant-speed arc the heading-frame velocity is the constant (0.8, 0).
+      P04: heading constant, speed falls monotonically from 1.2 m/s to 0 inside every window, so the integral is
+      1.2 m/s and the mean 1.2 / 8 = 0.15 m/s^2.
+    applies_to: [srpb_velsmooth, srpb_velsmooth_dyaw]
+  mean_abs_heading_rate_change:
+    definition: (1 / 8 s) times the integral of |d omega/dt|, omega = d heading/dt
+    values_radps2: {P01: 0, P02: 0, P03: 0, P04: 0, P05: 0}
+    derivation: omega is 0 for P01-P04 and the constant 0.4 rad/s for P05.
+    applies_to: [srpb_headsmooth, srpb_headsmooth_dyaw]
+  physical_acceleration_rms_at_stencil_centres:
+    definition: sqrt(mean_k |a(t_k)|^2) of the analytic robot acceleration at the centres t_1 .. t_(N-2) of the
+      native second differences (mirrors core-v1's physical_jerk_rms_at_stencil_midpoints)
+    values_mps2: {P01: 0, P02: 0, P03: 0, P04: "from the generator's acceleration -18 z^2 (1 - z)^2 at the stencil centres", P05: 0.32}
+    applies_to: [snb_acc]
+  none:
+    definition: no analytic target; observation error and the clean value by rate only
+    applies_to: [cnpp_length]
+    reason: the scored replay ends at a rate-dependent timeout step (time limit and accumulated global time depend on
+      the sampling interval), so the scored span is not fixed by the scenario definitions alone
+
+expectations_by_construction:
+  - "Supplied heading: srpb_chc, srpb_headsmooth and hunav_chc read only the heading channel (and timestamps), which the position-error model does not change, so their observation error is exactly 0 in every noisy case. Their sensitivity to position error is only visible in the derived-heading variants."
+  - "srpb_chc sums |differences of wrapped headings| without the shortest-angle step (profile known limit). In P05 the analytic heading crosses +pi at t = 4 - 1.25 pi s (about 0.073 s), so clean windows starting before then (phase below about 0.073 s, roughly 18% of trials) add about 2 pi; hunav_chc uses the shortest angle and does not."
+  - "srpb_headsmooth passes the angular velocity through setRPY/getYaw, which wraps it into [-pi, pi] rad/s; angular velocities beyond pi rad/s (possible with derived heading) are wrapped."
+  - "cnpp_length is unsupported at 2.5 Hz (domain_exceptions). Its scored span depends on the rate, and a noisy replay ends early when a sampled edge gap is below 0 (true minimum gap 0.20 m), which shortens the path."
+
+analysis:
+  reporting_unit: "scenario x evaluation x rate x sigma x process"
+  observation: "sigma > 0 rows: n_planned, n_rows, n_ok, status counts (observed and clean), clean mean, observed mean, bias (mean of observed - clean), RMSE, q05, q50, q95 (method linear) of the observation error"
+  sampling: "sigma = 0 rows: per evaluation x scenario x rate, n_ok, status counts and the clean value's mean, sd, min, q05, q50, q95, max over trials (phase varies by trial); where a target is declared, the same statistics of clean - target (socnav_metrology.experiments.analysis.summarize_errors)"
+  intervals: "95% percentile-bootstrap intervals over trial IDs exactly as core-v1 (2000 resamples, SeedSequence([20260925, 90, 1, scenario_code]); the same resample indices as E1-P); suppressed for any condition with a failure"
+  failures: "statuses other than ok are counted per evaluation and condition and reported; a failed case gives no value and is never replaced, imputed or dropped; descriptive statistics use the valid trials only and say so"
+  implementation: socnav_metrology.experiments.analysis (summarize_errors, failure_accounting) via scripts/run_e1x.py
+checks:
+  - counts reconcile with 35000 unique / 42000 nominal cases and the case keys equal the core-v1 E1-P enumeration
+  - trial IDs 0-99; one phase per scenario and trial; phases in range; exact sample counts and 8 s durations
+  - phase_ns and observed_sha256 of every case equal the E1-P row with the same key (pairing with E1-P)
+  - recovered unit errors of the retained trial-0 traces equal the generator (core-v1 pairing check)
+  - zero-noise identity (observation error exactly 0 for sigma = 0 where the case is ok)
+  - every row with a non-ok status has a failure record
+outputs:
+  layout: "results/core-v2/e1x/{rows.csv.gz, traces.npz, traces-native.json.gz, failures.json, checks.json, observation_error_summary.csv, sampling_reference_error_summary.csv, clean_values_by_rate.csv, failure_accounting.csv, manifest.json}"
+  per_trial_rows: one row per unique case with the clean value, observed value, observation error, target and sampling-reference error and statuses per evaluation (core-v1 row format)
+  traces: "inputs and native outputs for trial 0 of every scenario x process x sigma x rate and for every case with a non-ok status"
+  manifest_fields: [protocol_sha256, base_protocol_sha256, package_version, environment, counts, status_counts, failure_records, checks_passed, started_at_utc, finished_at_utc, runtime_s, workers, command, outputs_sha256]
+  runner: scripts/run_e1x.py --output results/core-v2/e1x

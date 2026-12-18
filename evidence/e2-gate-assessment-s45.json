@@ -1,0 +1,4599 @@
+{
+ "schema": "e2-gate-assessment/1",
+ "generated_utc": "2026-10-02T05:33:03Z",
+ "protocol": "experiments/e2-v2-s45.yaml",
+ "protocol_sha256": "72a107e97896dc2c01aa6f070cec1e1743ca7f17ad1f45b4e1c58b00e6698e14",
+ "task_id": "E2-GATE-S45",
+ "metric_blind_statement": "No registered metric (path ratio, jerk, irregularity, overacceleration, clearance), verdict or observation-error effect was computed on Scenario 4/5 data. Selection used only the declared rules.",
+ "pre_rule_exploration_disclosure": "Before the protocol was committed, only the 16 header rows of the 12 Scenario 4/5 CSVs and docs/tutorials.md were read; no position, time or rotation cell.",
+ "environment": {
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "pandas": "3.0.6",
+  "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+  "script": "dev/e2/thor_magni_gate_s45.py",
+  "reused_functions_from": "dev/e2/thor_magni_gate.py",
+  "reused_script_sha256": "f73287d2f847793dcb81785451e8fb8ff22d6f08ae0195ff6cdc91daafe2e0df"
+ },
+ "archive": {
+  "record_id": 10554472,
+  "doi": "10.5281/zenodo.10554472",
+  "concept_doi": "10.5281/zenodo.10407222",
+  "version": "1.1",
+  "publication_date": "2024-01-23",
+  "file_key": "THOR_MAGNI.zip",
+  "download_url": "https://zenodo.org/api/records/10554472/files/THOR_MAGNI.zip/content",
+  "published_size_bytes": 1112387695,
+  "published_checksum": "md5:b24a07481db6530afb8ecc4d62f7ee15",
+  "note": "Zenodo publishes an MD5 checksum only; SHA-256 values here are computed locally.",
+  "local_file": "THOR_MAGNI_v1.1.zip",
+  "local_size_bytes": 1112387695,
+  "local_md5": "b24a07481db6530afb8ecc4d62f7ee15",
+  "local_sha256": "1abe31ab4f9b30c2378b936a56e94141a12d130db13094674c54540a3c96ccef",
+  "md5_matches_zenodo": true,
+  "size_matches_zenodo": true,
+  "zip_members": 189,
+  "zip_testzip_first_bad_member": null
+ },
+ "licence": {
+  "as_stated_on_record": "Creative Commons Attribution 4.0 International",
+  "record_description_text": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.",
+  "zenodo_license_id": "cc-by-4.0",
+  "legalcode_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "access_right": "open",
+  "record_url": "https://zenodo.org/records/10554472",
+  "v2_record_license_id": "cc-by-4.0",
+  "flags": [
+   "Attribution required (cite dataset DOI and the THOR-MAGNI paper).",
+   "No non-commercial or no-redistribution clause is stated on the record.",
+   "Human-participant data: secondary use; no ethics/consent statement is invented here.",
+   "Data are kept outside the project root; nothing is redistributed by this script."
+  ]
+ },
+ "extracted_files": [
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R1.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R1.csv",
+   "uncompressed_bytes": 32331774,
+   "compressed_bytes": 13168931,
+   "zip_crc32": "bc23768d",
+   "crc32_verified": true,
+   "sha256": "417387576ba4b2c13e92ff679b5f97bfe5cda6da0cb03a27ca366106aa5b6eea"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R2.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R2.csv",
+   "uncompressed_bytes": 31876061,
+   "compressed_bytes": 12943631,
+   "zip_crc32": "aa5699c6",
+   "crc32_verified": true,
+   "sha256": "08e202ba118f88988a9a4c9ea9950c2fae6b47ca78b96b1b5146e5e16837fe54"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R3.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R3.csv",
+   "uncompressed_bytes": 35871118,
+   "compressed_bytes": 14094450,
+   "zip_crc32": "8c095471",
+   "crc32_verified": true,
+   "sha256": "b3d8436c828504eb1957cd3621e22d989acfd722b9ef76096bfcb59dc0ce2170"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R4.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4A_R4.csv",
+   "uncompressed_bytes": 36286233,
+   "compressed_bytes": 14479278,
+   "zip_crc32": "0f5fe7c2",
+   "crc32_verified": true,
+   "sha256": "85661f6592fd19f54808e6d301606cce607aeaabc3be5a9a68c9803ae6a24c8c"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R1.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R1.csv",
+   "uncompressed_bytes": 33375383,
+   "compressed_bytes": 13600848,
+   "zip_crc32": "f3890671",
+   "crc32_verified": true,
+   "sha256": "548a3c2139e25d3db458ed8b64024b5f213f138ac3621f5e745c9dbc72dce81a"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R2.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R2.csv",
+   "uncompressed_bytes": 31477973,
+   "compressed_bytes": 12893757,
+   "zip_crc32": "e4e728ba",
+   "crc32_verified": true,
+   "sha256": "da1abe282bbbef195d007a3ca525823ac8e08ecfd05faba18c906823b8561354"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R3.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R3.csv",
+   "uncompressed_bytes": 35719225,
+   "compressed_bytes": 14036487,
+   "zip_crc32": "75461441",
+   "crc32_verified": true,
+   "sha256": "0cee204d1f82406ee95b6d73e02f6ae2d5d85967986b6a2d7dd02b37c0353dda"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R4.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_4/THOR-Magni_300922_SC4B_R4.csv",
+   "uncompressed_bytes": 35612533,
+   "compressed_bytes": 14145859,
+   "zip_crc32": "7fc786cb",
+   "crc32_verified": true,
+   "sha256": "1a491dbc0831d235d22f099d0c8965244364e693b37943db723536a723892f55"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R1.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R1.csv",
+   "uncompressed_bytes": 42530528,
+   "compressed_bytes": 16201083,
+   "zip_crc32": "14af3107",
+   "crc32_verified": true,
+   "sha256": "dd161e30056c4cd34e8b2b98ed42b8d83f5f7baaa098a7e464cc0ce2c17b7968"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R2.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R2.csv",
+   "uncompressed_bytes": 31140290,
+   "compressed_bytes": 12564702,
+   "zip_crc32": "cf54e0cd",
+   "crc32_verified": true,
+   "sha256": "8a6ebd5435d9fe0f23aa007a701c3b03373c24a2f47c4bc914828b3e86071963"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R3.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R3.csv",
+   "uncompressed_bytes": 35081848,
+   "compressed_bytes": 13545408,
+   "zip_crc32": "a3e345d9",
+   "crc32_verified": true,
+   "sha256": "f7982cec15afeb0b915fa1c8910622d2e19e5c417fa2c14cdb74a1d3ac8512d6"
+  },
+  {
+   "member": "THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R4.csv",
+   "extracted_path_relative_to_data_dir": "extracted_v1.1/THOR_MAGNI/CSVs_Scenarios/Scenario_5/THOR-Magni_300922_SC5_R4.csv",
+   "uncompressed_bytes": 35821294,
+   "compressed_bytes": 14283856,
+   "zip_crc32": "e24208e4",
+   "crc32_verified": true,
+   "sha256": "34a6e51216aecc8b49d2928e67bf7f6a734b2526da888c0cb4c227870925794a"
+  }
+ ],
+ "rules": {
+  "rules_version": "e2-gate-rules-v1 + e2-v2-s45 adaptations S45-1..S45-7",
+  "protocol": "experiments/e2-v2-s45.yaml",
+  "declared_before_selection_run": true,
+  "unchanged_from_scenario_3": {
+   "position_representation": "QTM rigid-body centroid columns '<body> Centroid_X/Y/Z' (mm) for BOTH robot (DARKO_Robot) and humans (Helmet_k); the same body-fixed point in every frame (6DOF rigid-body origin, verified = mean of the body's markers when all are visible). No visible-marker averaging, no best-marker substitution, no mixing of representations. Converted to metres by exact division by 1000. 2-D analysis uses (x, y); z is used only for plausibility checks, the jump check and the marker-consistency check.",
+   "human_identification": "bodies whose BODY_ROLES entry matches ^(Visitors|Carrier)- AND whose BODY_NAMES entry starts with 'Helmet_'. Role 'Carried' (LO1, large object) is an object and is excluded. Any other role would be recorded and not used.",
+   "centre_distance": "d_i = hypot(xR_i - xH_i, yR_i - yH_i) on the native frames where all four centroid coordinates are finite (no interpolation).",
+   "minimum_detection": {
+    "threshold_m": 3.0,
+    "neighbourhood_s": 1.0,
+    "neighbourhood_frames": 100,
+    "definition": "Frame i is a candidate event for (recording, focal human) iff: (a) d_i is finite and d_i <= 3.0 m; (b) d_i < d_j for every finite d_j with i-100 <= j < i and d_i <= d_j for every finite d_j with i < j <= i+100 (strict minimum over +/-1.0 s; ties resolve to the earliest frame); (c) at least one finite d_j exists on each side within +/-1.0 s. Missing samples are neither filled nor treated as maxima; candidates next to gaps are logged and later excluded by the completeness rule."
+   },
+   "window": {
+    "duration_s": 8.0,
+    "half_width_frames": 400,
+    "samples": 801,
+    "definition": "[t_min - 4.00 s, t_min + 4.00 s] on the native grid, both endpoints, frames i-400..i+400."
+   },
+   "quality_rules": {
+    "Q0_context": "frames i-400 and i+400 exist in the recording (4 s of data each side).",
+    "Q1_time_grid": "the 801 window rows have consecutive Frame numbers, no duplicates and every Time difference equals 0.01 s within 1e-9 s (so no timestamp gap > 0.02 s).",
+    "Q2_completeness": "robot and focal-human centroid x and y are finite at all 801 window samples (required common timestamps of the 100 Hz rate, which contain all lower study-rate timestamps). No gap handling/filling exists in the raw branch, so any missing sample is an unhandled gap and excludes the window.",
+    "Q3_jump": "for robot and focal human, every 3-D intersample centroid displacement rate within the window must be <= 5.0 m/s. Any exceedance is logged (body, time, rate, spike-vs-step pattern) as a possible marker/body jump or identity switch and the window is excluded (quality failure, not a metric criterion).",
+    "Q4_marker_label_consistency": "for robot and focal human, at every window sample every finite labelled marker of that body must lie within 1.0 m (3-D) of the body centroid. The largest rigid-body marker radius observed in clean frames is ~0.6 m (robot) and ~0.2 m (helmets), so a violation indicates a labelling/identity inconsistency and excludes the window."
+   },
+   "jump_speed_threshold_mps": 5.0,
+   "marker_consistency_threshold_m": 1.0,
+   "study_rates_hz": [
+    2.5,
+    5,
+    10,
+    20,
+    25,
+    50,
+    100
+   ]
+  },
+  "robot_identification": "exactly one body whose header BODY_ROLES entry matches ^Differential-Autonomous HRI (Verbal\\*|Multimodal)$ and whose BODY_NAMES entry is DARKO_Robot (adaptation S45-2). Cross-check only: SC4A -> 'Verbal*', SC4B -> 'Multimodal'; Scenario 5 role recorded.",
+  "robot_point": "DARKO_Robot 7-marker rigid-body centroid (adaptation S45-3); the ARMoD (NAO) has no rigid body or markers in the Scenario 4/5 headers and is not used.",
+  "selection": {
+   "order": "per recording, candidates sorted by (frame of minimum, numeric helmet id)",
+   "eligibility": "a candidate is eligible iff it passes Q0-Q4",
+   "non_overlap": "an eligible candidate is excluded if its window shares any native sample with an already selected window of the same recording (|frame_a - frame_b| <= 800), regardless of focal human; the earlier selected window wins. Candidates that fail Q0-Q4 never block later candidates.",
+   "cap": "at most 3 selected windows per recording; the first 3 eligible, non-overlapping candidates in time order (adaptation S45-5; equals the Scenario 3 gate cap of 4 followed by the e2-v1 first-three rule).",
+   "metric_blind": "no registered metric or error effect is computed; selection uses only the rules above."
+  },
+  "condition_3": "at least 20 selected windows from at least 5 recordings, Scenarios 4 and 5 together, after the cap of 3 (S45-6)",
+  "window_id_format": "E2W-<FILE_ID>-<k> with k = 1..3 in chronological order"
+ },
+ "time_grid": {
+  "native_rate_hz": 100.0,
+  "all_files_regular": true
+ },
+ "decimation": {
+  "table": [
+   {
+    "rate_hz": 2.5,
+    "interval_s": 0.4,
+    "native_stride_samples": 40,
+    "samples_in_8s_window_with_both_endpoints": 21,
+    "supported_by_exact_decimation": true,
+    "note": "every 40-th native sample starting at t_min-4 s"
+   },
+   {
+    "rate_hz": 5,
+    "interval_s": 0.2,
+    "native_stride_samples": 20,
+    "samples_in_8s_window_with_both_endpoints": 41,
+    "supported_by_exact_decimation": true,
+    "note": "every 20-th native sample starting at t_min-4 s"
+   },
+   {
+    "rate_hz": 10,
+    "interval_s": 0.1,
+    "native_stride_samples": 10,
+    "samples_in_8s_window_with_both_endpoints": 81,
+    "supported_by_exact_decimation": true,
+    "note": "every 10-th native sample starting at t_min-4 s"
+   },
+   {
+    "rate_hz": 20,
+    "interval_s": 0.05,
+    "native_stride_samples": 5,
+    "samples_in_8s_window_with_both_endpoints": 161,
+    "supported_by_exact_decimation": true,
+    "note": "every 5-th native sample starting at t_min-4 s"
+   },
+   {
+    "rate_hz": 25,
+    "interval_s": 0.04,
+    "native_stride_samples": 4,
+    "samples_in_8s_window_with_both_endpoints": 201,
+    "supported_by_exact_decimation": true,
+    "note": "every 4-th native sample starting at t_min-4 s"
+   },
+   {
+    "rate_hz": 50,
+    "interval_s": 0.02,
+    "native_stride_samples": 2,
+    "samples_in_8s_window_with_both_endpoints": 401,
+    "supported_by_exact_decimation": true,
+    "note": "every 2-th native sample starting at t_min-4 s"
+   },
+   {
+    "rate_hz": 100,
+    "interval_s": 0.01,
+    "native_stride_samples": 1,
+    "samples_in_8s_window_with_both_endpoints": 801,
+    "supported_by_exact_decimation": true,
+    "note": "every 1-th native sample starting at t_min-4 s"
+   }
+  ],
+  "supported_rates_hz": [
+   2.5,
+   5,
+   10,
+   20,
+   25,
+   50,
+   100
+  ],
+  "unsupported_rates_hz": []
+ },
+ "reference_points": {
+  "robot": "DARKO_Robot rigid-body centroid (7 markers), projected to (x, y); body-to-footprint transform not documented; the ARMoD (NAO) on top has no rigid body or markers in the files.",
+  "human": "Helmet_k rigid-body centroid (head), projected to (x, y)."
+ },
+ "recordings": {
+  "300922_SC4A_R1": {
+   "file": "THOR-Magni_300922_SC4A_R1.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4A_R1",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "A",
+   "run": 1,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24481,
+   "N_BODIES": 5,
+   "N_MARKERS": 24,
+   "n_columns": 160,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Verbal*",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_9",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_3": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_9": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 24481,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24481
+   ],
+   "first_last_time_s": [
+    0.01,
+    244.81
+   ],
+   "duration_s": 244.8,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24480
+   },
+   "time_step_values_s": {
+    "0.010000": 24480
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Verbal*",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.922552,
+     "centroid_finite_frames": 22585,
+     "centroid_z_median_m": 0.6145,
+     "n_gaps": 11,
+     "gap_length_s_p50_p90_max": [
+      0.07,
+      0.52,
+      17.19
+     ],
+     "n_contiguous_runs_ge_801_frames": 3,
+     "longest_contiguous_run_s": 156.99,
+     "all_markers_visible_frames": 19647,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      6.4073,
+      13.5119
+     ],
+     "clean_frame_max_marker_radius_m": 0.648,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.950533,
+     "centroid_finite_frames": 23270,
+     "centroid_z_median_m": 1.686,
+     "n_gaps": 16,
+     "gap_length_s_p50_p90_max": [
+      0.12,
+      2.85,
+      3.81
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 72.67,
+     "all_markers_visible_frames": 22649,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      4.8758
+     ],
+     "clean_frame_max_marker_radius_m": 0.1064,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.925166,
+     "centroid_finite_frames": 22649,
+     "centroid_z_median_m": 1.8524,
+     "n_gaps": 18,
+     "gap_length_s_p50_p90_max": [
+      0.09,
+      3.75,
+      4.48
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 33.96,
+     "all_markers_visible_frames": 20767,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.106,
+      23.3265
+     ],
+     "clean_frame_max_marker_radius_m": 0.1356,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_9": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.854499,
+     "centroid_finite_frames": 20919,
+     "centroid_z_median_m": 1.8875,
+     "n_gaps": 28,
+     "gap_length_s_p50_p90_max": [
+      0.14,
+      4.24,
+      5.39
+     ],
+     "n_contiguous_runs_ge_801_frames": 11,
+     "longest_contiguous_run_s": 36.9,
+     "all_markers_visible_frames": 19190,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      17.8031
+     ],
+     "clean_frame_max_marker_radius_m": 0.1659,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.878886,
+     "centroid_finite_frames": 21516,
+     "centroid_z_median_m": 1.8388,
+     "n_gaps": 31,
+     "gap_length_s_p50_p90_max": [
+      0.26,
+      2.39,
+      3.81
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 27.95,
+     "all_markers_visible_frames": 20614,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      8.0158
+     ],
+     "clean_frame_max_marker_radius_m": 0.1309,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 19647,
+    "frames_dev_gt_1mm": 734,
+    "frames_dev_gt_5mm": 452,
+    "max_dev_mm": 13.5119
+   },
+   "n_candidates": 77,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4A_R1-1",
+    "E2W-300922_SC4A_R1-2",
+    "E2W-300922_SC4A_R1-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4A_R2": {
+   "file": "THOR-Magni_300922_SC4A_R2.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4A_R2",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "A",
+   "run": 2,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24254,
+   "N_BODIES": 5,
+   "N_MARKERS": 24,
+   "n_columns": 160,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Verbal*",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_9",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_3": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_9": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 24254,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24254
+   ],
+   "first_last_time_s": [
+    0.01,
+    242.54
+   ],
+   "duration_s": 242.53,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24253
+   },
+   "time_step_values_s": {
+    "0.010000": 24253
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Verbal*",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.962687,
+     "centroid_finite_frames": 23349,
+     "centroid_z_median_m": 0.6157,
+     "n_gaps": 29,
+     "gap_length_s_p50_p90_max": [
+      0.03,
+      0.31,
+      4.6
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 51.68,
+     "all_markers_visible_frames": 17768,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      6.0791,
+      10.8597
+     ],
+     "clean_frame_max_marker_radius_m": 0.655,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.890327,
+     "centroid_finite_frames": 21594,
+     "centroid_z_median_m": 1.6878,
+     "n_gaps": 21,
+     "gap_length_s_p50_p90_max": [
+      0.02,
+      5.4,
+      8.15
+     ],
+     "n_contiguous_runs_ge_801_frames": 5,
+     "longest_contiguous_run_s": 64.18,
+     "all_markers_visible_frames": 21030,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      2.7336
+     ],
+     "clean_frame_max_marker_radius_m": 0.106,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.91523,
+     "centroid_finite_frames": 22198,
+     "centroid_z_median_m": 1.8517,
+     "n_gaps": 26,
+     "gap_length_s_p50_p90_max": [
+      0.18,
+      1.57,
+      5.07
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 41.51,
+     "all_markers_visible_frames": 19058,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      12.8469,
+      26.9777
+     ],
+     "clean_frame_max_marker_radius_m": 0.1444,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_9": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.839408,
+     "centroid_finite_frames": 20359,
+     "centroid_z_median_m": 1.8918,
+     "n_gaps": 38,
+     "gap_length_s_p50_p90_max": [
+      0.08,
+      4.05,
+      7.56
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 53.45,
+     "all_markers_visible_frames": 18488,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      9.3488
+     ],
+     "clean_frame_max_marker_radius_m": 0.106,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.917127,
+     "centroid_finite_frames": 22244,
+     "centroid_z_median_m": 1.852,
+     "n_gaps": 37,
+     "gap_length_s_p50_p90_max": [
+      0.03,
+      2.41,
+      3.95
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 51.97,
+     "all_markers_visible_frames": 21540,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      15.6213
+     ],
+     "clean_frame_max_marker_radius_m": 0.1101,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 17768,
+    "frames_dev_gt_1mm": 913,
+    "frames_dev_gt_5mm": 378,
+    "max_dev_mm": 10.8597
+   },
+   "n_candidates": 108,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4A_R2-1",
+    "E2W-300922_SC4A_R2-2",
+    "E2W-300922_SC4A_R2-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4A_R3": {
+   "file": "THOR-Magni_300922_SC4A_R3.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4A_R3",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "A",
+   "run": 3,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24598,
+   "N_BODIES": 6,
+   "N_MARKERS": 28,
+   "n_columns": 184,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Verbal*",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_6",
+     "role": "Visitors-Group 2",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_1",
+     "role": "Visitors-Group 2",
+     "n_markers": 3,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_1",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_1",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_1": "Visitors-Group 2",
+    "Helmet_3": "Visitors-Alone HRI",
+    "Helmet_6": "Visitors-Group 2",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 24598,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24598
+   ],
+   "first_last_time_s": [
+    0.01,
+    245.98
+   ],
+   "duration_s": 245.97,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24597
+   },
+   "time_step_values_s": {
+    "0.010000": 24597
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Verbal*",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.768721,
+     "centroid_finite_frames": 18909,
+     "centroid_z_median_m": 0.6208,
+     "n_gaps": 14,
+     "gap_length_s_p50_p90_max": [
+      0.06,
+      5.95,
+      45.47
+     ],
+     "n_contiguous_runs_ge_801_frames": 3,
+     "longest_contiguous_run_s": 80.8,
+     "all_markers_visible_frames": 14109,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      6.5313,
+      13.0957
+     ],
+     "clean_frame_max_marker_radius_m": 0.6541,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_1": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 3,
+     "centroid_xy_finite_fraction": 0.567282,
+     "centroid_finite_frames": 13954,
+     "centroid_z_median_m": 1.6994,
+     "n_gaps": 39,
+     "gap_length_s_p50_p90_max": [
+      0.17,
+      8.85,
+      16.4
+     ],
+     "n_contiguous_runs_ge_801_frames": 8,
+     "longest_contiguous_run_s": 19.95,
+     "all_markers_visible_frames": 13954,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      0.0006
+     ],
+     "clean_frame_max_marker_radius_m": 0.1899,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.919912,
+     "centroid_finite_frames": 22628,
+     "centroid_z_median_m": 1.7405,
+     "n_gaps": 21,
+     "gap_length_s_p50_p90_max": [
+      0.02,
+      1.07,
+      14.31
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 46.87,
+     "all_markers_visible_frames": 21728,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      5.481
+     ],
+     "clean_frame_max_marker_radius_m": 0.1097,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_6": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.8669,
+     "centroid_finite_frames": 21324,
+     "centroid_z_median_m": 1.8981,
+     "n_gaps": 26,
+     "gap_length_s_p50_p90_max": [
+      0.12,
+      3.71,
+      9.11
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 40.07,
+     "all_markers_visible_frames": 17460,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      0.8287
+     ],
+     "clean_frame_max_marker_radius_m": 0.125,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.853525,
+     "centroid_finite_frames": 20995,
+     "centroid_z_median_m": 1.7678,
+     "n_gaps": 43,
+     "gap_length_s_p50_p90_max": [
+      0.08,
+      2.42,
+      9.05
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 39.75,
+     "all_markers_visible_frames": 17891,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      9.4075,
+      26.8455
+     ],
+     "clean_frame_max_marker_radius_m": 0.1409,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.918408,
+     "centroid_finite_frames": 22591,
+     "centroid_z_median_m": 1.8323,
+     "n_gaps": 80,
+     "gap_length_s_p50_p90_max": [
+      0.01,
+      0.39,
+      4.89
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 81.51,
+     "all_markers_visible_frames": 21926,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      14.7762
+     ],
+     "clean_frame_max_marker_radius_m": 0.1515,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 14109,
+    "frames_dev_gt_1mm": 158,
+    "frames_dev_gt_5mm": 154,
+    "max_dev_mm": 13.0957
+   },
+   "n_candidates": 77,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4A_R3-1",
+    "E2W-300922_SC4A_R3-2",
+    "E2W-300922_SC4A_R3-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4A_R4": {
+   "file": "THOR-Magni_300922_SC4A_R4.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4A_R4",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "A",
+   "run": 4,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24444,
+   "N_BODIES": 6,
+   "N_MARKERS": 28,
+   "n_columns": 184,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Verbal*",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_6",
+     "role": "Visitors-Group 2",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_1",
+     "role": "Visitors-Group 2",
+     "n_markers": 3,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_1",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_1",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_1": "Visitors-Group 2",
+    "Helmet_3": "Visitors-Alone HRI",
+    "Helmet_6": "Visitors-Group 2",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 24444,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24444
+   ],
+   "first_last_time_s": [
+    0.01,
+    244.44
+   ],
+   "duration_s": 244.43,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24443
+   },
+   "time_step_values_s": {
+    "0.010000": 24443
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Verbal*",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.82732,
+     "centroid_finite_frames": 20223,
+     "centroid_z_median_m": 0.6205,
+     "n_gaps": 5,
+     "gap_length_s_p50_p90_max": [
+      0.28,
+      25.08,
+      41.56
+     ],
+     "n_contiguous_runs_ge_801_frames": 2,
+     "longest_contiguous_run_s": 182.62,
+     "all_markers_visible_frames": 16524,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      0.0003,
+      2.8174
+     ],
+     "clean_frame_max_marker_radius_m": 0.6426,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_1": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 3,
+     "centroid_xy_finite_fraction": 0.668712,
+     "centroid_finite_frames": 16346,
+     "centroid_z_median_m": 1.6988,
+     "n_gaps": 24,
+     "gap_length_s_p50_p90_max": [
+      2.95,
+      8.12,
+      10.86
+     ],
+     "n_contiguous_runs_ge_801_frames": 11,
+     "longest_contiguous_run_s": 13.26,
+     "all_markers_visible_frames": 16346,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      0.0006
+     ],
+     "clean_frame_max_marker_radius_m": 0.1893,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.87543,
+     "centroid_finite_frames": 21399,
+     "centroid_z_median_m": 1.7404,
+     "n_gaps": 18,
+     "gap_length_s_p50_p90_max": [
+      1.16,
+      3.48,
+      7.48
+     ],
+     "n_contiguous_runs_ge_801_frames": 11,
+     "longest_contiguous_run_s": 43.75,
+     "all_markers_visible_frames": 20511,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      3.8714
+     ],
+     "clean_frame_max_marker_radius_m": 0.1103,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_6": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.945672,
+     "centroid_finite_frames": 23116,
+     "centroid_z_median_m": 1.8994,
+     "n_gaps": 17,
+     "gap_length_s_p50_p90_max": [
+      0.12,
+      2.62,
+      4.74
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 65.65,
+     "all_markers_visible_frames": 20801,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      10.4218,
+      17.8228
+     ],
+     "clean_frame_max_marker_radius_m": 0.1561,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.909794,
+     "centroid_finite_frames": 22239,
+     "centroid_z_median_m": 1.7669,
+     "n_gaps": 32,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      3.22,
+      6.5
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 71.62,
+     "all_markers_visible_frames": 19872,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      11.6506,
+      20.2581
+     ],
+     "clean_frame_max_marker_radius_m": 0.1481,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.896416,
+     "centroid_finite_frames": 21912,
+     "centroid_z_median_m": 1.832,
+     "n_gaps": 27,
+     "gap_length_s_p50_p90_max": [
+      0.03,
+      2.55,
+      11.83
+     ],
+     "n_contiguous_runs_ge_801_frames": 11,
+     "longest_contiguous_run_s": 53.31,
+     "all_markers_visible_frames": 21562,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      12.3064,
+      16.0679
+     ],
+     "clean_frame_max_marker_radius_m": 0.1492,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 16524,
+    "frames_dev_gt_1mm": 7,
+    "frames_dev_gt_5mm": 0,
+    "max_dev_mm": 2.8174
+   },
+   "n_candidates": 83,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4A_R4-1",
+    "E2W-300922_SC4A_R4-2",
+    "E2W-300922_SC4A_R4-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4B_R1": {
+   "file": "THOR-Magni_300922_SC4B_R1.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4B_R1",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "B",
+   "run": 1,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 25019,
+   "N_BODIES": 5,
+   "N_MARKERS": 24,
+   "n_columns": 160,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_9",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_3": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_9": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 25019,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    25019
+   ],
+   "first_last_time_s": [
+    0.01,
+    250.19
+   ],
+   "duration_s": 250.18,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 25018
+   },
+   "time_step_values_s": {
+    "0.010000": 25018
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.957113,
+     "centroid_finite_frames": 23946,
+     "centroid_z_median_m": 0.6145,
+     "n_gaps": 1,
+     "gap_length_s_p50_p90_max": [
+      10.73,
+      10.73,
+      10.73
+     ],
+     "n_contiguous_runs_ge_801_frames": 1,
+     "longest_contiguous_run_s": 232.56,
+     "all_markers_visible_frames": 20775,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      0.0003,
+      9.3318
+     ],
+     "clean_frame_max_marker_radius_m": 0.6473,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.903673,
+     "centroid_finite_frames": 22609,
+     "centroid_z_median_m": 1.6871,
+     "n_gaps": 15,
+     "gap_length_s_p50_p90_max": [
+      0.36,
+      5.13,
+      6.56
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 42.46,
+     "all_markers_visible_frames": 21450,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      15.0752
+     ],
+     "clean_frame_max_marker_radius_m": 0.1215,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.904433,
+     "centroid_finite_frames": 22628,
+     "centroid_z_median_m": 1.8547,
+     "n_gaps": 38,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      2.76,
+      4.56
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 42.46,
+     "all_markers_visible_frames": 20356,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      13.2429,
+      29.5159
+     ],
+     "clean_frame_max_marker_radius_m": 0.1505,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_9": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.882449,
+     "centroid_finite_frames": 22078,
+     "centroid_z_median_m": 1.879,
+     "n_gaps": 30,
+     "gap_length_s_p50_p90_max": [
+      0.14,
+      2.5,
+      6.99
+     ],
+     "n_contiguous_runs_ge_801_frames": 12,
+     "longest_contiguous_run_s": 43.04,
+     "all_markers_visible_frames": 20614,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      18.5952
+     ],
+     "clean_frame_max_marker_radius_m": 0.1393,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.97406,
+     "centroid_finite_frames": 24370,
+     "centroid_z_median_m": 1.8452,
+     "n_gaps": 19,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      0.76,
+      3.59
+     ],
+     "n_contiguous_runs_ge_801_frames": 5,
+     "longest_contiguous_run_s": 95.19,
+     "all_markers_visible_frames": 23741,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      7.1995
+     ],
+     "clean_frame_max_marker_radius_m": 0.1288,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 20775,
+    "frames_dev_gt_1mm": 110,
+    "frames_dev_gt_5mm": 12,
+    "max_dev_mm": 9.3318
+   },
+   "n_candidates": 112,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4B_R1-1",
+    "E2W-300922_SC4B_R1-2",
+    "E2W-300922_SC4B_R1-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4B_R2": {
+   "file": "THOR-Magni_300922_SC4B_R2.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4B_R2",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "B",
+   "run": 2,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 23766,
+   "N_BODIES": 5,
+   "N_MARKERS": 24,
+   "n_columns": 160,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_9",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_3": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_9": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 23766,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    23766
+   ],
+   "first_last_time_s": [
+    0.01,
+    237.66
+   ],
+   "duration_s": 237.65,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 23765
+   },
+   "time_step_values_s": {
+    "0.010000": 23765
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.991963,
+     "centroid_finite_frames": 23575,
+     "centroid_z_median_m": 0.6175,
+     "n_gaps": 13,
+     "gap_length_s_p50_p90_max": [
+      0.02,
+      0.66,
+      0.8
+     ],
+     "n_contiguous_runs_ge_801_frames": 2,
+     "longest_contiguous_run_s": 142.05,
+     "all_markers_visible_frames": 18925,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      5.5936,
+      7.0114
+     ],
+     "clean_frame_max_marker_radius_m": 0.647,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.896912,
+     "centroid_finite_frames": 21316,
+     "centroid_z_median_m": 1.6903,
+     "n_gaps": 13,
+     "gap_length_s_p50_p90_max": [
+      0.12,
+      5.29,
+      10.35
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 86.83,
+     "all_markers_visible_frames": 20456,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      3.5379
+     ],
+     "clean_frame_max_marker_radius_m": 0.1074,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.968316,
+     "centroid_finite_frames": 23013,
+     "centroid_z_median_m": 1.844,
+     "n_gaps": 15,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      1.21,
+      4.33
+     ],
+     "n_contiguous_runs_ge_801_frames": 5,
+     "longest_contiguous_run_s": 62.69,
+     "all_markers_visible_frames": 22055,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      4.1013
+     ],
+     "clean_frame_max_marker_radius_m": 0.0971,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_9": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.86304,
+     "centroid_finite_frames": 20511,
+     "centroid_z_median_m": 1.879,
+     "n_gaps": 28,
+     "gap_length_s_p50_p90_max": [
+      0.06,
+      4.22,
+      9.29
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 42.97,
+     "all_markers_visible_frames": 19094,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      13.4884,
+      18.4169
+     ],
+     "clean_frame_max_marker_radius_m": 0.1308,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.889211,
+     "centroid_finite_frames": 21133,
+     "centroid_z_median_m": 1.8549,
+     "n_gaps": 22,
+     "gap_length_s_p50_p90_max": [
+      0.42,
+      2.41,
+      6.62
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 51.32,
+     "all_markers_visible_frames": 20398,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      14.8592
+     ],
+     "clean_frame_max_marker_radius_m": 0.1591,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 18925,
+    "frames_dev_gt_1mm": 208,
+    "frames_dev_gt_5mm": 204,
+    "max_dev_mm": 7.0114
+   },
+   "n_candidates": 126,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4B_R2-1",
+    "E2W-300922_SC4B_R2-2",
+    "E2W-300922_SC4B_R2-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4B_R3": {
+   "file": "THOR-Magni_300922_SC4B_R3.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4B_R3",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "B",
+   "run": 3,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24614,
+   "N_BODIES": 6,
+   "N_MARKERS": 28,
+   "n_columns": 184,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Group 2",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Group 2",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_6",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_1",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 3,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_1",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_1",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_1": "Visitors-Alone HRI",
+    "Helmet_3": "Visitors-Group 2",
+    "Helmet_6": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Group 2"
+   },
+   "rows": 24614,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24614
+   ],
+   "first_last_time_s": [
+    0.01,
+    246.14
+   ],
+   "duration_s": 246.13,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24613
+   },
+   "time_step_values_s": {
+    "0.010000": 24613
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.662915,
+     "centroid_finite_frames": 16317,
+     "centroid_z_median_m": 0.622,
+     "n_gaps": 3,
+     "gap_length_s_p50_p90_max": [
+      6.66,
+      62.35,
+      76.27
+     ],
+     "n_contiguous_runs_ge_801_frames": 3,
+     "longest_contiguous_run_s": 78.47,
+     "all_markers_visible_frames": 12113,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      5.3083,
+      10.7008
+     ],
+     "clean_frame_max_marker_radius_m": 0.6458,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_1": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 3,
+     "centroid_xy_finite_fraction": 0.679938,
+     "centroid_finite_frames": 16736,
+     "centroid_z_median_m": 1.7148,
+     "n_gaps": 30,
+     "gap_length_s_p50_p90_max": [
+      0.41,
+      4.99,
+      23.2
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 29.82,
+     "all_markers_visible_frames": 16736,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      0.0006
+     ],
+     "clean_frame_max_marker_radius_m": 0.1911,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.911311,
+     "centroid_finite_frames": 22431,
+     "centroid_z_median_m": 1.7417,
+     "n_gaps": 18,
+     "gap_length_s_p50_p90_max": [
+      0.36,
+      3.69,
+      5.91
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 53.0,
+     "all_markers_visible_frames": 20935,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      16.2402
+     ],
+     "clean_frame_max_marker_radius_m": 0.1305,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_6": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.800804,
+     "centroid_finite_frames": 19711,
+     "centroid_z_median_m": 1.9012,
+     "n_gaps": 31,
+     "gap_length_s_p50_p90_max": [
+      0.25,
+      3.57,
+      13.48
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 62.79,
+     "all_markers_visible_frames": 18166,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      9.3364,
+      24.7804
+     ],
+     "clean_frame_max_marker_radius_m": 0.1679,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.905501,
+     "centroid_finite_frames": 22288,
+     "centroid_z_median_m": 1.7647,
+     "n_gaps": 30,
+     "gap_length_s_p50_p90_max": [
+      0.08,
+      2.61,
+      6.44
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 33.39,
+     "all_markers_visible_frames": 19591,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      10.4471
+     ],
+     "clean_frame_max_marker_radius_m": 0.1106,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.941862,
+     "centroid_finite_frames": 23183,
+     "centroid_z_median_m": 1.8351,
+     "n_gaps": 31,
+     "gap_length_s_p50_p90_max": [
+      0.1,
+      1.52,
+      4.37
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 44.07,
+     "all_markers_visible_frames": 22463,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      4.6424,
+      17.0222
+     ],
+     "clean_frame_max_marker_radius_m": 0.1698,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 12113,
+    "frames_dev_gt_1mm": 151,
+    "frames_dev_gt_5mm": 146,
+    "max_dev_mm": 10.7008
+   },
+   "n_candidates": 80,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4B_R3-1",
+    "E2W-300922_SC4B_R3-2",
+    "E2W-300922_SC4B_R3-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC4B_R4": {
+   "file": "THOR-Magni_300922_SC4B_R4.csv",
+   "scenario": "Scenario_4",
+   "FILE_ID": "300922_SC4B_R4",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "B",
+   "run": 4,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24081,
+   "N_BODIES": 6,
+   "N_MARKERS": 28,
+   "n_columns": 184,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Group 2",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Group 2",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_6",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_1",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 3,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_1",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": true,
+   "human_bodies": [
+    "Helmet_1",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_1": "Visitors-Alone HRI",
+    "Helmet_3": "Visitors-Group 2",
+    "Helmet_6": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Group 2"
+   },
+   "rows": 24081,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24081
+   ],
+   "first_last_time_s": [
+    0.01,
+    240.81
+   ],
+   "duration_s": 240.8,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24080
+   },
+   "time_step_values_s": {
+    "0.010000": 24080
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.676965,
+     "centroid_finite_frames": 16302,
+     "centroid_z_median_m": 0.6129,
+     "n_gaps": 60,
+     "gap_length_s_p50_p90_max": [
+      0.03,
+      0.52,
+      35.27
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 39.54,
+     "all_markers_visible_frames": 5447,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      2.6932,
+      7.0711
+     ],
+     "clean_frame_max_marker_radius_m": 0.6532,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_1": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 3,
+     "centroid_xy_finite_fraction": 0.659441,
+     "centroid_finite_frames": 15880,
+     "centroid_z_median_m": 1.7035,
+     "n_gaps": 27,
+     "gap_length_s_p50_p90_max": [
+      2.57,
+      7.25,
+      13.14
+     ],
+     "n_contiguous_runs_ge_801_frames": 8,
+     "longest_contiguous_run_s": 23.16,
+     "all_markers_visible_frames": 15880,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      0.0006
+     ],
+     "clean_frame_max_marker_radius_m": 0.1899,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.977908,
+     "centroid_finite_frames": 23549,
+     "centroid_z_median_m": 1.7406,
+     "n_gaps": 18,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      0.94,
+      2.21
+     ],
+     "n_contiguous_runs_ge_801_frames": 5,
+     "longest_contiguous_run_s": 91.25,
+     "all_markers_visible_frames": 23092,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      24.8635
+     ],
+     "clean_frame_max_marker_radius_m": 0.2092,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_6": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.875296,
+     "centroid_finite_frames": 21078,
+     "centroid_z_median_m": 1.8966,
+     "n_gaps": 26,
+     "gap_length_s_p50_p90_max": [
+      0.1,
+      2.1,
+      14.49
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 68.25,
+     "all_markers_visible_frames": 19528,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      8.4377,
+      20.6602
+     ],
+     "clean_frame_max_marker_radius_m": 0.1527,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.938042,
+     "centroid_finite_frames": 22589,
+     "centroid_z_median_m": 1.7663,
+     "n_gaps": 21,
+     "gap_length_s_p50_p90_max": [
+      0.03,
+      1.19,
+      7.25
+     ],
+     "n_contiguous_runs_ge_801_frames": 8,
+     "longest_contiguous_run_s": 91.11,
+     "all_markers_visible_frames": 20285,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      13.5619,
+      26.7656
+     ],
+     "clean_frame_max_marker_radius_m": 0.1477,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.902869,
+     "centroid_finite_frames": 21742,
+     "centroid_z_median_m": 1.8325,
+     "n_gaps": 27,
+     "gap_length_s_p50_p90_max": [
+      0.12,
+      2.54,
+      7.03
+     ],
+     "n_contiguous_runs_ge_801_frames": 11,
+     "longest_contiguous_run_s": 32.69,
+     "all_markers_visible_frames": 21318,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      14.7683
+     ],
+     "clean_frame_max_marker_radius_m": 0.1568,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 5447,
+    "frames_dev_gt_1mm": 113,
+    "frames_dev_gt_5mm": 26,
+    "max_dev_mm": 7.0711
+   },
+   "n_candidates": 74,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC4B_R4-1",
+    "E2W-300922_SC4B_R4-2",
+    "E2W-300922_SC4B_R4-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC5_R1": {
+   "file": "THOR-Magni_300922_SC5_R1.csv",
+   "scenario": "Scenario_5",
+   "FILE_ID": "300922_SC5_R1",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "S5",
+   "run": 1,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 33927,
+   "N_BODIES": 5,
+   "N_MARKERS": 24,
+   "n_columns": 160,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_9",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": null,
+   "human_bodies": [
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_3": "Visitors-Alone",
+    "Helmet_8": "Visitors-Alone",
+    "Helmet_9": "Visitors-Alone",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 33927,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    33927
+   ],
+   "first_last_time_s": [
+    0.01,
+    339.27
+   ],
+   "duration_s": 339.26,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 33926
+   },
+   "time_step_values_s": {
+    "0.010000": 33926
+   },
+   "time_step_max_abs_dev_from_0.01_s": 4.7748263676261615e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 5.684341886080802e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.850768,
+     "centroid_finite_frames": 28864,
+     "centroid_z_median_m": 0.6154,
+     "n_gaps": 408,
+     "gap_length_s_p50_p90_max": [
+      0.01,
+      0.03,
+      42.99
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 92.13,
+     "all_markers_visible_frames": 22470,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      14.8453,
+      22.2137
+     ],
+     "clean_frame_max_marker_radius_m": 0.6626,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.855189,
+     "centroid_finite_frames": 29014,
+     "centroid_z_median_m": 1.6889,
+     "n_gaps": 10,
+     "gap_length_s_p50_p90_max": [
+      0.83,
+      9.39,
+      31.08
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 84.52,
+     "all_markers_visible_frames": 28581,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      17.7051
+     ],
+     "clean_frame_max_marker_radius_m": 0.125,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.899195,
+     "centroid_finite_frames": 30507,
+     "centroid_z_median_m": 1.8565,
+     "n_gaps": 34,
+     "gap_length_s_p50_p90_max": [
+      0.09,
+      2.75,
+      7.68
+     ],
+     "n_contiguous_runs_ge_801_frames": 14,
+     "longest_contiguous_run_s": 79.46,
+     "all_markers_visible_frames": 27385,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      10.4644
+     ],
+     "clean_frame_max_marker_radius_m": 0.1136,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_9": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.714917,
+     "centroid_finite_frames": 24255,
+     "centroid_z_median_m": 1.8862,
+     "n_gaps": 33,
+     "gap_length_s_p50_p90_max": [
+      0.16,
+      6.21,
+      42.58
+     ],
+     "n_contiguous_runs_ge_801_frames": 16,
+     "longest_contiguous_run_s": 16.66,
+     "all_markers_visible_frames": 21794,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      13.0611
+     ],
+     "clean_frame_max_marker_radius_m": 0.1084,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.849795,
+     "centroid_finite_frames": 28831,
+     "centroid_z_median_m": 1.8544,
+     "n_gaps": 32,
+     "gap_length_s_p50_p90_max": [
+      0.27,
+      2.44,
+      25.63
+     ],
+     "n_contiguous_runs_ge_801_frames": 8,
+     "longest_contiguous_run_s": 83.49,
+     "all_markers_visible_frames": 27750,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      2.7419
+     ],
+     "clean_frame_max_marker_radius_m": 0.1066,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 22470,
+    "frames_dev_gt_1mm": 4707,
+    "frames_dev_gt_5mm": 4668,
+    "max_dev_mm": 22.2137
+   },
+   "n_candidates": 99,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC5_R1-1",
+    "E2W-300922_SC5_R1-2",
+    "E2W-300922_SC5_R1-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC5_R2": {
+   "file": "THOR-Magni_300922_SC5_R2.csv",
+   "scenario": "Scenario_5",
+   "FILE_ID": "300922_SC5_R2",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "S5",
+   "run": 2,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 23642,
+   "N_BODIES": 5,
+   "N_MARKERS": 24,
+   "n_columns": 160,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_9",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": null,
+   "human_bodies": [
+    "Helmet_3",
+    "Helmet_8",
+    "Helmet_9",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_3": "Visitors-Alone",
+    "Helmet_8": "Visitors-Alone",
+    "Helmet_9": "Visitors-Alone HRI",
+    "Helmet_10": "Visitors-Alone"
+   },
+   "rows": 23642,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    23642
+   ],
+   "first_last_time_s": [
+    0.01,
+    236.42
+   ],
+   "duration_s": 236.41,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 23641
+   },
+   "time_step_values_s": {
+    "0.010000": 23641
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.841469,
+     "centroid_finite_frames": 19894,
+     "centroid_z_median_m": 0.6179,
+     "n_gaps": 12,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      2.75,
+      31.98
+     ],
+     "n_contiguous_runs_ge_801_frames": 4,
+     "longest_contiguous_run_s": 85.69,
+     "all_markers_visible_frames": 11983,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      7.2834,
+      19.7678
+     ],
+     "clean_frame_max_marker_radius_m": 0.6467,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.945648,
+     "centroid_finite_frames": 22357,
+     "centroid_z_median_m": 1.682,
+     "n_gaps": 20,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      2.3,
+      4.11
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 52.26,
+     "all_markers_visible_frames": 21780,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      12.1562
+     ],
+     "clean_frame_max_marker_radius_m": 0.1159,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.922342,
+     "centroid_finite_frames": 21806,
+     "centroid_z_median_m": 1.8638,
+     "n_gaps": 29,
+     "gap_length_s_p50_p90_max": [
+      0.09,
+      1.8,
+      5.23
+     ],
+     "n_contiguous_runs_ge_801_frames": 8,
+     "longest_contiguous_run_s": 51.16,
+     "all_markers_visible_frames": 19834,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      9.9518,
+      28.3481
+     ],
+     "clean_frame_max_marker_radius_m": 0.1498,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_9": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.922934,
+     "centroid_finite_frames": 21820,
+     "centroid_z_median_m": 1.8775,
+     "n_gaps": 31,
+     "gap_length_s_p50_p90_max": [
+      0.02,
+      2.06,
+      6.62
+     ],
+     "n_contiguous_runs_ge_801_frames": 4,
+     "longest_contiguous_run_s": 97.69,
+     "all_markers_visible_frames": 21006,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      14.6616
+     ],
+     "clean_frame_max_marker_radius_m": 0.1066,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.868539,
+     "centroid_finite_frames": 20534,
+     "centroid_z_median_m": 1.8394,
+     "n_gaps": 18,
+     "gap_length_s_p50_p90_max": [
+      0.58,
+      6.04,
+      7.04
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 33.74,
+     "all_markers_visible_frames": 19756,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      17.1268
+     ],
+     "clean_frame_max_marker_radius_m": 0.1073,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 11983,
+    "frames_dev_gt_1mm": 352,
+    "frames_dev_gt_5mm": 348,
+    "max_dev_mm": 19.7678
+   },
+   "n_candidates": 83,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC5_R2-1",
+    "E2W-300922_SC5_R2-2",
+    "E2W-300922_SC5_R2-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC5_R3": {
+   "file": "THOR-Magni_300922_SC5_R3.csv",
+   "scenario": "Scenario_5",
+   "FILE_ID": "300922_SC5_R3",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "S5",
+   "run": 3,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24581,
+   "N_BODIES": 6,
+   "N_MARKERS": 28,
+   "n_columns": 184,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Group 2",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_6",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_1",
+     "role": "Visitors-Group 2",
+     "n_markers": 3,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_1",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": null,
+   "human_bodies": [
+    "Helmet_1",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_1": "Visitors-Group 2",
+    "Helmet_3": "Visitors-Alone",
+    "Helmet_6": "Visitors-Alone HRI",
+    "Helmet_8": "Visitors-Group 2",
+    "Helmet_10": "Visitors-Alone"
+   },
+   "rows": 24581,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24581
+   ],
+   "first_last_time_s": [
+    0.01,
+    245.81
+   ],
+   "duration_s": 245.8,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24580
+   },
+   "time_step_values_s": {
+    "0.010000": 24580
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 0.785647,
+     "centroid_finite_frames": 19312,
+     "centroid_z_median_m": 0.6192,
+     "n_gaps": 21,
+     "gap_length_s_p50_p90_max": [
+      0.07,
+      1.91,
+      33.92
+     ],
+     "n_contiguous_runs_ge_801_frames": 3,
+     "longest_contiguous_run_s": 98.48,
+     "all_markers_visible_frames": 11883,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      10.6467,
+      11.2861
+     ],
+     "clean_frame_max_marker_radius_m": 0.6451,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_1": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 3,
+     "centroid_xy_finite_fraction": 0.69151,
+     "centroid_finite_frames": 16998,
+     "centroid_z_median_m": 1.7031,
+     "n_gaps": 30,
+     "gap_length_s_p50_p90_max": [
+      1.91,
+      5.5,
+      9.63
+     ],
+     "n_contiguous_runs_ge_801_frames": 7,
+     "longest_contiguous_run_s": 29.13,
+     "all_markers_visible_frames": 16998,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      0.0006
+     ],
+     "clean_frame_max_marker_radius_m": 0.1898,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.88784,
+     "centroid_finite_frames": 21824,
+     "centroid_z_median_m": 1.7354,
+     "n_gaps": 30,
+     "gap_length_s_p50_p90_max": [
+      0.14,
+      3.33,
+      5.11
+     ],
+     "n_contiguous_runs_ge_801_frames": 15,
+     "longest_contiguous_run_s": 23.04,
+     "all_markers_visible_frames": 20286,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      16.0842
+     ],
+     "clean_frame_max_marker_radius_m": 0.13,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_6": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.708311,
+     "centroid_finite_frames": 17411,
+     "centroid_z_median_m": 1.9051,
+     "n_gaps": 31,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      3.46,
+      39.31
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 42.33,
+     "all_markers_visible_frames": 15900,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      20.2519,
+      24.916
+     ],
+     "clean_frame_max_marker_radius_m": 0.1719,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Group 2",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.912534,
+     "centroid_finite_frames": 22431,
+     "centroid_z_median_m": 1.7706,
+     "n_gaps": 16,
+     "gap_length_s_p50_p90_max": [
+      0.23,
+      4.49,
+      7.41
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 49.67,
+     "all_markers_visible_frames": 19968,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      2.2189,
+      13.6856
+     ],
+     "clean_frame_max_marker_radius_m": 0.1065,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.963427,
+     "centroid_finite_frames": 23682,
+     "centroid_z_median_m": 1.8283,
+     "n_gaps": 24,
+     "gap_length_s_p50_p90_max": [
+      0.05,
+      1.23,
+      3.15
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 48.23,
+     "all_markers_visible_frames": 23136,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      9.1627
+     ],
+     "clean_frame_max_marker_radius_m": 0.1115,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 11883,
+    "frames_dev_gt_1mm": 374,
+    "frames_dev_gt_5mm": 272,
+    "max_dev_mm": 11.2861
+   },
+   "n_candidates": 80,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC5_R3-1",
+    "E2W-300922_SC5_R3-2",
+    "E2W-300922_SC5_R3-3"
+   ],
+   "cap4_would_add": 1
+  },
+  "300922_SC5_R4": {
+   "file": "THOR-Magni_300922_SC5_R4.csv",
+   "scenario": "Scenario_5",
+   "FILE_ID": "300922_SC5_R4",
+   "file_id_matches_filename": true,
+   "day": "300922",
+   "condition": "S5",
+   "run": 4,
+   "header_units": {
+    "Time": "s",
+    "QTM_MARKER": "mm",
+    "QTM_CENTROID": "mm",
+    "EYETRACKER_2D_POINTS": "px",
+    "EYETRACKER_3D_POINTS": "mm",
+    "GYROSCOPE": "deg/s",
+    "ACCELEROMETER": "m/s\u00b2"
+   },
+   "N_FRAMES_QTM": 24239,
+   "N_BODIES": 6,
+   "N_MARKERS": 28,
+   "n_columns": 184,
+   "bodies": [
+    {
+     "name": "DARKO_Robot",
+     "role": "Differential-Autonomous HRI Multimodal",
+     "n_markers": 7,
+     "kind": "robot"
+    },
+    {
+     "name": "Helmet_8",
+     "role": "Visitors-Alone",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_3",
+     "role": "Visitors-Alone",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_10",
+     "role": "Visitors-Alone HRI",
+     "n_markers": 4,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_6",
+     "role": "Visitors-Alone",
+     "n_markers": 5,
+     "kind": "human"
+    },
+    {
+     "name": "Helmet_1",
+     "role": "Visitors-Alone",
+     "n_markers": 3,
+     "kind": "human"
+    }
+   ],
+   "bodies_with_markers": [
+    "DARKO_Robot",
+    "Helmet_1",
+    "Helmet_10",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8"
+   ],
+   "separate_armod_or_nao_body": false,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "robot_role_consistent_with_filename_condition": null,
+   "human_bodies": [
+    "Helmet_1",
+    "Helmet_3",
+    "Helmet_6",
+    "Helmet_8",
+    "Helmet_10"
+   ],
+   "human_roles": {
+    "Helmet_1": "Visitors-Alone",
+    "Helmet_3": "Visitors-Alone",
+    "Helmet_6": "Visitors-Alone",
+    "Helmet_8": "Visitors-Alone",
+    "Helmet_10": "Visitors-Alone HRI"
+   },
+   "rows": 24239,
+   "rows_equal_N_FRAMES_QTM": true,
+   "first_last_frame": [
+    1,
+    24239
+   ],
+   "first_last_time_s": [
+    0.01,
+    242.39
+   ],
+   "duration_s": 242.38,
+   "duplicate_frames": 0,
+   "frame_steps": {
+    "1": 24238
+   },
+   "time_step_values_s": {
+    "0.010000": 24238
+   },
+   "time_step_max_abs_dev_from_0.01_s": 1.9326554245857608e-14,
+   "time_equals_frame_times_0.01_max_abs_dev_s": 2.842170943040401e-14,
+   "regular_100hz_grid": true,
+   "duplicate_frame_rows": [],
+   "grid_100hz_except_documented_duplicates": true,
+   "body_stats": {
+    "DARKO_Robot": {
+     "role": "Differential-Autonomous HRI Multimodal",
+     "kind": "robot",
+     "n_markers": 7,
+     "centroid_xy_finite_fraction": 1.0,
+     "centroid_finite_frames": 24239,
+     "centroid_z_median_m": 0.617,
+     "n_gaps": 0,
+     "gap_length_s_p50_p90_max": [
+      0,
+      0,
+      0
+     ],
+     "n_contiguous_runs_ge_801_frames": 1,
+     "longest_contiguous_run_s": 242.39,
+     "all_markers_visible_frames": 18456,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0001,
+      0.0004,
+      5.6399
+     ],
+     "clean_frame_max_marker_radius_m": 0.6426,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_1": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 3,
+     "centroid_xy_finite_fraction": 0.630678,
+     "centroid_finite_frames": 15287,
+     "centroid_z_median_m": 1.7004,
+     "n_gaps": 22,
+     "gap_length_s_p50_p90_max": [
+      3.48,
+      7.06,
+      12.72
+     ],
+     "n_contiguous_runs_ge_801_frames": 9,
+     "longest_contiguous_run_s": 20.92,
+     "all_markers_visible_frames": 15287,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0005,
+      0.0006
+     ],
+     "clean_frame_max_marker_radius_m": 0.1893,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_3": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.880729,
+     "centroid_finite_frames": 21348,
+     "centroid_z_median_m": 1.7383,
+     "n_gaps": 22,
+     "gap_length_s_p50_p90_max": [
+      0.15,
+      4.21,
+      6.53
+     ],
+     "n_contiguous_runs_ge_801_frames": 13,
+     "longest_contiguous_run_s": 30.31,
+     "all_markers_visible_frames": 19891,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      17.2961
+     ],
+     "clean_frame_max_marker_radius_m": 0.1283,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_6": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.890383,
+     "centroid_finite_frames": 21582,
+     "centroid_z_median_m": 1.8918,
+     "n_gaps": 35,
+     "gap_length_s_p50_p90_max": [
+      0.05,
+      3.19,
+      4.51
+     ],
+     "n_contiguous_runs_ge_801_frames": 10,
+     "longest_contiguous_run_s": 34.18,
+     "all_markers_visible_frames": 17335,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      0.0004,
+      22.1519
+     ],
+     "clean_frame_max_marker_radius_m": 0.1529,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_8": {
+     "role": "Visitors-Alone",
+     "kind": "human",
+     "n_markers": 5,
+     "centroid_xy_finite_fraction": 0.883989,
+     "centroid_finite_frames": 21427,
+     "centroid_z_median_m": 1.7642,
+     "n_gaps": 27,
+     "gap_length_s_p50_p90_max": [
+      0.04,
+      5.16,
+      6.23
+     ],
+     "n_contiguous_runs_ge_801_frames": 13,
+     "longest_contiguous_run_s": 30.94,
+     "all_markers_visible_frames": 18301,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      10.5739,
+      25.1094
+     ],
+     "clean_frame_max_marker_radius_m": 0.149,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    },
+    "Helmet_10": {
+     "role": "Visitors-Alone HRI",
+     "kind": "human",
+     "n_markers": 4,
+     "centroid_xy_finite_fraction": 0.803333,
+     "centroid_finite_frames": 19472,
+     "centroid_z_median_m": 1.8326,
+     "n_gaps": 29,
+     "gap_length_s_p50_p90_max": [
+      0.03,
+      2.04,
+      27.01
+     ],
+     "n_contiguous_runs_ge_801_frames": 6,
+     "longest_contiguous_run_s": 48.21,
+     "all_markers_visible_frames": 18766,
+     "centroid_minus_marker_mean_xy_mm_median_p99_max": [
+      0.0002,
+      11.401,
+      27.3615
+     ],
+     "clean_frame_max_marker_radius_m": 0.1528,
+     "frames_marker_gt_1m_from_centroid": 0,
+     "intersample_3d_rate_gt_5mps_events_whole_recording": 0
+    }
+   },
+   "loader_problems": [],
+   "robot_centroid_vs_marker_mean": {
+    "all_markers_visible_frames": 18456,
+    "frames_dev_gt_1mm": 165,
+    "frames_dev_gt_5mm": 102,
+    "max_dev_mm": 5.6399
+   },
+   "n_candidates": 110,
+   "n_selected": 3,
+   "selected_window_ids": [
+    "E2W-300922_SC5_R4-1",
+    "E2W-300922_SC5_R4-2",
+    "E2W-300922_SC5_R4-3"
+   ],
+   "cap4_would_add": 1
+  }
+ },
+ "counts": {
+  "recordings_scanned": 12,
+  "candidates_total": 1109,
+  "candidates_per_recording": {
+   "300922_SC4A_R1": 77,
+   "300922_SC4A_R2": 108,
+   "300922_SC4A_R3": 77,
+   "300922_SC4A_R4": 83,
+   "300922_SC4B_R1": 112,
+   "300922_SC4B_R2": 126,
+   "300922_SC4B_R3": 80,
+   "300922_SC4B_R4": 74,
+   "300922_SC5_R1": 99,
+   "300922_SC5_R2": 83,
+   "300922_SC5_R3": 80,
+   "300922_SC5_R4": 110
+  },
+  "selected_windows_total": 36,
+  "selected_windows_per_recording": {
+   "300922_SC4A_R1": 3,
+   "300922_SC4A_R2": 3,
+   "300922_SC4A_R3": 3,
+   "300922_SC4A_R4": 3,
+   "300922_SC4B_R1": 3,
+   "300922_SC4B_R2": 3,
+   "300922_SC4B_R3": 3,
+   "300922_SC4B_R4": 3,
+   "300922_SC5_R1": 3,
+   "300922_SC5_R2": 3,
+   "300922_SC5_R3": 3,
+   "300922_SC5_R4": 3
+  },
+  "selected_windows_by_scenario": {
+   "Scenario_4": 24,
+   "Scenario_5": 12
+  },
+  "selected_windows_by_condition": {
+   "A": 12,
+   "B": 12,
+   "S5": 12
+  },
+  "recordings_with_windows_by_condition": {
+   "A": 4,
+   "B": 4,
+   "S5": 4
+  },
+  "selected_windows_by_focal_role": {
+   "Visitors-Alone": 4,
+   "Visitors-Alone HRI": 32
+  },
+  "recordings_with_selected_windows": 12,
+  "distinct_days_with_selected_windows": 1,
+  "primary_exclusion_reasons": {
+   "S2_recording_cap_3_reached": 524,
+   "Q2_human_incomplete": 290,
+   "Q2_robot_incomplete": 136,
+   "S1_overlaps_selected_window": 106,
+   "selected": 36,
+   "Q0_context_lt_4s": 17
+  },
+  "all_flag_counts": {
+   "Q0_context_lt_4s": 17,
+   "S1_overlaps_selected_window": 106,
+   "Q2_human_incomplete": 368,
+   "S2_recording_cap_3_reached": 555,
+   "Q2_robot_incomplete": 136
+  },
+  "selected_windows_with_2s_derivative_guard": 22,
+  "additional_windows_under_scenario3_gate_cap_4": 12,
+  "robot_centroid_xy_coverage_by_recording": {
+   "300922_SC4A_R1": 0.922552,
+   "300922_SC4A_R2": 0.962687,
+   "300922_SC4A_R3": 0.768721,
+   "300922_SC4A_R4": 0.82732,
+   "300922_SC4B_R1": 0.957113,
+   "300922_SC4B_R2": 0.991963,
+   "300922_SC4B_R3": 0.662915,
+   "300922_SC4B_R4": 0.676965,
+   "300922_SC5_R1": 0.850768,
+   "300922_SC5_R2": 0.841469,
+   "300922_SC5_R3": 0.785647,
+   "300922_SC5_R4": 1.0
+  },
+  "human_centroid_xy_coverage_min_median_max": [
+   0.5673,
+   0.8904,
+   0.9779
+  ]
+ },
+ "selected_windows": [
+  {
+   "window_id": "E2W-300922_SC4A_R1-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R1",
+   "day": "300922",
+   "condition": "A",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 620,
+   "t_min_s": 6.2,
+   "centre_distance_at_min_m": 1.2032,
+   "window_start_s": 2.2,
+   "window_end_s": 10.2,
+   "window_frames": [
+    220,
+    1020
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R1-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R1",
+   "day": "300922",
+   "condition": "A",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 1698,
+   "t_min_s": 16.98,
+   "centre_distance_at_min_m": 1.5209,
+   "window_start_s": 12.98,
+   "window_end_s": 20.98,
+   "window_frames": [
+    1298,
+    2098
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R1-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R1",
+   "day": "300922",
+   "condition": "A",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_9",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2706,
+   "t_min_s": 27.06,
+   "centre_distance_at_min_m": 2.0978,
+   "window_start_s": 23.06,
+   "window_end_s": 31.06,
+   "window_frames": [
+    2306,
+    3106
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R2-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R2",
+   "day": "300922",
+   "condition": "A",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 549,
+   "t_min_s": 5.49,
+   "centre_distance_at_min_m": 1.5795,
+   "window_start_s": 1.49,
+   "window_end_s": 9.49,
+   "window_frames": [
+    149,
+    949
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R2-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R2",
+   "day": "300922",
+   "condition": "A",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_8",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 1838,
+   "t_min_s": 18.38,
+   "centre_distance_at_min_m": 2.0959,
+   "window_start_s": 14.38,
+   "window_end_s": 22.38,
+   "window_frames": [
+    1438,
+    2238
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R2-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R2",
+   "day": "300922",
+   "condition": "A",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2703,
+   "t_min_s": 27.03,
+   "centre_distance_at_min_m": 0.8227,
+   "window_start_s": 23.03,
+   "window_end_s": 31.03,
+   "window_frames": [
+    2303,
+    3103
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0003
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R3-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R3",
+   "day": "300922",
+   "condition": "A",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 893,
+   "t_min_s": 8.93,
+   "centre_distance_at_min_m": 1.2074,
+   "window_start_s": 4.93,
+   "window_end_s": 12.93,
+   "window_frames": [
+    493,
+    1293
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 772,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R3-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R3",
+   "day": "300922",
+   "condition": "A",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 1908,
+   "t_min_s": 19.08,
+   "centre_distance_at_min_m": 2.6453,
+   "window_start_s": 15.08,
+   "window_end_s": 23.08,
+   "window_frames": [
+    1508,
+    2308
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R3-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R3",
+   "day": "300922",
+   "condition": "A",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2749,
+   "t_min_s": 27.49,
+   "centre_distance_at_min_m": 2.1531,
+   "window_start_s": 23.49,
+   "window_end_s": 31.49,
+   "window_frames": [
+    2349,
+    3149
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 172,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R4-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R4",
+   "day": "300922",
+   "condition": "A",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 650,
+   "t_min_s": 6.5,
+   "centre_distance_at_min_m": 1.4368,
+   "window_start_s": 2.5,
+   "window_end_s": 10.5,
+   "window_frames": [
+    250,
+    1050
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 774,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R4-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R4",
+   "day": "300922",
+   "condition": "A",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 1589,
+   "t_min_s": 15.89,
+   "centre_distance_at_min_m": 1.4666,
+   "window_start_s": 11.89,
+   "window_end_s": 19.89,
+   "window_frames": [
+    1189,
+    1989
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4A_R4-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4A_R4",
+   "day": "300922",
+   "condition": "A",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Verbal*",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2585,
+   "t_min_s": 25.85,
+   "centre_distance_at_min_m": 1.37,
+   "window_start_s": 21.85,
+   "window_end_s": 29.85,
+   "window_frames": [
+    2185,
+    2985
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R1-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R1",
+   "day": "300922",
+   "condition": "B",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2177,
+   "t_min_s": 21.77,
+   "centre_distance_at_min_m": 2.5075,
+   "window_start_s": 17.77,
+   "window_end_s": 25.77,
+   "window_frames": [
+    1777,
+    2577
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 0,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": null
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R1-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R1",
+   "day": "300922",
+   "condition": "B",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_8",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 3239,
+   "t_min_s": 32.39,
+   "centre_distance_at_min_m": 1.1674,
+   "window_start_s": 28.39,
+   "window_end_s": 36.39,
+   "window_frames": [
+    2839,
+    3639
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 653,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 12,
+   "robot_centroid_vs_marker_mean_max_mm": 9.3318
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R1-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R1",
+   "day": "300922",
+   "condition": "B",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_9",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 4303,
+   "t_min_s": 43.03,
+   "centre_distance_at_min_m": 1.4276,
+   "window_start_s": 39.03,
+   "window_end_s": 47.03,
+   "window_frames": [
+    3903,
+    4703
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R2-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R2",
+   "day": "300922",
+   "condition": "B",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 959,
+   "t_min_s": 9.59,
+   "centre_distance_at_min_m": 1.6813,
+   "window_start_s": 5.59,
+   "window_end_s": 13.59,
+   "window_frames": [
+    559,
+    1359
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 769,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R2-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R2",
+   "day": "300922",
+   "condition": "B",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 1772,
+   "t_min_s": 17.72,
+   "centre_distance_at_min_m": 1.4897,
+   "window_start_s": 13.72,
+   "window_end_s": 21.72,
+   "window_frames": [
+    1372,
+    2172
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0005
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R2-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R2",
+   "day": "300922",
+   "condition": "B",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2627,
+   "t_min_s": 26.27,
+   "centre_distance_at_min_m": 1.259,
+   "window_start_s": 22.27,
+   "window_end_s": 30.27,
+   "window_frames": [
+    2227,
+    3027
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R3-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R3",
+   "day": "300922",
+   "condition": "B",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2118,
+   "t_min_s": 21.18,
+   "centre_distance_at_min_m": 1.3504,
+   "window_start_s": 17.18,
+   "window_end_s": 25.18,
+   "window_frames": [
+    1718,
+    2518
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 477,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 1,
+   "robot_centroid_vs_marker_mean_max_mm": 3.5905
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R3-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R3",
+   "day": "300922",
+   "condition": "B",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 3101,
+   "t_min_s": 31.01,
+   "centre_distance_at_min_m": 1.9165,
+   "window_start_s": 27.01,
+   "window_end_s": 35.01,
+   "window_frames": [
+    2701,
+    3501
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 728,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R3-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R3",
+   "day": "300922",
+   "condition": "B",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 4544,
+   "t_min_s": 45.44,
+   "centre_distance_at_min_m": 2.8933,
+   "window_start_s": 41.44,
+   "window_end_s": 49.44,
+   "window_frames": [
+    4144,
+    4944
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 787,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R4-1",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R4",
+   "day": "300922",
+   "condition": "B",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 4155,
+   "t_min_s": 41.55,
+   "centre_distance_at_min_m": 0.9022,
+   "window_start_s": 37.55,
+   "window_end_s": 45.55,
+   "window_frames": [
+    3755,
+    4555
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 385,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R4-2",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R4",
+   "day": "300922",
+   "condition": "B",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 8916,
+   "t_min_s": 89.16,
+   "centre_distance_at_min_m": 1.6075,
+   "window_start_s": 85.16,
+   "window_end_s": 93.16,
+   "window_frames": [
+    8516,
+    9316
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 258,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0003
+  },
+  {
+   "window_id": "E2W-300922_SC4B_R4-3",
+   "scenario": "Scenario_4",
+   "recording": "300922_SC4B_R4",
+   "day": "300922",
+   "condition": "B",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_1",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 9829,
+   "t_min_s": 98.29,
+   "centre_distance_at_min_m": 0.9927,
+   "window_start_s": 94.29,
+   "window_end_s": 102.29,
+   "window_frames": [
+    9429,
+    10229
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC5_R1-1",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R1",
+   "day": "300922",
+   "condition": "S5",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 3311,
+   "t_min_s": 33.11,
+   "centre_distance_at_min_m": 1.061,
+   "window_start_s": 29.11,
+   "window_end_s": 37.11,
+   "window_frames": [
+    2911,
+    3711
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 140,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC5_R1-2",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R1",
+   "day": "300922",
+   "condition": "S5",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 4252,
+   "t_min_s": 42.52,
+   "centre_distance_at_min_m": 1.4712,
+   "window_start_s": 38.52,
+   "window_end_s": 46.52,
+   "window_frames": [
+    3852,
+    4652
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0003
+  },
+  {
+   "window_id": "E2W-300922_SC5_R1-3",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R1",
+   "day": "300922",
+   "condition": "S5",
+   "run": 1,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 5179,
+   "t_min_s": 51.79,
+   "centre_distance_at_min_m": 1.088,
+   "window_start_s": 47.79,
+   "window_end_s": 55.79,
+   "window_frames": [
+    4779,
+    5579
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC5_R2-1",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R2",
+   "day": "300922",
+   "condition": "S5",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_8",
+   "focal_role": "Visitors-Alone",
+   "frame_min": 4684,
+   "t_min_s": 46.84,
+   "centre_distance_at_min_m": 2.6539,
+   "window_start_s": 42.84,
+   "window_end_s": 50.84,
+   "window_frames": [
+    4284,
+    5084
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0003
+  },
+  {
+   "window_id": "E2W-300922_SC5_R2-2",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R2",
+   "day": "300922",
+   "condition": "S5",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone",
+   "frame_min": 5646,
+   "t_min_s": 56.46,
+   "centre_distance_at_min_m": 2.409,
+   "window_start_s": 52.46,
+   "window_end_s": 60.46,
+   "window_frames": [
+    5246,
+    6046
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 801,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  },
+  {
+   "window_id": "E2W-300922_SC5_R2-3",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R2",
+   "day": "300922",
+   "condition": "S5",
+   "run": 2,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_9",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 6586,
+   "t_min_s": 65.86,
+   "centre_distance_at_min_m": 1.8803,
+   "window_start_s": 61.86,
+   "window_end_s": 69.86,
+   "window_frames": [
+    6186,
+    6986
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 609,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0003
+  },
+  {
+   "window_id": "E2W-300922_SC5_R3-1",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R3",
+   "day": "300922",
+   "condition": "S5",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 1171,
+   "t_min_s": 11.71,
+   "centre_distance_at_min_m": 0.9402,
+   "window_start_s": 7.71,
+   "window_end_s": 15.71,
+   "window_frames": [
+    771,
+    1571
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 0,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": null
+  },
+  {
+   "window_id": "E2W-300922_SC5_R3-2",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R3",
+   "day": "300922",
+   "condition": "S5",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2293,
+   "t_min_s": 22.93,
+   "centre_distance_at_min_m": 1.1622,
+   "window_start_s": 18.93,
+   "window_end_s": 26.93,
+   "window_frames": [
+    1893,
+    2693
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 0,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": null
+  },
+  {
+   "window_id": "E2W-300922_SC5_R3-3",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R3",
+   "day": "300922",
+   "condition": "S5",
+   "run": 3,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 3458,
+   "t_min_s": 34.58,
+   "centre_distance_at_min_m": 2.3739,
+   "window_start_s": 30.58,
+   "window_end_s": 38.58,
+   "window_frames": [
+    3058,
+    3858
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 0,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": null
+  },
+  {
+   "window_id": "E2W-300922_SC5_R4-1",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R4",
+   "day": "300922",
+   "condition": "S5",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_10",
+   "focal_role": "Visitors-Alone HRI",
+   "frame_min": 2070,
+   "t_min_s": 20.7,
+   "centre_distance_at_min_m": 1.0033,
+   "window_start_s": 16.7,
+   "window_end_s": 24.7,
+   "window_frames": [
+    1670,
+    2470
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 0,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": null
+  },
+  {
+   "window_id": "E2W-300922_SC5_R4-2",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R4",
+   "day": "300922",
+   "condition": "S5",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_3",
+   "focal_role": "Visitors-Alone",
+   "frame_min": 2917,
+   "t_min_s": 29.17,
+   "centre_distance_at_min_m": 1.8156,
+   "window_start_s": 25.17,
+   "window_end_s": 33.17,
+   "window_frames": [
+    2517,
+    3317
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": true,
+   "robot_all_markers_visible_samples": 0,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": null
+  },
+  {
+   "window_id": "E2W-300922_SC5_R4-3",
+   "scenario": "Scenario_5",
+   "recording": "300922_SC5_R4",
+   "day": "300922",
+   "condition": "S5",
+   "run": 4,
+   "robot_body": "DARKO_Robot",
+   "robot_role": "Differential-Autonomous HRI Multimodal",
+   "focal_human": "Helmet_6",
+   "focal_role": "Visitors-Alone",
+   "frame_min": 4152,
+   "t_min_s": 41.52,
+   "centre_distance_at_min_m": 1.8832,
+   "window_start_s": 37.52,
+   "window_end_s": 45.52,
+   "window_frames": [
+    3752,
+    4552
+   ],
+   "n_samples": 801,
+   "derivative_guard_2s_complete": false,
+   "robot_all_markers_visible_samples": 330,
+   "robot_centroid_vs_marker_mean_gt_1mm_samples": 0,
+   "robot_centroid_vs_marker_mean_max_mm": 0.0004
+  }
+ ],
+ "dependence": {
+  "selected_windows_by_day": {
+   "300922": [
+    "E2W-300922_SC4A_R1-1",
+    "E2W-300922_SC4A_R1-2",
+    "E2W-300922_SC4A_R1-3",
+    "E2W-300922_SC4A_R2-1",
+    "E2W-300922_SC4A_R2-2",
+    "E2W-300922_SC4A_R2-3",
+    "E2W-300922_SC4A_R3-1",
+    "E2W-300922_SC4A_R3-2",
+    "E2W-300922_SC4A_R3-3",
+    "E2W-300922_SC4A_R4-1",
+    "E2W-300922_SC4A_R4-2",
+    "E2W-300922_SC4A_R4-3",
+    "E2W-300922_SC4B_R1-1",
+    "E2W-300922_SC4B_R1-2",
+    "E2W-300922_SC4B_R1-3",
+    "E2W-300922_SC4B_R2-1",
+    "E2W-300922_SC4B_R2-2",
+    "E2W-300922_SC4B_R2-3",
+    "E2W-300922_SC4B_R3-1",
+    "E2W-300922_SC4B_R3-2",
+    "E2W-300922_SC4B_R3-3",
+    "E2W-300922_SC4B_R4-1",
+    "E2W-300922_SC4B_R4-2",
+    "E2W-300922_SC4B_R4-3",
+    "E2W-300922_SC5_R1-1",
+    "E2W-300922_SC5_R1-2",
+    "E2W-300922_SC5_R1-3",
+    "E2W-300922_SC5_R2-1",
+    "E2W-300922_SC5_R2-2",
+    "E2W-300922_SC5_R2-3",
+    "E2W-300922_SC5_R3-1",
+    "E2W-300922_SC5_R3-2",
+    "E2W-300922_SC5_R3-3",
+    "E2W-300922_SC5_R4-1",
+    "E2W-300922_SC5_R4-2",
+    "E2W-300922_SC5_R4-3"
+   ]
+  },
+  "selected_windows_by_helmet": {
+   "Helmet_10": [
+    "E2W-300922_SC4A_R1-1",
+    "E2W-300922_SC4A_R1-2",
+    "E2W-300922_SC4A_R2-3",
+    "E2W-300922_SC4A_R3-1",
+    "E2W-300922_SC4B_R1-1",
+    "E2W-300922_SC4B_R2-1",
+    "E2W-300922_SC4B_R2-2",
+    "E2W-300922_SC4B_R2-3",
+    "E2W-300922_SC5_R1-1",
+    "E2W-300922_SC5_R1-2",
+    "E2W-300922_SC5_R1-3",
+    "E2W-300922_SC5_R2-2",
+    "E2W-300922_SC5_R4-1"
+   ],
+   "Helmet_9": [
+    "E2W-300922_SC4A_R1-3",
+    "E2W-300922_SC4B_R1-3",
+    "E2W-300922_SC5_R2-3"
+   ],
+   "Helmet_3": [
+    "E2W-300922_SC4A_R2-1",
+    "E2W-300922_SC4A_R3-2",
+    "E2W-300922_SC4A_R3-3",
+    "E2W-300922_SC4A_R4-1",
+    "E2W-300922_SC4A_R4-2",
+    "E2W-300922_SC4A_R4-3",
+    "E2W-300922_SC5_R4-2"
+   ],
+   "Helmet_8": [
+    "E2W-300922_SC4A_R2-2",
+    "E2W-300922_SC4B_R1-2",
+    "E2W-300922_SC5_R2-1"
+   ],
+   "Helmet_6": [
+    "E2W-300922_SC4B_R3-1",
+    "E2W-300922_SC4B_R3-2",
+    "E2W-300922_SC4B_R3-3",
+    "E2W-300922_SC4B_R4-1",
+    "E2W-300922_SC4B_R4-2",
+    "E2W-300922_SC5_R3-1",
+    "E2W-300922_SC5_R3-2",
+    "E2W-300922_SC5_R3-3",
+    "E2W-300922_SC5_R4-3"
+   ],
+   "Helmet_1": [
+    "E2W-300922_SC4B_R4-3"
+   ]
+  },
+  "participant_ids_available": false,
+  "overlapping_selected_window_pairs": []
+ },
+ "robustness": {
+  "candidates_excluded_solely_by_Q1_Q3_or_Q4": 0,
+  "note": "If 0, the selected set depends only on Q0 (context), Q2 (completeness), overlap and the cap."
+ },
+ "gate_conditions": {
+  "1_archive_files_checksums_raw_loading": {
+   "pass": true,
+   "evidence": "size 1112387695 B and MD5 b24a07481db6530afb8ecc4d62f7ee15 match Zenodo; SHA-256 1abe31ab4f9b30c2378b936a56e94141a12d130db13094674c54540a3c96ccef; zip testzip OK; 8 Scenario 4 and 4 Scenario 5 CSVs extracted with CRC-32 verified and SHA-256 recorded; raw reader (Scenario 3 gate load_raw) loaded every file; no resampling, smoothing, interpolation, gap filling or de-duplication."
+  },
+  "2_ids_units_frame_timestamps_reference_points": {
+   "pass": true,
+   "evidence": "Robot = the single DARKO_Robot body with role 'Differential-Autonomous HRI Verbal*' (SC4A) or 'Differential-Autonomous HRI Multimodal' (SC4B, SC5); no separate ARMoD/NAO body or marker set in any header. Humans = Helmet_k bodies with Visitors-* roles. Units Time s, QTM_MARKER mm, QTM_CENTROID mm; z-up plausibility, Time = Frame x 0.01 s and centroid-vs-marker-mean checks as for Scenario 3.",
+   "sub_checks": {
+    "loader_ok": true,
+    "units_ok": true,
+    "z_up_ok": true,
+    "reference_point_ok": true,
+    "roles_cross_check_ok": true,
+    "grid_ok": true,
+    "no_separate_armod_body": true
+   },
+   "reference_point_failures": {},
+   "robot_centroid_z_median_m": {
+    "300922_SC4A_R1": 0.6145,
+    "300922_SC4A_R2": 0.6157,
+    "300922_SC4A_R3": 0.6208,
+    "300922_SC4A_R4": 0.6205,
+    "300922_SC4B_R1": 0.6145,
+    "300922_SC4B_R2": 0.6175,
+    "300922_SC4B_R3": 0.622,
+    "300922_SC4B_R4": 0.6129,
+    "300922_SC5_R1": 0.6154,
+    "300922_SC5_R2": 0.6179,
+    "300922_SC5_R3": 0.6192,
+    "300922_SC5_R4": 0.617
+   },
+   "robot_clean_frame_max_marker_radius_m": {
+    "300922_SC4A_R1": 0.648,
+    "300922_SC4A_R2": 0.655,
+    "300922_SC4A_R3": 0.6541,
+    "300922_SC4A_R4": 0.6426,
+    "300922_SC4B_R1": 0.6473,
+    "300922_SC4B_R2": 0.647,
+    "300922_SC4B_R3": 0.6458,
+    "300922_SC4B_R4": 0.6532,
+    "300922_SC5_R1": 0.6626,
+    "300922_SC5_R2": 0.6467,
+    "300922_SC5_R3": 0.6451,
+    "300922_SC5_R4": 0.6426
+   }
+  },
+  "3_twenty_windows_five_recordings_after_cap_3": {
+   "pass": true,
+   "evidence": "36 selected non-overlapping 8 s windows from 12 distinct recordings (max 3 per recording; overlaps among selected: 0); thresholds 20 windows and 5 recordings, Scenarios 4 and 5 together."
+  },
+  "4_within_window_quality": {
+   "pass": true,
+   "evidence": "Every selected window passed Q0-Q4 (Scenario 3 window_checks, unchanged)."
+  },
+  "5_decimation_support": {
+   "pass": true,
+   "evidence": "exact decimation supported for [2.5, 5, 10, 20, 25, 50, 100]; unsupported: []."
+  },
+  "6_footprint_transform": {
+   "applies_centre_distance_only": true,
+   "fails_gate": false,
+   "evidence": "The marker-to-base transform of DARKO_Robot is not documented, and the ARMoD (NAO) on top has no markers of its own; E2 is centre-distance only, as for Scenario 3."
+  },
+  "7_reporting_dependence": {
+   "pass": true,
+   "evidence": "Recording, scenario, condition, run, focal helmet ID and role are recorded per window. All 12 recordings are from one day (300922) and the same helmet IDs recur across recordings, so participants very likely repeat across windows; no participant IDs exist in the CSVs. Recording-level clustering is the only available unit (day-level clustering impossible) and is disclosed."
+  }
+ },
+ "recommendation": "admit",
+ "failing_conditions": [],
+ "scope_if_admitted": "centre-distance-only E2 (condition 6 applies); raw branch only; E4-R with an assumed 0.30 m radius"
+}

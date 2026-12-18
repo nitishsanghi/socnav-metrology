@@ -1,0 +1,145 @@
+{
+  "base_protocol": "experiments/core-v1.yaml",
+  "base_protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "checks_passed": true,
+  "clean_status_counts": {
+    "cnpp_length": {
+      "ok": 3000,
+      "unsupported": 500
+    },
+    "hunav_chc": {
+      "ok": 3500
+    },
+    "hunav_chc_dyaw": {
+      "ok": 3500
+    },
+    "hunav_length": {
+      "ok": 3500
+    },
+    "snb_acc": {
+      "ok": 3500
+    },
+    "snb_length": {
+      "ok": 3500
+    },
+    "srpb_chc": {
+      "ok": 3500
+    },
+    "srpb_chc_dyaw": {
+      "ok": 3500
+    },
+    "srpb_headsmooth": {
+      "ok": 3500
+    },
+    "srpb_headsmooth_dyaw": {
+      "ok": 3500
+    },
+    "srpb_length": {
+      "ok": 3500
+    },
+    "srpb_velsmooth": {
+      "ok": 3500
+    },
+    "srpb_velsmooth_dyaw": {
+      "ok": 3500
+    }
+  },
+  "command": "scripts/run_e1x.py --output results/core-v2/e1x --workers 24",
+  "config": "experiments/core-v2-e1x.yaml",
+  "counts": {
+    "nominal": 42000,
+    "unique": 35000
+  },
+  "environment": {
+    "PyYAML": "6.0.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "srpb_length",
+    "srpb_velsmooth",
+    "srpb_velsmooth_dyaw",
+    "srpb_headsmooth",
+    "srpb_headsmooth_dyaw",
+    "srpb_chc",
+    "srpb_chc_dyaw",
+    "cnpp_length",
+    "hunav_chc",
+    "hunav_chc_dyaw",
+    "hunav_length",
+    "snb_length",
+    "snb_acc"
+  ],
+  "failure_records": 5000,
+  "finished_at_utc": "2026-12-16T06:28:15Z",
+  "master_seed": 20260925,
+  "outputs_sha256": {
+    "checks.json": "0eb23ab454684f061474042ccefc620603db99205403b2cca177962d12a0bca3",
+    "clean_values_by_rate.csv": "d3f90a2cb8507b8817ad7ba5be0f45a3f4e19b96513e9e5b25be22c02f527761",
+    "evaluations.csv": "55b116eb692495db7e7ac6f184857d324f487a8e20a339998fc7f486729bf155",
+    "failure_accounting.csv": "66f2f5c410ee002be112403561c529f324e75618835c98ca1d24ecf9a2137d8a",
+    "failures.json": "d0e74933d336ab2f938a231eedc42ebaf56e93ecb6a62372fcf8c2364b975296",
+    "observation_error_summary.csv": "6d5d2070a65d870178a62b7791de524f0933d2a08848a3e98f18f1665558f490",
+    "rows.csv.gz": "dd7e35694bc4eaaf975ca0905c6cb9a23a6520f7899bcb968565278750269c71",
+    "sampling_reference_error_summary.csv": "54e013e5669ca46543e418df1093608fd9f399e85b7ab4206f5b894cc50269bd",
+    "traces-native.json.gz": "0fe37544b86e2043536c71c7833879c8cb8677e893e3d673f4a05d42b91755f0",
+    "traces.npz": "1106467c7c52cba8b15b52b5135aec5fea3fc4f97cc645da8ae6ea467629f1c3"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2-e1x",
+  "protocol_sha256": "518fd6f57eb411b60ed8ea69a6e9e576d292a61a5545b9f2ed05169a3bf97e26",
+  "rng": "numpy.Generator(PCG64(SeedSequence))",
+  "runtime_s": 28.34,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T06:27:35Z",
+  "status_counts": {
+    "cnpp_length": {
+      "ok": 30000,
+      "unsupported": 5000
+    },
+    "hunav_chc": {
+      "ok": 35000
+    },
+    "hunav_chc_dyaw": {
+      "ok": 35000
+    },
+    "hunav_length": {
+      "ok": 35000
+    },
+    "snb_acc": {
+      "ok": 35000
+    },
+    "snb_length": {
+      "ok": 35000
+    },
+    "srpb_chc": {
+      "ok": 35000
+    },
+    "srpb_chc_dyaw": {
+      "ok": 35000
+    },
+    "srpb_headsmooth": {
+      "ok": 35000
+    },
+    "srpb_headsmooth_dyaw": {
+      "ok": 35000
+    },
+    "srpb_length": {
+      "ok": 35000
+    },
+    "srpb_velsmooth": {
+      "ok": 35000
+    },
+    "srpb_velsmooth_dyaw": {
+      "ok": 35000
+    }
+  },
+  "task": "E1-X",
+  "traces_retained": 5300,
+  "trial_ids": [
+    0,
+    99
+  ],
+  "workers": 24
+}

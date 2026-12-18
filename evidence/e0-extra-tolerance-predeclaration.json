@@ -1,0 +1,203 @@
+{
+  "comparison_rule": "floats: math.isclose(actual, expected, rel_tol=rtol, abs_tol=atol); int/bool values, int-vs-float type of scalars, list lengths, array shapes and nonfinite positions exact; per-sample flags and counts exact (a flipped threshold decision is never absorbed)",
+  "draft_file_sha256_at_declaration": {
+    "dev/upstream_harness/extra-profile-drafts/hunav_avg_acceleration.yaml": "fcdc66cb4412f351bd929e4af9ab6de250c1ecedc88a88d24f1a7451299ea964",
+    "dev/upstream_harness/extra-profile-drafts/hunav_cumulative_heading_changes.yaml": "894ee5f877515ab5759b8d1ffd6753ec78dfb38a7d12998ad48aa45580f63a3d",
+    "dev/upstream_harness/extra-profile-drafts/hunav_intimate_space_intrusions.yaml": "b28690d0596e0b5e114cb44853f9d7b5f35d9972c2fd4693a204909d9a5bf346",
+    "dev/upstream_harness/extra-profile-drafts/hunav_person_on_robot_collision.yaml": "dac1fa1b5ab1f701258019d7eb21f601d0afe6f469feb44c82f6707d0ff5aba0",
+    "dev/upstream_harness/extra-profile-drafts/hunav_personal_space_intrusions.yaml": "a73f8ca5e551aae0ea6811e7be7b68dfb54f0c8177d57479cea1085268618d00",
+    "dev/upstream_harness/extra-profile-drafts/hunav_robot_on_person_collision.yaml": "04154ff712377157a2801983365d1bb08d39738cb7d98c74a16097e0bf8a5edb",
+    "dev/upstream_harness/extra-profile-drafts/hunav_robot_path_length.yaml": "f117330701aa15c304f8e2a3d32100e2a1f5555aefe601987231190d53b3b6e2",
+    "dev/upstream_harness/extra-profile-drafts/hunav_social_space_intrusions.yaml": "0b0b3b59a031fc5bda1a5744d3be17675478b3bf849f49b8de2d252fb40e2426",
+    "dev/upstream_harness/extra-profile-drafts/socnavbench_closest_pedestrian_distance.yaml": "8fc52b3d73b429544ae883837b3b1d0d5bd4a579683644c78d2b2daa0d6d62ad",
+    "dev/upstream_harness/extra-profile-drafts/socnavbench_path_length.yaml": "03dcd273ee661555837005de3a86ffa4b4f1fe4c2fe84acc12d0467f2397db78",
+    "dev/upstream_harness/extra-profile-drafts/socnavbench_robot_acceleration.yaml": "8e4f4e98afdd9c48a2c15fbddccb6e829ca98d554c69b8b665e9edaf3fde11cb"
+  },
+  "fixture_files_sha256": {
+    "fixtures/hunav_avg_acceleration/golden.json": "c512b4a509ac0e61e0e79d58391fba018694743a50d07273033f50fde774e16f",
+    "fixtures/hunav_cumulative_heading_changes/golden.json": "3a9cdec357c10ed4f56301210aef633202ce173f96f8ab71184d72650b281ce0",
+    "fixtures/hunav_intimate_space_intrusions/golden.json": "b3ee9aaa4ddca639dee670cf94048ab852d0d3ed12cbf0b63ef6545261f6c070",
+    "fixtures/hunav_person_on_robot_collision/golden.json": "51e17cc1395ccda6b963da9892aa253f51beb40bab9db2ed017dec812603688b",
+    "fixtures/hunav_personal_space_intrusions/golden.json": "e33e236edc014a8281ed6f131a2b07fc5035a92434b92a0105cca978c808ec91",
+    "fixtures/hunav_robot_on_person_collision/golden.json": "e2f1e85fea11efbd2fcf9f8c7d75f64caee3b1e3ba2494df7e0f5e7e81acf608",
+    "fixtures/hunav_robot_path_length/golden.json": "431284d1ad87f8dbbbc6277f09c3b3f3d996109f33a24df29f6f5144360d14c8",
+    "fixtures/hunav_social_space_intrusions/golden.json": "71158e0f69587a5ef194f5417438483612c317b0b06b13698ba9c0d04a8d5190",
+    "fixtures/socnavbench_closest_pedestrian_distance/golden.json": "65275ab4d7a2b3a551d36a52772dee395d8d9f7bdbb3d616ae725db82d4d905a",
+    "fixtures/socnavbench_path_length/golden.json": "ed569cede13e099254275cee307adf9be119809515870d5d8f11d975effac798",
+    "fixtures/socnavbench_robot_acceleration/golden.json": "d70bb7994816ff3c6b114736d6db589f83ca79484c24c3fe61e06160ea47e7b2"
+  },
+  "generator_sha256_at_declaration": {
+    "dev/upstream_harness/generate_hunav_extra_fixtures.py": "6856de3df219ad8b1de2461304633ff9be935c61e80ef551b2a3ff09e30b21c1",
+    "dev/upstream_harness/generate_socnavbench_extra_fixtures.py": "dd3c6b558d496acf47565fb02f22b9ce83d53298d6905c5adc30cb77cabef72a",
+    "dev/upstream_harness/harness_common.py": "792adbc53f708830fe40a93262589f66c9b3fe2ee058f4c5eef550bd70dc7741",
+    "dev/upstream_harness/harness_extra.py": "644d52598cb029f5baebac4158016c476a95399d7f91fb0967fb1d1448e7cd81"
+  },
+  "parity_tests_run_before_this_record": false,
+  "platform": {
+    "machine": "x86_64",
+    "numpy_version": "2.4.6",
+    "python_version": "3.11.16"
+  },
+  "port_file_sha256_at_declaration": {
+    "src/socnav_metrology/metrics/hunav.py": "acd9022f05c8af5234d857a5fb822bddf8e8f55323d797a620c35b728141c20e",
+    "src/socnav_metrology/metrics/socnavbench.py": "a804959db907aaaa9b1039c1fa128619ab654157a002e24144a2baa4d90c873d"
+  },
+  "profiles": [
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_intimate_space_intrusions.yaml",
+      "fixture_file": "fixtures/hunav_intimate_space_intrusions/golden.json",
+      "outputs": "percentage (float) and per-sample 0/1 flags (exact)",
+      "profile_id": "hunav.intimate_space_intrusions@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot then person radius, running max(min(.), 0.0) from +inf, half-open band tests, (count / N) * 100.0); bitwise agreement is expected; per-sample flags are compared exactly (a flipped band decision is never absorbed)",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (math.sqrt, min/max) and int counts"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_personal_space_intrusions.yaml",
+      "fixture_file": "fixtures/hunav_personal_space_intrusions/golden.json",
+      "outputs": "percentage (float) and per-sample 0/1 flags (exact)",
+      "profile_id": "hunav.personal_space_intrusions@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot then person radius, running max(min(.), 0.0) from +inf, half-open band tests, (count / N) * 100.0); bitwise agreement is expected; per-sample flags are compared exactly (a flipped band decision is never absorbed)",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (math.sqrt, min/max) and int counts"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_social_space_intrusions.yaml",
+      "fixture_file": "fixtures/hunav_social_space_intrusions/golden.json",
+      "outputs": "percentage (float) and per-sample 0/1 flags (exact)",
+      "profile_id": "hunav.social_space_intrusions@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot then person radius, running max(min(.), 0.0) from +inf, half-open band tests, (count / N) * 100.0); bitwise agreement is expected; per-sample flags are compared exactly (a flipped band decision is never absorbed)",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (math.sqrt, min/max) and int counts"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_robot_on_person_collision.yaml",
+      "fixture_file": "fixtures/hunav_robot_on_person_collision/golden.json",
+      "outputs": "int count and per-sample 0/1 flags (exact)",
+      "profile_id": "hunav.robot_on_person_collision@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the outputs are integers decided by float comparisons; the port repeats the upstream expressions (edge distance, rotated offsets, atan2 argument order, the literal if/elif chain) so counts and flags must agree exactly; atol/rtol apply to no float output",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python int counts; Python float geometry (math.sqrt, math.cos/sin/atan2)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_person_on_robot_collision.yaml",
+      "fixture_file": "fixtures/hunav_person_on_robot_collision/golden.json",
+      "outputs": "int count and per-sample 0/1 flags (exact)",
+      "profile_id": "hunav.person_on_robot_collision@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the outputs are integers decided by float comparisons; the port repeats the upstream expressions (edge distance, rotated offsets, atan2 argument order, the literal if/elif chain) so counts and flags must agree exactly; atol/rtol apply to no float output",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python int counts; Python float geometry (math.sqrt, math.cos/sin/atan2)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_robot_path_length.yaml",
+      "fixture_file": "fixtures/hunav_robot_path_length/golden.json",
+      "outputs": "one-element list of float",
+      "profile_id": "hunav.robot_path_length@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream Python-float operations (squared differences, math.sqrt, left-to-right += from 0.0); bitwise agreement is expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (math.sqrt) accumulation"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_cumulative_heading_changes.yaml",
+      "fixture_file": "fixtures/hunav_cumulative_heading_changes/golden.json",
+      "outputs": "total (float, or int 0 for N < 2; type exact) and per-step float list",
+      "profile_id": "hunav.cumulative_heading_changes@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the ROS angles Python arithmetic (to - from, % (2.0*pi), -= 2.0*pi when > pi) and the left-to-right accumulation; bitwise agreement is expected; the int-vs-float type of the total is compared exactly",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (% operator, abs, +=); int 0 when N < 2"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/hunav_avg_acceleration.yaml",
+      "fixture_file": "fixtures/hunav_avg_acceleration/golden.json",
+      "outputs": "mean (float) and signed per-step float list",
+      "profile_id": "hunav.avg_acceleration@35c2d81fc0e8:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "the port repeats the upstream order (integer nanosecond difference / 1e9, dv/dt, np.abs accumulation from int 0, division by N); bitwise agreement is expected; 1e-12 only guards against platform differences",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float steps; numpy.float64 accumulation (np.abs)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/socnavbench_robot_acceleration.yaml",
+      "fixture_file": "fixtures/socnavbench_robot_acceleration/golden.json",
+      "outputs": "float64 array (N-2, 2); shape exact",
+      "profile_id": "socnavbench.robot_acceleration@2724ea85ff22:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact (shape)",
+        "rationale": "the port repeats the identical numpy sequence (np.diff, / dt, np.diff, / dt); bitwise agreement is expected; a reordering (e.g. dividing once by dt^2) differs by up to a few ulp(|x|)/h^2 (about 1e-10 on the 1e4 m far-origin case) and must be investigated, not absorbed",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays (float32 in default simulator storage)"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/socnavbench_path_length.yaml",
+      "fixture_file": "fixtures/socnavbench_path_length/golden.json",
+      "outputs": "float64 scalar",
+      "profile_id": "socnavbench.path_length@2724ea85ff22:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact",
+        "rationale": "identical numpy operation sequence (diff, power, row sum, sqrt, pairwise np.sum); bitwise agreement expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays"
+      }
+    },
+    {
+      "draft_file": "dev/upstream_harness/extra-profile-drafts/socnavbench_closest_pedestrian_distance.yaml",
+      "fixture_file": "fixtures/socnavbench_closest_pedestrian_distance/golden.json",
+      "outputs": "float64 array (N,); length exact",
+      "profile_id": "socnavbench.closest_pedestrian_distance@2724ea85ff22:contract1",
+      "tolerances": {
+        "atol": 1e-12,
+        "discrete_outputs": "exact (length)",
+        "rationale": "the port repeats robot row minus stacked pedestrian rows, np.linalg.norm(axis=1) and np.min per step; bitwise agreement expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 (sim_df float64 columns, np.linalg.norm axis=1, np.min)"
+      }
+    }
+  ],
+  "purpose": "Tolerances for the additional HuNavSim and SocNavBench profile drafts, declared before any port-vs-fixture parity comparison was executed",
+  "recorded_at_utc": "2026-09-30T12:43:45Z",
+  "schema_version": 1,
+  "upstream": {
+    "SocNavBench": {
+      "commit": "2724ea85ff22ca61a88ee95285dfc3fa056656c6",
+      "repository": "https://github.com/CMU-TBD/SocNavBench"
+    },
+    "hunav_sim": {
+      "commit": "35c2d81fc0e8166a3d124558fd718dd03e8a914c",
+      "repository": "https://github.com/robotics-upo/hunav_sim"
+    }
+  }
+}

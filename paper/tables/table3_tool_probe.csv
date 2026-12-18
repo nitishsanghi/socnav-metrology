@@ -1,0 +1,10 @@
+fixture,quantity,upstream_unmodified_E,this_release_port_E,robot_sf_wrapper_E,robot_sf_wrapper_status,robot_sf_metrics_mirror_E,robot_sf_vendored_copy_E
+detour,path_length_ratio,1.4142185623730952,1.4142185623730952,1.4142185623730952,approximate,1.4142185623730952,0.70710428119538626
+detour,path_irregularity,1.3089969390075324,1.3089969390075324,,no row,0.7854021274435351,0.83304408643429328
+straight_zero_heading,path_length_ratio,1.000005,1.000005,1.000005,approximate,1.000005,0.99999500002499986
+straight_zero_heading,path_irregularity,1.0472022652420006,1.0472022652420006,,no row,0.52360682297717309,0.78541023442648916
+straight_zero_heading_translated_y_plus_10,path_length_ratio,1.000005,1.000005,1.000005,approximate,1.000005,0.99999500002499986
+straight_zero_heading_translated_y_plus_10,path_irregularity,1.5375734426315075,1.5375734426315075,,no row,0.52360682297717309,0.78541023442648916
+"closest_ped[1.0, 0.5]_r1.0/0.4",minimum clearance vs closest centre distance,0,0,0.5,"available (exact, centre-to-centre)",,
+"closest_ped[1.0, 1.0]_r0.3/0.3",minimum clearance vs closest centre distance,0.39999999999999997,0.39999999999999997,1,"available (exact, centre-to-centre)",,
+"closest_ped[1.0, 1.0]_r0.0/0.0",minimum clearance vs closest centre distance,1,1,1,"available (exact, centre-to-centre)",,

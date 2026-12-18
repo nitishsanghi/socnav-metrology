@@ -1,0 +1,282 @@
+schema_version: 1
+id: igibson.psc@c1bc8e8a8d26:contract1
+family: proximity
+implementation: socnav_metrology.metrics.igibson:psc_native
+adapter: socnav_metrology.adapters_ext:igibson_psc
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/StanfordVL/iGibson
+  branch: cvpr21_challenge
+  commit: c1bc8e8a8d269ba90fa2ef029e05c656d164e25f
+  path: gibson2/tasks/social_nav_random_task.py
+  function: social_nav_random_task.SocialNavRandomTask.get_termination (lines 538-557, psc lines 544-546, 555)
+  sha256: 20154c20445785fccf8bc9a603e5a4e5260ed3adb9f67064c350621895b21324
+  licence: MIT (repository LICENSE, Copyright (c) 2017 Stanford Vision and Learning Group)
+  related:
+  - path: gibson2/envs/igibson_env.py
+    function: iGibsonEnv.step
+    lines:
+    - 283
+    - 315
+    sha256: d1f0fe91c401473423fa80a9f98a2c23350aff4c376b6ae061e58c8bcc6d3394
+    role: 'per-step order: current_step += 1, physics, get_termination, task.step, populate_info'
+  - path: gibson2/tasks/task_base.py
+    function: BaseTask.get_termination
+    lines:
+    - 52
+    - 71
+    sha256: f9630ebc98ffe2e0b8b5c8886b40778bceefc4c111faa96430ae063037e417ee
+    role: done = OR over conditions; success = OR over conditions (only PointGoal returns success)
+  - path: gibson2/tasks/point_nav_fixed_task.py
+    function: PointNavFixedTask.__init__ / get_termination
+    lines:
+    - 25
+    - 54
+    sha256: 649e8267936477e3a2b30e9caf215efb202d7e7120f76fc6220c9f00768df2b7
+    role: condition order MaxCollision, Timeout, OutOfBound, PointGoal (lines 28-33)
+  - path: gibson2/termination_conditions/point_goal.py
+    function: PointGoal.get_termination
+    lines:
+    - 15
+    - 28
+    sha256: 53de7d1897fc8ee84cbc31f2d671bd762cc6289e50ecf33856022a3cb2dd5206
+    role: l2_distance(robot[:2], target[:2]) < dist_tol (default 0.5; challenge config 0.36)
+  - path: gibson2/termination_conditions/pedestrian_collision.py
+    function: PedestrianCollision.get_termination
+    lines:
+    - 17
+    - 34
+    sha256: d2352db522f923911b4624ffe5609e1c3badcc81761ff6070e64480c5b5dea58
+    role: any pedestrian with l2_distance < pedestrian_collision_threshold (0.3); success False
+  - path: gibson2/termination_conditions/timeout.py
+    function: Timeout.get_termination
+    lines:
+    - 14
+    - 25
+    sha256: d3ab37cf8dc5fdd151490c1f3bc358355718fc6b95d238d7e20c07befbc87e8f
+    role: env.current_step >= max_step (500)
+  - path: gibson2/utils/utils.py
+    function: l2_distance
+    lines:
+    - 100
+    - 102
+    sha256: b7f5716611aa436ed8b77250827e6cfe55da465109db3ddbc81d173019f623e6
+    role: np.linalg.norm(np.array(v1) - np.array(v2))
+  - path: gibson2/examples/configs/locobot_social_nav.yaml
+    function: challenge configuration
+    lines:
+    - 34
+    - 49
+    sha256: a56fc1b8ca16c7046ad4e7bc1dd787f89e56063789f0be4b2b43fe03328266b8
+    role: orca_radius 0.5, pedestrian_collision_threshold 0.3, dist_tol 0.36, max_step 500
+caller_and_reporting_layer:
+  caller: iGibsonEnv.step (executed) returns info with done, success, psc, stl, spl, path_length, episode_length,
+    collision_step
+  summary_export: 'challenge.py lines 58-75 (inspected): steps until done, adds the final info[key] per episode
+    and divides by the number of episodes'
+  sequence_export: none upstream; per-step values are observed by the harness after each env.step
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- xy_m
+- person_xy_m
+- goal_xy_m
+channel_semantics:
+  xy_m: robot base and pedestrian centre positions (x, y) in metres; sample 0 = state after env.reset(), sample
+    k = state after the k-th env.step() returns
+  goal_xy_m: task.target_pos[:2]
+  timestamps_ns: not used; each sample is one action step (challenge action_timestep 0.1 s)
+semantics:
+  quantity: personal space compliance reported in info['psc']
+  input_channel: position
+  units: dimensionless
+  aggregation: violation count before the terminal step divided by max_step
+  time_source: step index
+native_output:
+  kind: record
+  shape:
+    psc: []
+    per_step_psc:
+    - steps_executed
+    done: []
+  units: '1'
+  formula: psc_k = 1.0 - (V_{k-1} / max_step) if done_k else 0.0; V_{k-1} counts violations over steps 1..k-1
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+  persons: one or more complete tracks, synchronized with the robot track
+  positions: finite float64
+  parameters: max_step positive integer; thresholds finite and non-negative
+outside_domain_behavior:
+  single_sample: no env.step, no info; upstream returns nothing (fixture single_sample_no_step); release status
+    invalid_input
+  nonfinite_position: NaN comparisons are False, so upstream silently skips the check (fixtures nonfinite_*); release
+    status invalid_input
+  max_step_zero: 'Timeout fires at step 1 and PSC divides by zero: upstream raises ZeroDivisionError (fixture max_step_zero);
+    release status invalid_input'
+  zero_pedestrians: upstream always instantiates max(1, ...) pedestrians (lines 30-31); not representable (fixture
+    zero_pedestrians); release status unsupported
+  unsynchronized_tracks: release status invalid_input
+tolerances:
+  atol: 0.0
+  rtol: 0.0
+  comparison: exact equality of booleans, integers and None; floats compared with math.isclose(rel_tol=rtol, abs_tol=atol)
+  upstream_dtype: Python float
+  rationale: 'psc = 1.0 - (int / int): two correctly rounded IEEE-754 binary64 operations on identical integers,
+    no libm call; bitwise agreement is guaranteed, so no tolerance is granted'
+fixtures:
+- igibson_psc__p01_h400000000_phase0__v1
+- igibson_psc__p01_h100000000_phase0__v1
+- igibson_psc__p01_h10000000_phase0__v1
+- igibson_psc__p02_h400000000_phase0__v1
+- igibson_psc__p02_h100000000_phase0__v1
+- igibson_psc__p02_h10000000_phase0__v1
+- igibson_psc__p03_h400000000_phase0__v1
+- igibson_psc__p03_h100000000_phase0__v1
+- igibson_psc__p03_h10000000_phase0__v1
+- igibson_psc__p04_h400000000_phase0__v1
+- igibson_psc__p04_h100000000_phase0__v1
+- igibson_psc__p04_h10000000_phase0__v1
+- igibson_psc__p05_h400000000_phase0__v1
+- igibson_psc__p05_h100000000_phase0__v1
+- igibson_psc__p05_h10000000_phase0__v1
+- igibson_psc__pass_sep00cm_h400000000__v1
+- igibson_psc__pass_sep00cm_h100000000__v1
+- igibson_psc__pass_sep00cm_h10000000__v1
+- igibson_psc__pass_sep25cm_h400000000__v1
+- igibson_psc__pass_sep25cm_h100000000__v1
+- igibson_psc__pass_sep25cm_h10000000__v1
+- igibson_psc__pass_sep45cm_h400000000__v1
+- igibson_psc__pass_sep45cm_h100000000__v1
+- igibson_psc__pass_sep45cm_h10000000__v1
+- igibson_psc__parallel_gap29cm_h400000000__v1
+- igibson_psc__parallel_gap29cm_h100000000__v1
+- igibson_psc__parallel_gap29cm_h10000000__v1
+- igibson_psc__parallel_gap45cm_h400000000__v1
+- igibson_psc__parallel_gap45cm_h100000000__v1
+- igibson_psc__parallel_gap45cm_h10000000__v1
+- igibson_psc__static_gap_300mm_minus_1nm__v1
+- igibson_psc__static_gap_300mm_exact__v1
+- igibson_psc__static_gap_300mm_plus_1nm__v1
+- igibson_psc__static_gap_500mm_minus_1nm__v1
+- igibson_psc__static_gap_500mm_exact__v1
+- igibson_psc__static_gap_500mm_plus_1nm__v1
+- igibson_psc__static_nominal_300mm_at_y2p0__v1
+- igibson_psc__static_nominal_300mm_at_y0p1__v1
+- igibson_psc__static_nominal_500mm_at_y0p2__v1
+- igibson_psc__static_nominal_500mm_at_y0p1__v1
+- igibson_psc__goal_and_collision_same_step__v1
+- igibson_psc__collision_before_goal_with_prior_violation__v1
+- igibson_psc__goal_at_first_step__v1
+- igibson_psc__goal_gap_360mm_exact__v1
+- igibson_psc__goal_gap_360mm_minus_1nm__v1
+- igibson_psc__goal_nominal_360mm_at_y1p1__v1
+- igibson_psc__max_step10_recording9steps__v1
+- igibson_psc__max_step10_recording10steps__v1
+- igibson_psc__max_step10_recording12steps__v1
+- igibson_psc__dist_tol_key_absent_code_default__v1
+- igibson_psc__shorter_than_max_step_not_done__v1
+- igibson_psc__multi_ped_simultaneous_violation__v1
+- igibson_psc__multi_ped_collision_by_third__v1
+- igibson_psc__multi_ped_p01_p02_p03_h100000000__v1
+documented_outside_domain_fixtures:
+- igibson_psc__single_sample_no_step__v1
+- igibson_psc__nonfinite_pedestrian_position__v1
+- igibson_psc__nonfinite_robot_position__v1
+- igibson_psc__max_step_zero__v1
+- igibson_psc__zero_pedestrians__v1
+fixture_files:
+- fixtures/igibson_psc/golden.json
+known_limits:
+- 'The denominator is max_step (500), not the episode length: an episode ending at step K has PSC >= 1 - (K-1)/500,
+  and violation at every step until timeout gives 1 - 499/500 = 0.0020000000000000018, never 0.'
+- 'The terminal step''s own violation is counted after the termination check and never enters PSC (goal_and_collision_same_step,
+  static_gap_300mm_minus_1nm: PSC 1.0).'
+- PSC is 0.0 on every step that is not done; a recording that ends before termination has final PSC 0.0 (shorter_than_max_step_not_done).
+- 'Per-step order follows iGibsonEnv.step: termination is checked before task.step moves pedestrians and counts
+  the violation; the episode ends at the first step with done.'
+- The pedestrian-collision check compares the robot at step k with pedestrians at step k-1 (a lag of one pedestrian
+  displacement); the violation check is synchronized (step k with step k). Fixtures pass_sep00cm_h400000000 (head-on
+  pass, no collision at 2.5 Hz) and parallel_gap29cm_* (collision only at 100 Hz) document the rate dependence.
+- Distance comparisons are strict ('<'); nominal-threshold separations are decided by float rounding (static_nominal_*
+  fixtures).
+- 'Timeout counts steps, not seconds: max_step 500 is 50 s at the challenge action_timestep of 0.1 s but 5 s at
+  100 Hz.'
+- MaxCollision (physics contacts; pedestrians are visual-only) and OutOfBound (base height) are not representable
+  from planar tracks and are treated as never firing; under the challenge config MaxCollision (collision_step >
+  500) cannot fire before Timeout (step 500).
+- STL and SPL are out of scope (STL needs ORCA reference timesteps from the episode files; SPL needs the scene geodesic).
+- Pedestrian motion is taken from the recording; upstream ORCA, back-off stopping and waypoint resampling are not
+  reproduced.
+native_parameters:
+  max_step:
+    value: 500
+    source: locobot_social_nav.yaml line 48; code default 500 (timeout.py line 12, social_nav_random_task.py line
+      546)
+    role: Timeout threshold (steps) and PSC denominator
+  dist_tol:
+    value: 0.36
+    units: m
+    source: locobot_social_nav.yaml line 47; code default 0.5 (point_goal.py line 13)
+  orca_radius:
+    value: 0.5
+    units: m
+    source: locobot_social_nav.yaml line 34; code default 0.5 (social_nav_random_task.py line 102)
+  pedestrian_collision_threshold:
+    value: 0.3
+    units: m
+    source: locobot_social_nav.yaml line 35; code default 0.3 (pedestrian_collision.py lines 14-15)
+parameters:
+  replay_step_s:
+    default: log
+    meaning: step at which the episode is replayed; log = every logged sample (release rule); a number thins the log
+      to that step when it is a whole multiple of the logging interval, otherwise unsupported (the benchmark's own step
+      is 0.1 s; R4 variant)
+  goal_policy:
+    default: unreachable
+    allowed:
+    - unreachable
+    - endpoint
+    - explicit
+    meaning: 'episode goal: unreachable = replay the whole recording (terminates by timeout or collision); endpoint
+      = last robot sample; explicit = goal_xy_m'
+  max_step:
+    default: recording
+    meaning: episode length in action steps and PSC denominator; recording = N - 1 samples; the challenge used 500
+  dist_tol_m:
+    default: 0.36
+    meaning: PointGoal tolerance (challenge config)
+  orca_radius_m:
+    default: 0.5
+    meaning: personal-space violation radius (centre to centre)
+  pedestrian_collision_threshold_m:
+    default: 0.3
+    meaning: collision distance (centre to centre)
+requirements_native:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  goal: goal_xy_m required
+  humans: one or more tracks synchronized sample-by-sample with the robot
+  time_grid: one sample per environment action step; timestamps are not read
+  min_samples: 2
+requirements:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  robot_radius: false
+  humans: required_synchronized
+  time_grid: strictly_increasing
+  min_samples: 2
+  goal:
+    default_policy: unreachable
+    policies:
+    - unreachable
+    - endpoint
+    - explicit
+adapter_channel_rule: sample 0 = state after reset; sample k = state after action step k; timestamps are not read
+registered_from_draft: dev/upstream_harness/igibson/profile-drafts/igibson_psc.yaml

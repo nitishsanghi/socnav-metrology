@@ -1,0 +1,41 @@
+schema_version: 1
+id: ref.path_length@snm:v1
+family: path_geometry
+implementation: socnav_metrology.metrics.reference:path_length
+adapter: socnav_metrology.adapters:ref_path_length
+conformance_status: project_reference
+evidence_level: project_definition
+source:
+  repository: project-defined
+  commit: null
+  path: src/socnav_metrology/metrics/reference.py
+port:
+  revision: v1
+  package_version: 0.1.0a0
+required_channels: &id001
+- xy_m
+requirements:
+  robot_channels: *id001
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 1
+parameters: {}
+semantics:
+  quantity: polyline length
+  input_channel: position
+  units: m
+  aggregation: sum of segment lengths
+  time_source: none
+native_output:
+  kind: scalar_float64
+  units: m
+  formula: sum_i hypot(x_i+1 - x_i)
+  rounding: none
+tolerances:
+  atol: null
+  rtol: null
+  rationale: Reference definitions are checked against closed-form cases with arithmetic roundoff bounds in tests/test_reference.py;
+    no upstream parity applies.
+fixtures: []
+known_limits:
+- Project-defined reference; not an upstream implementation and not a canonical definition.

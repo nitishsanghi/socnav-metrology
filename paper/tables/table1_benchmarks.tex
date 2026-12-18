@@ -1,0 +1,12 @@
+\begin{tabularx}{\textwidth}{@{}l l r r X@{}}
+\toprule
+Benchmark (commit) & Licence & Scores & Test cases & What executing the original code shows\\
+\midrule
+CrowdNav (\texttt{20d6780}) & MIT & 4 & 216 & clearance swept over each step with the commanded action; pedestrians' stored velocity lags one step; timeouts counted by time limit\\
+CrowdNav++ (\texttt{3907731}) & MIT & 5 & 225 & intrusion tests the robot against people's future positions; cannot run when the logging interval exceeds its 0.25 s prediction step\\
+HuNavSim (\texttt{35c2d81}) & MIT & 10 & 387 & jerk-style score credited to SocNavBench differences supplied speed and grows with logging rate; a contact is not counted as a collision when robot and person move equally fast in different directions\\
+SRPB (\texttt{92db40f}) & BSD-3-Clause & 7$^\dagger$ & 204 & personal-space score relies on a function without a return statement (compiler-dependent); heading change is not unwrapped\\
+SocNavBench (\texttt{2724ea8}) & MIT & 6 & 117 & path irregularity depends on the map origin; path ratio is (L+1e-5)/D although documented as D/L; float32 trajectory storage\\
+iGibson Social Nav (\texttt{c1bc8e8}) & MIT & 4 & 216 & personal-space compliance uses centre distance 0.5 m, divided by a fixed 500 steps; collision uses the previous step's pedestrian positions\\
+\bottomrule
+\end{tabularx}

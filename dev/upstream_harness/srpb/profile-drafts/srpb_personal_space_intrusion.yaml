@@ -1,0 +1,239 @@
+schema_version: 1
+id: srpb.personal_space_intrusion@92db40f9a069:contract1
+family: proximity
+implementation: socnav_metrology.metrics.srpb:personal_space_intrusion_native
+adapter: null
+conformance_status: draft_toolchain_dependent
+evidence_level: executed_compiled_upstream
+draft_note: Not registered. Adapter, data-model channels and conformance promotion are left to integration.
+source:
+  repository: https://github.com/rayvburn/srpb
+  commit: 92db40f9a069d8f4427a09548a32505b2ecf951d
+  path: srpb_evaluation/include/srpb_evaluation/metrics/personal_space_instrusion.h
+  class: srpb::evaluation::PersonalSpaceIntrusion
+  lines:
+  - 32
+  - 152
+  sha256: 1ec545f0f3befc90bb13cb92e1bcb74d1dba94dd0acf226d88403b63620024be
+  helpers:
+  - path: srpb_evaluation/src/rewinder.cpp
+    lines:
+    - 66
+    - 230
+    sha256: 16e072a1d7399a06c0a465c35017803119edfc0fb2c57e6f9434da67a00ab2d7
+    use: 'Rewinder::perform: N < 2 returns false before any handler; next-timestamp handler at samples 0..N-2 (dt
+      = t[k+1]-t[k]); last-timestamp handler at sample N-1'
+  - path: srpb_logger/include/srpb_logger/robot_data.h
+    sha256: e6faa89f197ad8c8bb093d4b29028ae91bf2b03c992c03056ef5b31fd5776426
+    use: getOrientationYaw / getVelocityTheta / getGoalOrientationYaw = tf2::getYaw of a quaternion built with setRPY(0,
+      0, value) (robot_logger.cpp robotFromString, lines 98-166)
+  - path: srpb_evaluation/src/main.cpp
+    sha256: 76dcf746b66ee27fa0832c902b1d1bafb2fe16a7c23bc84e00261d550c7e9955
+    use: default parameters (inspected); the file does not compile at this commit (line 98 uses the undeclared osc_vel_lin_x_threshold;
+      line 32 declares osc_vel_lin_xy_threshold)
+  - path: srpb_evaluation/src/metric_gaussian.cpp
+    lines:
+    - 12
+    - 80
+    sha256: cc5cedbc702f5c44788c087ed740744e06afda10cf6206f5d099fdd242dff92e
+    use: MetricGaussian::calculateGaussianStatistics (max method)
+  - repository: https://github.com/rayvburn/social_nav_utils
+    commit: 2da250222b9640ee99eb04b067d56d2f397f9487
+    path: src/personal_space_intrusion.cpp
+    lines:
+    - 11
+    - 169
+    sha256: 0d03ad8052dbb1e094ccf78b64ac73f95dff4bd9677a29729a7e12395a71effd
+    use: PersonalSpaceIntrusion ctor/normalize/computePersonalSpaceGaussian (unify_asymmetry_scale=true)
+  - repository: https://github.com/rayvburn/social_nav_utils
+    commit: 2da250222b9640ee99eb04b067d56d2f397f9487
+    path: include/social_nav_utils/gaussians.h
+    lines:
+    - 87
+    - 139
+    sha256: 61f80018dcbcacce4b577c658fb17c48b8590b01d9df23ca6ef681df727d342f
+    use: calculateGaussian<Vector2d,Matrix2d> and calculateGaussianAsymmetrical templates
+  - repository: https://github.com/rayvburn/social_nav_utils
+    commit: 2da250222b9640ee99eb04b067d56d2f397f9487
+    path: src/gaussians.cpp
+    lines:
+    - 66
+    - 68
+    sha256: 46a18e348969b7b15533736c6ef208f69ff2d0c9d3ab4d4cd002c4ec2191da8e
+    use: calculateGaussian(Vector2d, Vector2d, Matrix2d) has NO return statement (undefined behaviour)
+  - repository: https://github.com/rayvburn/social_nav_utils
+    commit: 2da250222b9640ee99eb04b067d56d2f397f9487
+    path: include/social_nav_utils/relative_location.h
+    lines:
+    - 15
+    - 42
+    sha256: 5833b936e92ece57027d6c16325d71592539abb6c9cba4360c195685c4660021
+    use: 'isFront() = std::abs(angle <= M_PI_2): ''front'' is every relative angle in (-pi, pi/2]'
+  - repository: https://github.com/rayvburn/social_nav_utils
+    commit: 2da250222b9640ee99eb04b067d56d2f397f9487
+    path: include/social_nav_utils/math/matrix.h
+    sha256: 30c0c3eca5bd7189d4dd560cdfa1e982e725ec5fd089e8b6fbe57595625783e5
+    use: Matrix2 product/inverse operation order
+  - repository: https://github.com/rayvburn/people_msgs_utils
+    commit: 754340d96f532d00a626dfbc575786c6dae88302
+    path: src/person.cpp
+    sha256: 140bd4473435d4b1746aea9fb9a771efec3d49c8a65a07a35523c9397c230bed
+    use: Person 9-argument constructor
+  licence: BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)
+caller_and_reporting_layer:
+  caller: srpb_evaluation/src/main.cpp constructs the metric class from parsed log files (inspected; the harness
+    stands in for main.cpp because main.cpp does not compile at the pinned commit)
+  summary_export: createResultsFile (srpb_evaluation/src/utils.cpp) writes getValue() with std::fixed setprecision(4);
+    printResults prints %.4f; the contract is the unrounded getter
+  input_transport: robot and people logs are text with fixed 4 decimals (people covariances 6); the contract consumes
+    supplied float64 values (fixture logger_text_p01_100hz documents the effect)
+port:
+  revision: contract1-r1
+  package_version: draft
+toolchain_dependence:
+  summary: The PSI path calls social_nav_utils::calculateGaussian(Vector2d, Vector2d, Matrix2d), which lacks a return
+    statement. Expected values come from unmodified code built with g++ 12.2 at -O0 (the upstream CMake default
+    for social_nav_utils), whose code forwards the inner template's result through RAX; these reproduce the upstream
+    unit-test values. The same code traps (g++ 13 -O0), returns NaN (g++ 13 -O0 -fno-unreachable-traps) or aborts
+    (g++ 12/13 -O3).
+  evidence: fixtures/srpb_personal_space_intrusion/golden.json upstream.toolchain_matrix and upstream.builds.*.return_less_overload_epilogue
+required_channels:
+- timestamps_ns
+- xy_m
+- person_xy_m
+- person_yaw_rad
+- person_velocity_xy_mps
+- person_pose_covariance_xy
+requirements:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  - yaw_rad
+  - velocity_xy_mps
+  - pose_covariance_xy
+  humans: people log rows whose float64 stamp equals a robot stamp; missing detections allowed
+  time_grid: strictly_increasing
+  min_samples: 2
+parameters:
+  personal_space_threshold:
+    default: 0.5
+    source: main.cpp
+  max_method:
+    default: true
+    source: class default; main.cpp does not override
+channel_semantics:
+  person_velocity_xy_mps: person velocity in the logger (world) frame; var_front = max(2*hypot(vx,vy), 0.5), var_side
+    = (2/3) var_front, var_rear = var_front/2 (variances, m^2)
+  person_yaw_rad: person orientation; setRPY/getYaw round trip. Analytic fixtures use atan2(vy, vx) (0 when stationary)
+  person_pose_covariance_xy: pose covariance [xx, xy; yx, yy] added to the rotated personal-space covariance. NOT
+    in the current data model; fixtures use 0 except p01_person_covariance_10hz and component_sweep_with_pose_covariance
+  timestamps_ns: t = ns / 1e9; people rows are matched to robot samples by exact float64 equality
+semantics:
+  quantity: time-weighted per-step maximum over people of the normalised asymmetric Gaussian personal-space value
+    at the robot position (x100 %), plus min, max and violation share
+  input_channel: positions, person heading and velocity, person pose covariance
+  units: '%'
+  aggregation: sum_k max_j g_kj * dt_k / sum dt over steps with detections
+  time_source: forward step dt_k = t[k+1]-t[k]
+native_output:
+  kind: list_float64
+  shape:
+  - 4
+  units: '%'
+  fields:
+  - getValue
+  - getValueMin
+  - getValueMax
+  - getViolations
+  formula: g = exp(-0.5 d' (C_p + R diag(var_h|var_r, var_s) R')^-1 d) (normalised to 1 at the person; rear variance
+    only when the relative angle is in (pi/2, pi])
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+  people: one or more rows at some robot stamp
+  positions: finite float64
+  covariance: finite, C_p + rotated personal space invertible
+outside_domain_behavior:
+  one_robot_sample: 'empty statistics: [0, +inf, 100*DBL_MIN, NaN]'
+  no_people: constructor skips compute(); getters read uninitialised members (fixture no_people records two storage
+    patterns giving different values)
+  people_stamps_not_in_robot_log: Rewinder never advances past a people row whose stamp differs from the current
+    robot stamp; that row and every later row are ignored
+tolerances:
+  atol: 0.0
+  rtol: 1.0e-12
+  upstream_dtype: C++ double; libm sin/cos/atan2/fmod/pow/exp/hypot
+  rationale: the port repeats the upstream operation order (Matrix2 products and inverse with the determinant recomputed
+    per element, libm pow for (2*pi)^-1 and det^-0.5, exp, Rewinder bookkeeping including the last-sample carry-over,
+    dt/duration weighting); bitwise agreement is expected on the fixture platform. atol is 0 because getValueMin
+    is often ~1e-15 % and an absolute tolerance would accept wrong minima; rtol 1e-12 absorbs cross-platform libm
+    ulp effects only
+known_limits:
+- 'Last robot sample: the per-step container is not reset, so the final entry repeats the previous step''s Gaussians
+  and dt, and appends the last step''s values.'
+- 'isFront() bug: rear variance only for relative angles in (pi/2, pi]; mirrored encounters differ (p01_10hz_phase0
+  vs p01_mirrored_10hz).'
+- 'max_elem starts at numeric_limits<double>::min(): an all-zero episode reports getValueMax = 2.2e-306 %.'
+- Toolchain-dependent upstream result (see toolchain_dependence).
+fixtures:
+- srpb_personal_space_intrusion__p01_2p5hz_phase0__v1
+- srpb_personal_space_intrusion__p01_10hz_phase0__v1
+- srpb_personal_space_intrusion__p01_100hz_phase0__v1
+- srpb_personal_space_intrusion__p02_2p5hz_phase0__v1
+- srpb_personal_space_intrusion__p02_10hz_phase0__v1
+- srpb_personal_space_intrusion__p02_100hz_phase0__v1
+- srpb_personal_space_intrusion__p03_2p5hz_phase0__v1
+- srpb_personal_space_intrusion__p03_10hz_phase0__v1
+- srpb_personal_space_intrusion__p03_100hz_phase0__v1
+- srpb_personal_space_intrusion__p04_2p5hz_phase0__v1
+- srpb_personal_space_intrusion__p04_10hz_phase0__v1
+- srpb_personal_space_intrusion__p04_100hz_phase0__v1
+- srpb_personal_space_intrusion__p05_2p5hz_phase0__v1
+- srpb_personal_space_intrusion__p05_10hz_phase0__v1
+- srpb_personal_space_intrusion__p05_100hz_phase0__v1
+- srpb_personal_space_intrusion__opposing_pass_sep0cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep30cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep55cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep80cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep120cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep200cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep320cm_10hz__v1
+- srpb_personal_space_intrusion__opposing_pass_sep600cm_10hz__v1
+- srpb_personal_space_intrusion__p01_mirrored_10hz__v1
+- srpb_personal_space_intrusion__p01_mirrored_100hz__v1
+- srpb_personal_space_intrusion__p01_person_covariance_10hz__v1
+- srpb_personal_space_intrusion__two_people_p01_p03_10hz__v1
+- srpb_personal_space_intrusion__three_people_2p5hz__v1
+- srpb_personal_space_intrusion__far_stationary_person_underflow__v1
+- srpb_personal_space_intrusion__person_absent_3s_to_5s_10hz__v1
+- srpb_personal_space_intrusion__person_absent_at_last_timestamp_10hz__v1
+- srpb_personal_space_intrusion__n2__v1
+- srpb_personal_space_intrusion__component_upstream_unit_test_vectors__v1
+- srpb_personal_space_intrusion__component_sweep_yaw0_speed00__v1
+- srpb_personal_space_intrusion__component_sweep_yaw0_speed06__v1
+- srpb_personal_space_intrusion__component_sweep_yaw0_speed12__v1
+- srpb_personal_space_intrusion__component_sweep_yawhalfpi_speed00__v1
+- srpb_personal_space_intrusion__component_sweep_yawhalfpi_speed06__v1
+- srpb_personal_space_intrusion__component_sweep_yawhalfpi_speed12__v1
+- srpb_personal_space_intrusion__component_sweep_yawpi_speed00__v1
+- srpb_personal_space_intrusion__component_sweep_yawpi_speed06__v1
+- srpb_personal_space_intrusion__component_sweep_yawpi_speed12__v1
+- srpb_personal_space_intrusion__component_sweep_yawm2p5_speed00__v1
+- srpb_personal_space_intrusion__component_sweep_yawm2p5_speed06__v1
+- srpb_personal_space_intrusion__component_sweep_yawm2p5_speed12__v1
+- srpb_personal_space_intrusion__component_sweep_with_pose_covariance__v1
+fixture_files:
+- fixtures/srpb_personal_space_intrusion/golden.json
+documented_outside_domain_or_diagnostic_fixtures:
+- srpb_personal_space_intrusion__n1__v1
+- srpb_personal_space_intrusion__no_people__v1
+- srpb_personal_space_intrusion__people_timestamps_offset_50ms__v1
+- srpb_personal_space_intrusion__stray_people_timestamp_stalls_rewinder__v1
+- srpb_personal_space_intrusion__logger_text_p01_100hz__v1
+harness:
+  generator: dev/upstream_harness/srpb/generate_srpb_fixtures.py
+  build: dev/upstream_harness/srpb/build_harness.sh
+  notes: dev/upstream_harness/srpb/NOTES.md
+conformance:
+  status_basis: 'pending: parity recorded in tests/test_srpb_conformance.py; promotion by the lead'

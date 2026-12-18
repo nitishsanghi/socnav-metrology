@@ -1,0 +1,173 @@
+schema_version: 1
+protocol_id: core-v2-e1g
+id: E1-G
+title: >
+  E1-G: position observation error and logging rate for the goal (success) and time scores of CrowdNav, CrowdNav++,
+  iGibson and SRPB, with the goal at the robot's true final position and at offsets straddling each benchmark's own
+  goal tolerance
+extends: core-v1
+relation_to_core_v1: >
+  Secondary extension, added after the core-v1 (E1-P, E1-V, E3), e2-v1 (E2), core-v2 (E4, E4-R) and
+  core-v2-e1x (E1-X) results had been seen. It is not part of the design frozen in core-v1. Until now the
+  goal and time scores below were only reproduced (E0); every replay used the unreachable-goal policy, so success and
+  navigation time were never exercised by an experiment. E1-G reuses E1-P's motion design (core-v1 position_branch)
+  without change and adds a declared goal design. core-v1, e2-v1, core-v2, core-v2-e1x and their saved results are
+  unchanged; E1-G results are written to results/core-v2/e1g only.
+pre_freeze_check: >
+  None. No E1-G evaluation (score value, status or diagnostic) was run before this file was written. The expectations
+  below were derived from the scenario definitions (socnav_metrology.experiments.scenarios), the profile records and
+  the port code (metrics/crowdnav.py, metrics/crowdnav_pp.py, metrics/igibson.py, metrics/srpb.py, adapters_ext.py).
+reporting_commitment: >
+  Every E1-G table (results/core-v2/e1g) is reported in the artifact whatever it shows: failures, outcomes that do
+  not change, outcomes that flip, unsupported cells and boundary controls. No score, goal condition, scenario, rate,
+  sigma value, process or trial is dropped, merged or replaced after results are seen.
+master_seed: 20260925
+
+pairing_with_e1p:
+  source: experiments/core-v1.yaml (position_branch, sampling, trials, rng_details, observation_models.position_additive)
+  scenarios: [P01, P02, P03, P04, P05]
+  scenario_codes: {P01: 1, P02: 2, P03: 3, P04: 4, P05: 5}
+  noise_branch_code: 1
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  intervals_ns: [400000000, 200000000, 100000000, 50000000, 40000000, 20000000, 10000000]
+  sigma_m_per_axis: [0.0, 0.02, 0.05, 0.10]
+  processes:
+    - {code: 1, kind: iid}
+    - {code: 2, kind: exponential, tau_s: 0.2}
+    - {code: 3, kind: exponential, tau_s: 1.0}
+  trials: {main_id_start: 0, main_id_stop_inclusive: 99}
+  counts: {unique: 35000, nominal: 42000}
+  statement: >
+    E1-G is paired with E1-P case by case, as E1-X is. Phase, timestamps and noisy robot and person positions of
+    every motion case are exactly those of the E1-P case with the same scenario, trial, rate, sigma and process
+    (same seeds and entropy [20260925, 1, scenario_code, trial_id, process_code, agent_code], same generator code in
+    socnav_metrology.experiments.noise and .scenarios, same channel construction as
+    socnav_metrology.experiments.runner: clean_channels, base_indices, build_episode). The run refuses to start if
+    any value above differs from core-v1, and checks per case that phase_ns and observed_sha256 equal those in
+    results/core-v1/e1-position/rows.csv.gz. Sigma = 0 is the clean case (process label none, nominal weight 3).
+  channel_rule: >
+    As core-v1 observation_models.position_additive: robot and person positions carry the error; heading (yaw_rad),
+    goal, radius and timestamps are clean. The goal is part of the evaluation condition (below), never perturbed.
+
+goal_design:
+  window: "every case observes [phi, phi + 8 s]; the last sample of every rate is at phi + 8 s exactly (core-v1 sampling), so the true final position p_end = p(phi + 8 s) and heading psi_end are the same at every rate"
+  conditions:
+    g0:
+      goal_xy: "p_end (the clean last sample; runner.clean_channels goal_xy)"
+      goal_yaw: "psi_end (clean last heading; read by SRPB only)"
+      purpose: the robot truly ends at the goal; tests how logging rate and position error change success and time-to-goal
+    offsets:
+      goal_xy: "p_end + d * (cos psi_end, sin psi_end): the goal lies d metres ahead of the true final position along the true final heading (the robot stops d short of it)"
+      goal_yaw: psi_end
+      d_rule: "d = tol - 0.02 m (dm2), d = tol (d0), d = tol + 0.02 m (dp2), with tol the benchmark's own goal tolerance"
+      purpose: >
+        threshold design (as E3): does position error or logging rate alone flip success when the true final
+        distance to the goal is 2 cm inside, at, or 2 cm outside the tolerance. For the P01-P05 paths (straight lines,
+        a stop, and an arc whose tangent points away from the circle) the closest true approach to such a goal is the
+        final sample, at distance d, so the clean outcome is decided by d versus tol.
+      boundary_control: >
+        d0 puts the true final distance exactly at the tolerance in real arithmetic; the clean outcome is then
+        decided by float64 rounding of the goal coordinates and of the distance (strict '<' for CrowdNav, CrowdNav++
+        and iGibson; strict '>' for the SRPB violation flag). d0 is reported as a boundary control and is not
+        interpreted as a flip from tracking error or rate.
+  tolerances:
+    crowdnav:
+      tol_m: 0.30
+      source: "metrics/crowdnav.py simulate_episode: ReachGoal iff norm(robot + commanded_action * time_step - goal) < robot_radius (strict); holonomic; robot radius 0.30 m (scenarios.RADIUS_M)"
+      tested_samples: "every step k = 0..N-2 tests its commanded end position, which is sample k+1 (up to rounding of p_k + ((p_(k+1) - p_k)/h)*h); sample 0 is never tested; the last sample is tested by step N-2"
+      offsets_m: [0.28, 0.30, 0.32]
+    crowdnav_pp:
+      tol_m: 0.30
+      source: "metrics/crowdnav_pp.py goal_reached: norm(robot - goal) < goal_radius (strict); goal_radius = robot_radius (holonomic) = 0.30 m"
+      tested_samples: "every sample j = 0..N-1 until the first terminal step"
+      offsets_m: [0.28, 0.30, 0.32]
+    igibson:
+      tol_m: 0.36
+      source: "metrics/igibson.py episode_native: point_goal iff distance(robot[k], goal) < dist_tol (strict); dist_tol 0.36 (challenge config, profile default)"
+      tested_samples: "every step k = 1..N-1 (sample 0 = state after reset is not tested)"
+      offsets_m: [0.34, 0.36, 0.38]
+    srpb:
+      tol_m: 0.20
+      tol_yaw_rad: 0.20
+      source: "metrics/srpb.py goal_reached_native: xy violated iff hypot(x - gx, y - gy) > 0.2 (main.cpp default; class default 0.1 not used); yaw violated iff |shortest_angular_distance| > 0.2 rad"
+      tested_samples: "the last sample only"
+      offsets_m: [0.18, 0.20, 0.22]
+      yaw_note: "goal_yaw = psi_end and the heading channel is clean in the position branch, so the yaw flag is never set; no yaw offset is tested"
+
+time_limits:
+  crowdnav: "time_limit_s 25 (upstream env.config value and port default): Timeout at accumulated global_time >= 24 s, which no step of an 8 s recording reaches. The profile default 'recording' (floor(8) = 8, Timeout at >= 7 s) would end every replay before the robot arrives (arrival 7.62-7.75 s after the first sample in P01-P03 and P05) and is not used."
+  crowdnav_pp: "time_limit_s 50 (upstream config.py default): Timeout at >= 49 s, never reached. The profile default 'recording' (floor(8 - prediction horizon)) would also time out before arrival and is not used."
+  igibson: "max_step recording (N - 1): the step budget ends at the last sample, where PointGoal is still tested (success = PointGoal flag at the terminating step), so the timeout never pre-empts the goal test. The challenge value 500 would end the 100 Hz replay at 5 s, before arrival, and is not used."
+  srpb: "no time limit (final-sample test)"
+  consequence: >
+    With these limits a CrowdNav or CrowdNav++ replay in which the robot never comes within the goal radius has no
+    terminal event inside the recording: the ports report that as a domain failure (CrowdNav episode_not_terminated;
+    CrowdNav++ no_terminal_event, or future_window_exhausted first in the strict replay). Such cases count as
+    non-success in the success share and are listed by diagnostic in the outcome accounting.
+
+evaluations:
+  # goal-dependent scores: each is evaluated under g0, dm2, d0 and dp2 (column keys <key>_<goal>)
+  - {key: cn, benchmark: CrowdNav, profile: "crowdnav.success_nav_time@20d678085c06:contract1", params: {goal_policy: explicit, time_limit_s: 25, discomfort_dist_m: 0.2}, summaries: {success: success_rate, time: avg_nav_time_s}, replay: registered, construct: "success (ReachGoal) and navigation time (s) of one episode"}
+  - {key: cnpp, benchmark: CrowdNav++, profiles: {success: "crowdnav_pp.episode_outcome@390773137be0:contract1", time: "crowdnav_pp.navigation_time@390773137be0:contract1"}, params: {goal_policy: explicit, time_limit_s: 50, humans_config_radius_m: 0.3, pred_timestep_s: 0.25}, summaries: {success: success, time: recorded_time_s}, replay: registered (strict), construct: "success (ReachGoal) and navigation time (s) of one episode"}
+  - {key: cnppns, benchmark: CrowdNav++, profiles: {success: "crowdnav_pp.episode_outcome@390773137be0:contract1", time: "crowdnav_pp.navigation_time@390773137be0:contract1"}, params: {goal_policy: explicit, time_limit_s: 50, humans_config_radius_m: 0.3, pred_timestep_s: 0.25}, summaries: {success: success, time: recorded_time_s}, replay: declared_variant_nonstrict, construct: "as cnpp, replayed with crowdnav_pp.simulate_episode(strict=False)"}
+  - {key: ig, benchmark: iGibson, profile: "igibson.success@c1bc8e8a8d26:contract1", params: {goal_policy: explicit, max_step: recording, dist_tol_m: 0.36, orca_radius_m: 0.5, pedestrian_collision_threshold_m: 0.3}, summaries: {success: success}, replay: registered, construct: "success (PointGoal flag at the terminating step)"}
+  - {key: srpb, benchmark: SRPB, profile: "srpb.goal_reached@92db40f9a069:contract1", params: {goal_policy: explicit}, summaries: {success: value}, replay: registered, construct: "goal reached (final pose within 0.2 m and 0.2 rad)"}
+  # goal-independent score: evaluated once per motion case (it does not read the goal)
+  - {key: srpbme, benchmark: SRPB, profile: "srpb.motion_efficiency@92db40f9a069:contract1", params: {}, summaries: {time: value}, replay: registered, goals: [none], construct: "motion efficiency = t[N-1] - t[0] (s)"}
+cnpp_nonstrict_variant:
+  rule: >
+    Declared secondary variant (keys cnppns_*). The registered CrowdNav++ adapter replays with strict=True, which
+    rejects a non-terminal step whose people's ground-truth future window (5 samples at stride int(0.25 // h): 1.2 s
+    at 100/50/25 Hz, 1.0 s at 20/10/5 Hz) runs past the end of the recording. With the goal at the end of the
+    recording the robot arrives 0.25-0.375 s before the end in P01-P03 and P05, so the strict replay is expected to
+    be unsupported there (future_window_exhausted). The variant uses exactly the adapter's input mapping
+    (adapters_ext.crowdnav_pp_run: time step, pred_timestep, time limit, radii, goal) but calls
+    crowdnav_pp.simulate_episode(strict=False), in which incomplete windows count as not intruding. Future windows
+    enter only the non-terminal Danger label; Timeout, Collision and ReachGoal and global_time do not read them, so
+    the variant's success and navigation time are what the registered replay would give if the people's tracks
+    extended beyond the recording. It is not the registered profile and is labelled as a variant in every table.
+  check: "wherever the strict replay is ok (status ok on both scores), the variant's outcome and recorded time equal it exactly"
+
+expectations_by_construction:
+  - "srpbme reads only timestamps: t[N-1] - t[0] = 8 s (up to float64 rounding of ns/1e9 differences) in every case; it is the recording duration, not a time-to-goal, and position error and goal placement cannot change it."
+  - "srpb reads only the last sample. Its observation error is base-grid sample 800 at every rate (core-v1 pairing), so for each scenario, trial, sigma, process and goal the observed outcome is identical at all seven rates: logging rate cannot flip it. With per-axis Gaussian error of stationary sd sigma (all three processes), P(|e| > r) = exp(-r^2 / (2 sigma^2)): for g0 (r = 0.2) about 0.135 at sigma 0.10, 3.4e-4 at 0.05 and 2e-22 at 0.02 per trial."
+  - "cn, cnpp, ig test every sample (any-sample tests, last sample included), so clean g0 succeeds at every rate (last sample at distance 0) and clean dm2 succeeds (last sample at 0.28/0.34 m), clean dp2 never succeeds. With position error the minimum distance over the tested samples near the goal decides; more samples (higher rate) give more chances to dip inside the radius, so dp2 success can rise and navigation time can fall with rate, most for P04, whose robot stands at p_end for the last 4 s or more."
+  - "Clean navigation time (cn and cnpp) is the accumulated simulator time of the first tested sample strictly inside the radius, measured from the first sample, so it is the analytic arrival time rounded up to the sampling grid: clean - analytic lies in [0, h) up to float accumulation. Analytic arrival for g0: 7.75 s (P01-P03, 1.2 m/s, 8 - 0.3/1.2), 8 - 2 asin(0.075)/0.4 = 7.624648 s (P05), phase-dependent for P04 (x(t) = 3.3 m during the deceleration, about 2.84 s scenario time). For offsets d < tol: P01-P03 8 - (tol - d)/1.2 s; P04 and P05 solved numerically from the generators."
+  - "cnpp strict: unsupported at 2.5 Hz (pred_interval_zero, int(0.25 // 0.4) = 0) everywhere; expected future_window_exhausted whenever the robot is not inside the radius at least one prediction horizon (1.0-1.2 s) before the end: g0 and dm2 in P01-P03 and P05, and every non-success case. P04 g0/dm2 arrive early enough (about 2.5-3.5 s after the first sample). cnppns: unsupported at 2.5 Hz as well (pred_interval_zero is raised regardless of strict); non-success cases end as no_terminal_event."
+  - "cn: every non-success without collision is episode_not_terminated (no Timeout within 8 s with time_limit 25)."
+  - "Collisions take precedence over ReachGoal in cn and cnpp and end all three replays early. True minimum centre distance robot-person is 0.8 m in P01-P05: edge clearance 0.2 m against cn's projected clearance (velocities derived from positions) and cnpp's sampled edge gap; margin 0.5 m against iGibson's 0.3 m centre threshold (robot vs the person's previous sample). Position error can therefore end episodes as Collision before arrival (most at sigma 0.10 and high rates), which is reported as a separate outcome, not as a goal-tolerance flip."
+
+analytic_arrival:
+  definition: "T_a = first tau in [0, 8 s] (from the first sample) at which the analytic robot position p(phi + tau) is strictly within tol of the goal; none when it never is"
+  method: "dense evaluation of the core-v1 generator on a 1e-4 s grid, then bisection on the first crossing to 1e-12 s; applies to cn and cnpp/cnppns time scores (tol 0.30 m)"
+
+analysis:
+  reporting_unit: "score x goal condition x scenario x rate x sigma x process (100 trials per cell)"
+  success: >
+    n_planned (100), status counts, outcome counts (ReachGoal / Collision / Timeout / PointGoal ... per benchmark, and
+    failure diagnostics), n_success, success share = n_success / n_planned (non-ok statuses count as non-success and
+    are listed), Clopper-Pearson exact 95% interval (beta quantiles), the clean (sigma = 0) success count of the same
+    trials, flips clean success -> observed non-success and clean non-success -> observed success (paired by trial).
+  time: >
+    for cn, cnpp, cnppns navigation time (s): over trials where clean and observed both succeed: n, mean clean,
+    mean observed, mean / min / max of observed - clean (bias from position error), mean and max of clean - T_a
+    (grid quantization; compared with h), mean of observed - T_a. Values recorded for non-success (time_limit for
+    Timeout, global_time for Collision, or time_limit when CrowdNav has no success) are excluded from the time
+    analysis and counted.
+  srpbme: "per scenario x rate x sigma x process: n_ok, min, max, max |value - 8|"
+  failures: "statuses other than ok are counted per score, goal and condition and reported; a failed case gives no value and is never replaced, imputed or dropped"
+  rate_invariance: "srpb: per (scenario, trial, sigma, process, goal), the number of distinct observed outcomes across the seven rates (expected 1 everywhere)"
+
+checks:
+  - counts reconcile with 35000 unique / 42000 nominal motion cases; case keys equal the core-v1 E1-P enumeration
+  - trial IDs 0-99; one phase per scenario and trial; exact sample counts and 8 s durations
+  - phase_ns and observed_sha256 of every case equal the E1-P row with the same key (pairing with E1-P)
+  - zero-noise identity (sigma = 0: observed value equals the clean value and observed status equals the clean status for every score and goal)
+  - cnppns equals cnpp wherever cnpp is ok (outcome and recorded time)
+  - every row with a non-ok status has a failure record
+  - determinism: a rerun with a different worker count reproduces every output file byte for byte (outside manifest timing fields)
+outputs:
+  layout: "results/core-v2/e1g/{rows.csv.gz, failures.csv.gz, checks.json, evaluations.csv, success_summary.csv, navtime_summary.csv, motion_efficiency_summary.csv, srpb_rate_invariance.csv, failure_accounting.csv, manifest.json}"
+  per_trial_rows: "one row per motion case; per score and goal: status, clean status, clean value, observed value, outcome, clean outcome, diagnostics; for time scores also the analytic arrival T_a"
+  traces: "not stored: every input is regenerable from the seeds and is pinned by observed_sha256 against E1-P"
+  runner: scripts/run_e1g.py --output results/core-v2/e1g

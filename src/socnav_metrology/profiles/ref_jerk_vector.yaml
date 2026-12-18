@@ -1,0 +1,43 @@
+schema_version: 1
+id: ref.jerk_vector@snm:v1
+family: smoothness
+implementation: socnav_metrology.metrics.reference:jerk_vector
+adapter: socnav_metrology.adapters:ref_jerk_vector
+conformance_status: project_reference
+evidence_level: project_definition
+source:
+  repository: project-defined
+  commit: null
+  path: src/socnav_metrology/metrics/reference.py
+port:
+  revision: v1
+  package_version: 0.1.0a0
+required_channels: &id001
+- xy_m
+requirements:
+  robot_channels: *id001
+  humans: ignored
+  time_grid: exactly_regular
+  min_samples: 2
+parameters: {}
+semantics:
+  quantity: vector third finite difference of position divided by h^3
+  input_channel: position
+  units: m/s^3
+  aggregation: sequence of N-3 vectors with stencil-midpoint timestamps t_k+3h/2 (integer ns; floor(3h/2) when h_ns is odd)
+  time_source: integer-nanosecond timestamp grid
+native_output:
+  kind: object
+  units: m/s^3
+  formula: (x[k+3]-3x[k+2]+3x[k+1]-x[k])/h^3; timestamp t_k+3h/2
+  rounding: none
+tolerances:
+  atol: null
+  rtol: null
+  rationale: Reference definitions are checked against closed-form cases with arithmetic roundoff bounds in tests/test_reference.py;
+    no upstream parity applies.
+fixtures: []
+known_limits:
+- Project-defined reference; not an upstream implementation and not a canonical definition.
+- Compare with analytic physical jerk only at matching stencil midpoints; finite-difference approximation error
+  is reported separately from observation error.

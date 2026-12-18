@@ -1,0 +1,78 @@
+{
+  "command": "scripts/make_figures.py --results results/core-v1 --output paper",
+  "created_at_utc": "2026-12-16T06:34:37Z",
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6"
+  },
+  "figures": {
+    "fig1_e0_semantics": {
+      "alt_text": "Three panels. (a) HuNav's reported over-acceleration rises roughly in proportion to logging rate for two constant-acceleration speed profiles whose physical jerk is zero. (b) SocNavBench path irregularity for the same straight path changes with the number of samples and with translation of the coordinate origin, but not with rotation about the origin or with the unused heading column. (c) SocNavBench vector-jerk RMS on a constant-speed arc matches the physical 0.128 m/s^3 with float64 storage, and at 100 Hz rises to several times that value when positions are stored as float32, as the simulator's trajectory class does by default.",
+      "panels": [
+        "(a) HuNav avg_overacceleration vs rate on zero-jerk motion: E0 fixtures and E1-V sigma=0 clean V01",
+        "(b) SocNavBench path_irregularity on one straight path: sample count, frame translation/rotation, heading column",
+        "(c) SocNavBench robot_jerk RMS on the P05 arc: upstream-executed float64 vs float32 trajectory storage"
+      ]
+    },
+    "fig2_e1_sensitivity": {
+      "alt_text": "Six panels of error against logging rate on a logarithmic rate axis. The RMS of SocNavBench's jerk vectors (a summary added by this project) shows observation-error bias that grows by orders of magnitude with rate and exceeds its clean value at every rate; HuNav's speed-difference quantity does the same from about 5-10 Hz upward, while at 2.5 Hz its bias is below its clean value; slowly correlated errors (tau = 1 s) grow less than i.i.d. errors. Path-length-ratio bias also grows with rate. Minimum clearance has a positive sampling bias at low rates that the piecewise-linear segment reference removes for this straight pass, while added position error lowers the sampled minimum more as rate increases. Path irregularity changes little.",
+      "declared_selection": "sigma=0.05 for all processes; scenarios P05 (jerk), V01 (HuNav), P01 (others); full tables in results/core-v1/analysis",
+      "panels": [
+        "(a) snb_jerk vector_jerk_rms observation bias, P05, sigma=0.05 m, three processes, plus sigma=0 clean value",
+        "(b) HuNav avg_overacceleration observation bias, V01, sigma=0.05 m/s, plus sigma=0 clean value",
+        "(c) snb_ratio observation bias, P01, sigma=0.05 m",
+        "(d) sampling-reference error bias of HuNav clearance and project segment reference, P01, sigma=0",
+        "(e) HuNav clearance observation bias, P01, sigma=0.05 m",
+        "(f) snb_irreg observation bias, P01, sigma=0.05 m"
+      ]
+    },
+    "fig3_e3_decisions": {
+      "alt_text": "Four panels of decision flips against logging rate. With no added error, sampled clearance puts 40 of 100 trials of the 0.15 m case above the 0.20 m threshold at 2.5 Hz and none at higher rates, while the segment reference has no flips. With 0.05 m added position error, flips of the 0.15 m case fall with rate and flips of the 0.25 m case rise with rate, most strongly for i.i.d. errors. Bands are 95% bootstrap intervals, which have zero width at 0 or 100 flips (exact binomial intervals are in the released tables). HuNav's clearance is clipped at 0 and the project's sampled reference is not, but both give the same categories, because clipping only changes values that are already below the threshold.",
+      "panels": [
+        "opposite-category counts vs rate for D075 and D085 under HuNav sampled clearance and the segment reference"
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "decisions": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "e0_semantic": "e133994633f1cfbe0f6e7bd9dfb6474002b2978ec606e5a25eb80a498fca975a",
+    "e0_table1": "7b5f861cc005a3f91b01d9dad159cef652b775c79892736888af3d186511dc5d",
+    "observation": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "sampling": "ddf848d1925d1bed2f8d3e060ba8a8f71aafd065d5471275572b2cbb421c848f"
+  },
+  "outputs_sha256": {
+    "figures/fig1_e0_semantics.pdf": "18cc7fb20ea24966ea9c292f891c62072da3c198a5c507d8379e9c6339172f39",
+    "figures/fig1_e0_semantics.png": "bccba87aa2c46d10971223fec43ddf985fbb5d4acc2021da1b2ef120552300a7",
+    "figures/fig1_e0_semantics.txt": "8f0724c532ff029a9571447fb02819b2ef19b52dc14e11bef098796e272b2f45",
+    "figures/fig2_e1_sensitivity.pdf": "a342ffa9d4e2a98c84dfa2c63c6a00005b481f4c18b4f07d26f19c31fb2bcf09",
+    "figures/fig2_e1_sensitivity.png": "cf8ddc11d92be54b2569c1cea1b90d16830f6d43cdae28ca721c8d31b55b661f",
+    "figures/fig2_e1_sensitivity.txt": "6682585ece79677377b75197893140afcf12c78f7dd2e840c0d4771afa21012d",
+    "figures/fig3_e3_decisions.pdf": "6f114b4b770f0473adafd73f4f79237c73ac19d15d25f0ad10cbfc58425606a8",
+    "figures/fig3_e3_decisions.png": "d1ef573590e81f519c1fd4cbbad29cd4c4b65a20ec0b6cdaa46c5f0a40ededed",
+    "figures/fig3_e3_decisions.txt": "c6ce636e462f0953f42431895e98eec03297e4561d4573276eb622caad08da99",
+    "figures/fig4_e4_verdicts.pdf": "b5fc3a0514b6b3003169fe2fa0496a24bd628867858f63e724d5878c2cea49e6",
+    "figures/fig4_e4_verdicts.png": "80d8e293dd464948e0a4a12f886d72e20a9e5b48a534831ca4b18afa2b41f2f5",
+    "figures/fig4_e4_verdicts.txt": "8cb16a3e136dbca728c6490ceb2bdb5aca95abf9b13d51d2f69c6498b3b2d5e2",
+    "figures/fig4_e4_verdicts_thresholds.csv": "60a29ae6d23aac09be25e97f3d5e256ad949d59e07a9866ec46107bda3faa787",
+    "tables/table1_benchmarks.csv": "9887550ba4e2ff3f19bda9af84da7be82f18b5a2530d09b80794c06c00cf4622",
+    "tables/table1_benchmarks.tex": "1742909a338d08bb9cdac159c09b8dc4ca0db34ea4a5a2bde19360b9d5692889",
+    "tables/table1_profiles.csv": "b256fd662dd3ee53ec85b2a43af9603ff53db6fb1934a6c712c5d0a3c3e53539",
+    "tables/table1_profiles.tex": "4fbf87244b0adf3da044d3a0505fcab9312891e580f85cd5cbf301f167f90b52",
+    "tables/table2_e3_boundary_control.csv": "7ec5f847efba7cb45d738cbd1edb038ca2f9e6c2e01822f8eec94c7ae3d6ad8d",
+    "tables/table2_e3_flips.csv": "c51d57c18df5612db52372dfac5334688f6901d76651658a45fabd85892e1368",
+    "tables/table2_e3_full.csv": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "tables/table3_capabilities.csv": "000f7cff71863d1edafc5b097d7898740367489143a5ed4dc3cb2d9270852ab1",
+    "tables/table3_probe.tex": "65a6166fb143412b25def7c00e932021fd634c9e2f1cfaac776fe39ee5254feb",
+    "tables/table3_tool_probe.csv": "e2ec4c1f652411308067057d9cf41c8dda97ebe1261f30daca604d573cb8bef8"
+  },
+  "protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "rule": "figures consume saved tables only; no experiment is rerun and no value is entered by hand",
+  "schema_version": 1,
+  "script_sha256": "0f96c8e67c7fa32128bc2113361aa1b351de3f66e666b25767d1070a9da43a2c",
+  "tables": {
+    "table1": "table1_profiles.{csv,tex}",
+    "table2": "table2_e3_{flips,boundary_control,full}.csv"
+  },
+  "task": "figures"
+}

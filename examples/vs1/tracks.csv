@@ -1,0 +1,12 @@
+episode_id,agent_id,role,timestamp_s,x_m,y_m,linear_vel_mps
+vs1_10hz,robot,robot,0.0,0.0,0.0,1.0
+vs1_10hz,robot,robot,0.1,0.105,0.0,1.1
+vs1_10hz,robot,robot,0.2,0.22,0.0,1.2
+vs1_10hz,robot,robot,0.3,0.345,0.0,1.3
+vs1_10hz,robot,robot,0.4,0.48,0.0,1.4
+vs1_10hz,robot,robot,0.5,0.625,0.0,1.5
+vs1_10hz,robot,robot,0.6,0.78,0.0,1.6
+vs1_10hz,robot,robot,0.7,0.945,0.0,1.7
+vs1_10hz,robot,robot,0.8,1.12,0.0,1.8
+vs1_10hz,robot,robot,0.9,1.305,0.0,1.9
+vs1_10hz,robot,robot,1.0,1.5,0.0,2.0

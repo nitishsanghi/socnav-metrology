@@ -1,0 +1,23 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+*.egg-info/
+# release staging, bundles and local-only identity patterns (never committed)
+release/stage/
+release/*.zip
+release/identity-patterns.local
+release/submission-candidate-*/
+# large per-case table regenerated from the THÖR-MAGNI archive (not redistributable)
+results/e2-v1/rows.csv.gz
+# LaTeX build output (LuaLaTeX via latexmk)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*-luamml-mathml.html

@@ -1,0 +1,154 @@
+schema_version: 1
+protocol_id: core-v2-e1x2
+id: E1-X2
+title: >
+  E1-X2: position observation error and logging rate for four distance-type scores reproduced after core-v1 was
+  frozen (HuNavSim social-space intrusions, CrowdNav danger minimum separation, CrowdNav++ social distance during
+  intrusions, iGibson personal-space compliance)
+extends: core-v1
+relation_to_core_v1: >
+  Secondary extension, added after the core-v1 (E1-P, E1-V, E3), e2-v1 (E2), core-v2 (E4, E4-R) and
+  core-v2-e1x (E1-X) results had been seen. It is not part of the design frozen in core-v1. It applies E1-P's
+  design (core-v1 position_branch) without change, exactly as E1-X does, to four distance-type scores of benchmarks
+  reproduced after core-v1 was frozen that neither E1-P nor E1-X evaluated. core-v1, e2-v1, core-v2 and core-v2-e1x
+  and their saved results are unchanged; E1-X2 results are written to results/core-v2/e1x2 only.
+pre_freeze_check: >
+  None. No E1-X2 score (value or status) was evaluated on any P01-P05 episode before this file was committed. Before
+  writing it, only the registry was queried: the four profile ids resolve, each is registered faithful, and the
+  parameters below equal the profile defaults (engine.resolve_params); no episode was built or scored. The
+  expectations below were derived from the scenario definitions (socnav_metrology.experiments.scenarios), the
+  profile records and the port code, not from runs.
+reporting_commitment: >
+  Every E1-X2 table (results/core-v2/e1x2) is reported in the artifact whatever it shows: failures, undefined values,
+  values that do not change, values decided by rounding at a threshold, and values that grow with rate. No
+  evaluation, scenario, rate, sigma value, process or trial is dropped, merged or replaced after results are seen.
+master_seed: 20260925
+pairing_with_e1p:
+  source: experiments/core-v1.yaml (position_branch, sampling, trials, rng_details, observation_models.position_additive)
+  scenarios: [P01, P02, P03, P04, P05]
+  scenario_codes: {P01: 1, P02: 2, P03: 3, P04: 4, P05: 5}
+  noise_branch_code: 1
+  rates_hz: [2.5, 5, 10, 20, 25, 50, 100]
+  intervals_ns: [400000000, 200000000, 100000000, 50000000, 40000000, 20000000, 10000000]
+  sigma_m_per_axis: [0.0, 0.02, 0.05, 0.10]
+  processes:
+    - {code: 1, kind: iid}
+    - {code: 2, kind: exponential, tau_s: 0.2}
+    - {code: 3, kind: exponential, tau_s: 1.0}
+  trials: {main_id_start: 0, main_id_stop_inclusive: 99}
+  counts: {unique: 35000, nominal: 42000}
+  statement: >
+    E1-X2 is paired with E1-P (and therefore with E1-X) case by case. Phase, timestamps and noisy robot and person
+    positions of every E1-X2 case are exactly those of the E1-P case with the same scenario, trial, rate, sigma and
+    process: same seeds and entropy ([20260925, 1, scenario_code, trial_id, process_code, agent_code]), same
+    generator code (socnav_metrology.experiments.noise and .scenarios) and the same runner function
+    (socnav_metrology.experiments.runner.run_scenario_trial) with a different evaluation list. The run refuses to
+    start if any value above differs from core-v1, and checks per case that phase_ns and observed_sha256 equal those
+    in results/core-v1/e1-position/rows.csv.gz.
+  channel_rule: >
+    As core-v1 observation_models.position_additive: robot and person positions carry the error; heading, goal,
+    radius (0.30 m for both agents) and linear speed are the clean analytic channels. None of the four evaluations
+    reads the robot heading or a supplied speed (HuNavSim: positions and radii; CrowdNav and CrowdNav++: holonomic
+    replay from positions; iGibson: positions), so E1-X2 has no heading variants.
+
+evaluations:
+  - {key: hunav_social, benchmark: HuNavSim, profile: "hunav.social_space_intrusions@35c2d81fc0e8:contract1", params: {}, summary: percentage, heading: not_read, target: none, construct: "social-space intrusions (percent of samples whose closest edge clearance is in [1.2, 3.6) m)"}
+  - {key: crowdnav_minsep, benchmark: CrowdNav, profile: "crowdnav.danger_min_separation@20d678085c06:contract1", params: {goal_policy: unreachable, time_limit_s: recording, discomfort_dist_m: 0.2}, summary: average_min_dist, heading: not_read, target: none, construct: "average minimum separation in danger (mean of the swept edge clearance over steps with clearance < 0.2 m; 0 without such steps)"}
+  - {key: cnpp_socdist, benchmark: CrowdNav++, profile: "crowdnav_pp.social_distance_during_intrusions@390773137be0:contract1", params: {goal_policy: unreachable, time_limit_s: recording, humans_config_radius_m: 0.3, pred_timestep_s: 0.25}, summary: mean_m, heading: not_read, target: none, construct: "social distance during intrusions (mean over intrusion steps of the smallest centre distance < 0.6 m between the robot and people's future centres; NaN without intrusions)"}
+  - {key: igibson_psc, benchmark: iGibson, profile: "igibson.psc@c1bc8e8a8d26:contract1", params: {goal_policy: unreachable, max_step: recording, dist_tol_m: 0.36, orca_radius_m: 0.5, pedestrian_collision_threshold_m: 0.3}, summary: psc, heading: not_read, target: full_personal_space_compliance, construct: "personal-space compliance (1 - steps with centre distance < 0.5 m before termination / max_step)"}
+summary_names: >
+  Summary names are the keys the registered adapters expose (adapters_ext: hunav_social_space_intrusions ->
+  percentage = metric[0]; crowdnav_danger_min_separation -> average_min_dist; crowdnav_pp_social_distance_during_intrusions
+  -> mean_m; igibson_psc -> psc). All four are native outputs; no project-added aggregation.
+parameters_note: >
+  The parameters are the profile defaults, written out, and match core-v2 E4's adapter policies (goal_policy
+  unreachable, time_limit_s recording, max_step recording). CrowdNav: time limit = floor(8 s) = 8, Timeout when the
+  accumulated time reaches 7 s, so roughly the first 7 s of the window are scored; a swept collision (clearance < 0)
+  ends the replay earlier. CrowdNav++: pred_timestep_s keeps its default 0.25 (as E1-X); time limit = floor(8 s -
+  prediction horizon), so its scored span is shorter than 8 s and depends on the rate; a sampled collision ends it
+  earlier. iGibson: max_step = N - 1, so a replay without collision ends by Timeout at the last sample and the PSC
+  denominator is N - 1 (rate-dependent).
+
+excluded: []
+exclusion_note: >
+  No candidate among these four is excluded. Sibling distance scores of the same benchmarks (HuNavSim intimate and
+  personal space intrusions and minimum distance, CrowdNav danger frequency and collision, CrowdNav++ intrusion ratio
+  and episode outcome, iGibson violation steps and pedestrian collision) are outside this extension's scope (they are
+  E4 / E4-R subjects or not requested); they are not run in E1-X2.
+domain_exceptions:
+  - {key: cnpp_socdist, rates_hz: [2.5], status: unsupported, reason: "int(0.25 // 0.4) = 0: upstream slices its future buffer with step 0 and raises (outside_native_domain:pred_interval_zero); documented in the profile record and in E1-X. Kept in the run, counted and reported; never replaced"}
+  - {key: cnpp_socdist, rates_hz: [5, 10, 20, 25, 50, 100], status: nonfinite_output, inputs: clean, reason: "by construction no clean replay has an intrusion step, so mean_m is NaN (status nonfinite_output) for every clean case: the robot's current centre is never within 0.6 m of a person's future centre (P01, P03: lateral offset 0.8 m; P02: smallest distance sqrt(2) (0.8/sqrt(2) + 0.6 tau) >= 0.8 m for look-ahead tau >= 0; P04: x offset >= 0.8 m; P05: stationary person, distance >= 0.8 m). Observation error (observed - clean) is therefore undefined in every case; the run keeps these rows, counts them and reports the observed statuses and values"}
+  - {key: cnpp_socdist, rates_hz: [5, 10, 20, 25, 50, 100], status: nonfinite_output, inputs: observed, reason: "a noisy replay without an intrusion step has mean_m NaN as well; the fraction of noisy cases that are ok (at least one spurious intrusion step) is itself reported"}
+
+targets:
+  rule: >
+    Observation error = score(noisy input) - score(clean input) at the same scenario, trial, rate and timestamps (the
+    clean sigma = 0 value is the reference). Sampling dependence = the clean value as a function of the logging rate.
+    Where the value of the construct on the analytic trajectories follows exactly from the scenario definitions
+    (core-v1 generators), it is reported as well, with sampling-reference error = clean value - analytic value.
+    Observation and sampling-reference errors are never pooled.
+  full_personal_space_compliance:
+    definition: iGibson PSC of the analytic trajectories over the replay, 1 - (violation steps before termination) / max_step
+    values: {P01: 1.0, P02: 1.0, P03: 1.0, P04: 1.0, P05: 1.0}
+    derivation: >
+      The analytic centre distance never falls below 0.8 m (P01-P04: minimum 0.8 m at the closest approach; P05: a
+      2 m circle about (5, 4) and a person at (2.2, 4), distance >= 2.8 - 2 = 0.8 m), which exceeds the violation
+      radius 0.5 m at every instant, so no sample can violate. The lagged collision check (robot at step k,
+      pedestrian at step k - 1, centre distance < 0.3 m) cannot fire either: P01, P03, P04 and P05 keep a lateral or
+      fixed offset >= 0.8 m; in P02 the lagged distance is at least sqrt(2) (0.8/sqrt(2) - 0.6 h) = 0.8 - 0.849 h
+      >= 0.46 m for h <= 0.4 s. The goal is unreachable, so the replay ends by Timeout at step max_step = N - 1, done
+      is true and PSC = 1 - 0 / max_step = 1.0 exactly, at every rate and phase.
+    applies_to: [igibson_psc]
+  none:
+    definition: no analytic target; observation error and the clean value by rate only
+    applies_to: [hunav_social, crowdnav_minsep, cnpp_socdist]
+    reasons:
+      hunav_social: >
+        The score is a count of samples (N = 8 s / h + 1, both window ends included) over N. Its h -> 0 limit, the
+        time fraction of the window with edge clearance in [1.2, 3.6) m, follows from the generators (closed form for
+        P01, P02, P03 and P05, one root of the stop polynomial for P04, phase-dependent for P03-P05), but that is a
+        limit, not the value of the sampled construct; it is not declared as a target in this extension. The clean
+        value by rate is the sampling result.
+      crowdnav_minsep: >
+        The Danger threshold (0.2 m) equals the true minimum edge clearance of P01-P05 (0.80 m centres, 0.30 m
+        radii). On the analytic trajectories no instant has clearance strictly below 0.2 m, so the construct's
+        conditional mean is over an empty set and the native value is the empty-set convention 0, which is not a
+        distance. No target is declared.
+      cnpp_socdist: >
+        Undefined (NaN) on the analytic trajectories: no intrusion step exists (domain_exceptions); the scored span
+        is also rate-dependent.
+
+expectations_by_construction:
+  - "igibson_psc: clean value 1.0 exactly in every clean case (targets), so the sampling-reference error is 0. A noisy value can only be <= 1.0 (violations can only be added), so the observation error is <= 0; it is below 0 only when the noisy centre distance falls below 0.5 m (a deviation of >= 0.3 m from the 0.8 m closest approach) at a non-terminal step. Because max_step = N - 1, one violation step weighs 1 / (N - 1), smaller at higher rates. A noisy lagged collision (< 0.3 m) ends the replay early; PSC keeps the 1 - V / max_step form."
+  - "crowdnav_minsep: in P01-P04 the swept (between-sample, constant-velocity) clearance reaches exactly 0.2 m in exact arithmetic at the closest approach (linear relative motion; P04 robot stopped), so whether a clean replay has a Danger step is decided by float rounding at the threshold, case by case: the clean value is either 0 (no Danger step) or within rounding of 0.2 m. In P05 the chord between arc samples lies inside the robot's circle, so the swept clearance exceeds 0.2 m unless a sample falls on t = 4 s (phase a multiple of the interval); the clean value is then 0 except possibly in such cases. The clean value is therefore not a measurement of separation, and noisy values (mean clearance of the steps pushed below 0.2 m, or 0 when none is) mix this convention with the noise. A noisy swept collision (clearance < 0) ends the replay; that step is not a Danger step."
+  - "cnpp_socdist: clean status nonfinite_output at 5-100 Hz and unsupported at 2.5 Hz everywhere; observation-error tables are empty by construction (n_ok = 0). The observed statuses (failure_accounting.csv) give the fraction of noisy cases with at least one spurious intrusion; their observed values are in rows.csv.gz and are below 0.6 m by definition."
+  - "hunav_social: positions only, no between-sample geometry; the band [1.2, 3.6) m is far from the 0.2 m closest approach, so the observation error comes from samples near the band edges (clearance 1.2 m and 3.6 m)."
+
+analysis:
+  reporting_unit: "scenario x evaluation x rate x sigma x process"
+  observation: "sigma > 0 rows: n_planned, n_rows, n_ok, status counts (observed and clean), clean mean, observed mean, bias (mean of observed - clean), RMSE, q05, q50, q95 (method linear) of the observation error"
+  sampling: "sigma = 0 rows: per evaluation x scenario x rate, n_ok, status counts and the clean value's mean, sd, min, q05, q50, q95, max over trials (phase varies by trial); where a target is declared, the same statistics of clean - target (socnav_metrology.experiments.analysis.summarize_errors)"
+  intervals: "95% percentile-bootstrap intervals over trial IDs exactly as core-v1 (2000 resamples, SeedSequence([20260925, 90, 1, scenario_code]); the same resample indices as E1-P); suppressed for any condition with a failure"
+  failures: "statuses other than ok are counted per evaluation and condition and reported; a failed case gives no value and is never replaced, imputed or dropped; descriptive statistics use the valid trials only and say so"
+  implementation: socnav_metrology.experiments.analysis (summarize_errors, failure_accounting) via scripts/run_e1x.py --config experiments/core-v2-e1x2.yaml (the E1-X runner, unchanged in method)
+checks:
+  - counts reconcile with 35000 unique / 42000 nominal cases and the case keys equal the core-v1 E1-P enumeration
+  - trial IDs 0-99; one phase per scenario and trial; phases in range; exact sample counts and 8 s durations
+  - phase_ns and observed_sha256 of every case equal the E1-P row with the same key (pairing with E1-P)
+  - recovered unit errors of the retained trial-0 traces equal the generator (core-v1 pairing check)
+  - zero-noise identity (observation error exactly 0 for sigma = 0 where the case is ok)
+  - every row with a non-ok status has a failure record
+  - determinism - a rerun with a different worker count reproduces every output except manifest.json byte for byte
+outputs:
+  layout: "results/core-v2/e1x2/{rows.csv.gz, traces.npz, traces-native.json.gz, failures.json, checks.json, evaluations.csv, observation_error_summary.csv, sampling_reference_error_summary.csv, clean_values_by_rate.csv, failure_accounting.csv, manifest.json}"
+  per_trial_rows: one row per unique case with the clean value, observed value, observation error, target and sampling-reference error and statuses per evaluation (core-v1 row format)
+  traces: >
+    inputs and native outputs for trial 0 of every scenario x process x sigma x rate and for every case with a non-ok
+    status, except cases whose only non-ok statuses are the by-construction domain exceptions listed in
+    trace_exempt_statuses. Every cnpp_socdist case has such a status (clean NaN, see domain_exceptions), so retaining
+    them would store the inputs of all 35000 cases (about 0.35 GB of arrays). Exempt cases stay in rows.csv.gz and
+    failures.json with their statuses and diagnostics; their inputs are E1-P's paired inputs (same observed_sha256)
+    and are regenerated exactly from the seeds. Any other non-ok status keeps its trace.
+  trace_exempt_statuses: {cnpp_socdist: [unsupported, nonfinite_output]}
+  manifest_fields: [protocol_sha256, base_protocol_sha256, package_version, environment, counts, status_counts, failure_records, checks_passed, started_at_utc, finished_at_utc, runtime_s, workers, command, outputs_sha256]
+  runner: scripts/run_e1x.py --config experiments/core-v2-e1x2.yaml --output results/core-v2/e1x2

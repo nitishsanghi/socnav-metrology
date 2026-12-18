@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "mean": 4.166666666666667,
+        "native_kind": "heterogeneous_list",
+        "outer_length": 2,
+        "signed_sequence": [
+          0.0,
+          4.999999999999998,
+          4.999999999999998,
+          5.000000000000004,
+          4.999999999999998,
+          4.999999999999998
+        ]
+      },
+      "fixture_id": "hunav_avg_overacceleration__linear_acceleration_5hz__v1",
+      "input": {
+        "linear_vel_mps": [
+          1.0,
+          1.2,
+          1.4,
+          1.6,
+          1.8,
+          2.0
+        ],
+        "motion": "s(t)=1+t m/s over T=1 s; physical jerk=0",
+        "timestamp_channel": "agents.header.stamp",
+        "timestamps_ns": [
+          0,
+          200000000,
+          400000000,
+          600000000,
+          800000000,
+          1000000000
+        ]
+      }
+    },
+    {
+      "expected": {
+        "mean": 9.090909090909092,
+        "native_kind": "heterogeneous_list",
+        "outer_length": 2,
+        "signed_sequence": [
+          0.0,
+          10.000000000000009,
+          9.999999999999986,
+          10.000000000000009,
+          9.999999999999986,
+          10.000000000000009,
+          10.000000000000009,
+          9.999999999999986,
+          10.000000000000009,
+          9.999999999999986,
+          10.000000000000009
+        ]
+      },
+      "fixture_id": "hunav_avg_overacceleration__linear_acceleration_10hz__v1",
+      "input": {
+        "linear_vel_mps": [
+          1.0,
+          1.1,
+          1.2,
+          1.3,
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8,
+          1.9,
+          2.0
+        ],
+        "motion": "s(t)=1+t m/s over T=1 s; physical jerk=0",
+        "timestamp_channel": "agents.header.stamp",
+        "timestamps_ns": [
+          0,
+          100000000,
+          200000000,
+          300000000,
+          400000000,
+          500000000,
+          600000000,
+          700000000,
+          800000000,
+          900000000,
+          1000000000
+        ]
+      }
+    },
+    {
+      "expected": {
+        "mean": 19.047619047619044,
+        "native_kind": "heterogeneous_list",
+        "outer_length": 2,
+        "signed_sequence": [
+          0.0,
+          20.000000000000018,
+          20.000000000000018,
+          19.99999999999993,
+          20.000000000000018,
+          20.000000000000018,
+          20.000000000000018,
+          20.000000000000018,
+          19.99999999999993,
+          20.000000000000018,
+          20.000000000000018,
+          20.000000000000018,
+          20.000000000000018,
+          19.99999999999993,
+          20.000000000000018,
+          20.000000000000018,
+          20.000000000000018,
+          20.000000000000018,
+          19.99999999999993,
+          20.000000000000018,
+          20.000000000000018
+        ]
+      },
+      "fixture_id": "hunav_avg_overacceleration__linear_acceleration_20hz__v1",
+      "input": {
+        "linear_vel_mps": [
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.45,
+          1.5,
+          1.55,
+          1.6,
+          1.65,
+          1.7,
+          1.75,
+          1.8,
+          1.85,
+          1.9,
+          1.95,
+          2.0
+        ],
+        "motion": "s(t)=1+t m/s over T=1 s; physical jerk=0",
+        "timestamp_channel": "agents.header.stamp",
+        "timestamps_ns": [
+          0,
+          50000000,
+          100000000,
+          150000000,
+          200000000,
+          250000000,
+          300000000,
+          350000000,
+          400000000,
+          450000000,
+          500000000,
+          550000000,
+          600000000,
+          650000000,
+          700000000,
+          750000000,
+          800000000,
+          850000000,
+          900000000,
+          950000000,
+          1000000000
+        ]
+      }
+    }
+  ],
+  "generated_at_utc": "2026-09-25T18:58:27.655132+00:00",
+  "generator": {
+    "imports_release_implementation": false,
+    "numpy_version": "2.3.5",
+    "path": "dev/upstream_harness/generate_hunav_avg_overacceleration.py",
+    "sha256": "5535b498389c872a9d7cf9727a1a6186726ce18e633ca17716dc38fe1683a31e"
+  },
+  "schema_version": 1,
+  "upstream": {
+    "commit": "35c2d81fc0e8166a3d124558fd718dd03e8a914c",
+    "execution_scope": "AST-extracted function with ROS time/logging substitutes",
+    "function": "avg_overacceleration",
+    "path": "hunav_evaluator/hunav_evaluator/hunav_metrics.py",
+    "repository": "https://github.com/robotics-upo/hunav_sim",
+    "source_sha256": "899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186"
+  }
+}

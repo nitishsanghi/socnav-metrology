@@ -1,0 +1,685 @@
+{
+  "command": "python scripts/e0_conformance_report.py",
+  "created_at_utc": "2026-12-16T06:34:36Z",
+  "environment": {
+    "numpy": "2.4.6",
+    "python": "3.11.16",
+    "pyyaml": "6.0.3"
+  },
+  "errors": [],
+  "failures": [],
+  "fixture_files_sha256": {
+    "fixtures/crowdnav_collision/golden.json": "b94850059cd95159c3bae95d0dee2627ca36cefe9b27658185f62218e719d63c",
+    "fixtures/crowdnav_danger_frequency/golden.json": "071a5a1cd94336561d36f1f88b43c6983da3402dd054cd9d69c7db655046d89f",
+    "fixtures/crowdnav_danger_min_separation/golden.json": "d3219028303f8a6a6a3a1fc0a21873f522cc0964f1b3634c9046cc84b8f0dc12",
+    "fixtures/crowdnav_pp_episode_outcome/golden.json": "19552e1f31ddfebc01c590bccdc5fd47cda3f1cafcef37560596646ec3a41dfd",
+    "fixtures/crowdnav_pp_intrusion_ratio/golden.json": "ec35665c608b629c18391e9670f37b8823f57c8fce049542db91a13253c31880",
+    "fixtures/crowdnav_pp_navigation_time/golden.json": "5fe38565b2978d5a74b20b2fca21126d6b6aef061f200fe6b4eacd6bf9984214",
+    "fixtures/crowdnav_pp_path_length/golden.json": "b55a709a64ad90d3e9d6f5f8f58d006eb098e1b67a5584b080fe7f0f1c0737ef",
+    "fixtures/crowdnav_pp_social_distance_during_intrusions/golden.json": "0ac4d6611df91320d816fe529ced9491cff1306cdcd9cbddc10428004e81c3e3",
+    "fixtures/crowdnav_success_nav_time/golden.json": "506df9fee0427a35149dea34fc42942aaec8c76c8dd72a8dca26c50cbb7321ed",
+    "fixtures/hunav_avg_acceleration/golden.json": "c512b4a509ac0e61e0e79d58391fba018694743a50d07273033f50fde774e16f",
+    "fixtures/hunav_avg_overacceleration/edge_domain.json": "af389c6f359af1e4c4b2d9a9df0ba1f677bb9282e5d64dfc74a7c32f19e01678",
+    "fixtures/hunav_avg_overacceleration/golden.json": "b4f3a3897914d84880ef7eacd831f112ef35b207a76f16ac2eb95a06da35b139",
+    "fixtures/hunav_cumulative_heading_changes/golden.json": "3a9cdec357c10ed4f56301210aef633202ce173f96f8ab71184d72650b281ce0",
+    "fixtures/hunav_intimate_space_intrusions/golden.json": "b3ee9aaa4ddca639dee670cf94048ab852d0d3ed12cbf0b63ef6545261f6c070",
+    "fixtures/hunav_minimum_distance_to_people/golden.json": "f3db3df206ce92a0616bc8ee90ca5dab1e1063cb2475d25dd05ba6559d0e73c8",
+    "fixtures/hunav_person_on_robot_collision/golden.json": "51e17cc1395ccda6b963da9892aa253f51beb40bab9db2ed017dec812603688b",
+    "fixtures/hunav_personal_space_intrusions/golden.json": "e33e236edc014a8281ed6f131a2b07fc5035a92434b92a0105cca978c808ec91",
+    "fixtures/hunav_robot_on_person_collision/golden.json": "e2f1e85fea11efbd2fcf9f8c7d75f64caee3b1e3ba2494df7e0f5e7e81acf608",
+    "fixtures/hunav_robot_path_length/golden.json": "431284d1ad87f8dbbbc6277f09c3b3f3d996109f33a24df29f6f5144360d14c8",
+    "fixtures/hunav_social_space_intrusions/golden.json": "71158e0f69587a5ef194f5417438483612c317b0b06b13698ba9c0d04a8d5190",
+    "fixtures/igibson_pedestrian_collision/golden.json": "453bd81afc44c59f130de2e373e5c2be4a96d1efd73bb7477d1966969a7adf72",
+    "fixtures/igibson_personal_space_violation_steps/golden.json": "abe6ba696923c06e756df727fe21523c693934069f8ce9fd86c1f14e660ceb3d",
+    "fixtures/igibson_psc/golden.json": "a32d12e4fb002f51b115de7d681b268923424a29231cbb9e01161217ad0eb7dc",
+    "fixtures/igibson_success/golden.json": "31cf87d155d4451278e586de5fea1991b17c9714fcde3eb442ad2c86c060609e",
+    "fixtures/socnavbench_closest_pedestrian_distance/golden.json": "65275ab4d7a2b3a551d36a52772dee395d8d9f7bdbb3d616ae725db82d4d905a",
+    "fixtures/socnavbench_path_irregularity/golden.json": "475cb798b37fee7cfa5970df75d6aacc4fbed69749b65ad931b2028bc236c653",
+    "fixtures/socnavbench_path_length/golden.json": "ed569cede13e099254275cee307adf9be119809515870d5d8f11d975effac798",
+    "fixtures/socnavbench_path_length_ratio/golden.json": "8a8d6534fa7c3674bf06cb5273d8202ff3a794e4cf9decf4e9964723f26b3aa5",
+    "fixtures/socnavbench_robot_acceleration/golden.json": "d70bb7994816ff3c6b114736d6db589f83ca79484c24c3fe61e06160ea47e7b2",
+    "fixtures/socnavbench_robot_jerk/golden.json": "d8a9d4c8b143932c7ddb9a3dbcfdd13b89d54b268aec455d5020cd58f4c60b6f",
+    "fixtures/srpb_cumulative_heading_change/golden.json": "358b693a03bf22185eeeed71f7a6dec24a3915518334c47f2c04357a6d879678",
+    "fixtures/srpb_goal_reached/golden.json": "82738cbb644cc0b3edf0ae1b39cafd1d72463134db381ba36dbf23f158b8ca36",
+    "fixtures/srpb_heading_change_smoothness/golden.json": "eb6ba9c184aa06e21cd344abf9090576da39b7fe806d7183e04fc58e56a73abc",
+    "fixtures/srpb_motion_efficiency/golden.json": "b4f7790e4f8621869c8a1040336b5832ccab2b9eedb5b31bc3542332e73fb850",
+    "fixtures/srpb_path_linear_length/golden.json": "f16c6cc8113be7280c8f37eb35e8559631978b90d0bb65e23ecc33e9fbc1134e",
+    "fixtures/srpb_personal_space_intrusion/golden.json": "6ead9c89b9e973d29cb215e4c5733faca4c1bbee01eaf6c4ba6510ad276167b6",
+    "fixtures/srpb_velocity_smoothness/golden.json": "b14a6a48c6e13c39175dad51b49c22253872ac64485ab338dfc704a70ca5e114"
+  },
+  "package_version": "0.2.0a1",
+  "passed": true,
+  "profile_records_sha256": {
+    "src/socnav_metrology/profiles/crowdnav_collision.yaml": "97806b198be8f98f0c18be4d20007e48c6c6f44a6f987b2defb916914e525fae",
+    "src/socnav_metrology/profiles/crowdnav_danger_frequency.yaml": "c5017d36412954be63adef7403f171364f5c412361abc6f9f012cdf30d86d9d2",
+    "src/socnav_metrology/profiles/crowdnav_danger_min_separation.yaml": "dc0a91961a369501b5b99412c94d3dcbacf68ba06e595c78874ed9a5641d9952",
+    "src/socnav_metrology/profiles/crowdnav_pp_episode_outcome.yaml": "39032500232c82e88afb9c0582fac076c6d938f7eb5524bb1e1ab1102f16ccc0",
+    "src/socnav_metrology/profiles/crowdnav_pp_intrusion_ratio.yaml": "1ecb99d0e1c354243632e7799901d324466aba7e2d19deb9b39929d22792a3ed",
+    "src/socnav_metrology/profiles/crowdnav_pp_navigation_time.yaml": "d8b0e30eb47396dd95ff0ca4f4f96186a63877b76785e0fe75be578b2d6258f2",
+    "src/socnav_metrology/profiles/crowdnav_pp_path_length.yaml": "3c7434444510760621387e711adb154ec9d88a95fcf40f495c2776a6fb6dd3cf",
+    "src/socnav_metrology/profiles/crowdnav_pp_social_distance_during_intrusions.yaml": "2dd1eb454ca8bd997226aa8a13a5dab7812417317a5475f64a0c97e9a733f10c",
+    "src/socnav_metrology/profiles/crowdnav_success_nav_time.yaml": "0b6837534632b6c9d26cf5bef19f49233c9ca9b0e1d8e750d0dc96bf0de5d97f",
+    "src/socnav_metrology/profiles/hunav_avg_acceleration.yaml": "ca9208394cdd6263219de99e35ac1a683c99e5d1e2fbdfa7890bca7a17b30067",
+    "src/socnav_metrology/profiles/hunav_avg_overacceleration.yaml": "79647e081617ab02015d147b4cd10fa3ffe8f8d84f0d7272bfa58ad1b07708c8",
+    "src/socnav_metrology/profiles/hunav_cumulative_heading_changes.yaml": "386bdf77a493ac34f7e4f7b1f392d254547ef202474b01478c94d17d9a0a0613",
+    "src/socnav_metrology/profiles/hunav_intimate_space_intrusions.yaml": "3baf07dae5e458b479df4f5cd8ac29925710e6683a62a95ea363a1d5d225e91e",
+    "src/socnav_metrology/profiles/hunav_minimum_distance_to_people.yaml": "58cd09cf9408435a8f62616f540271f8951ac1033db9d11cb14142d9b2843273",
+    "src/socnav_metrology/profiles/hunav_path_efficiency.yaml": "a9793187b3c7687aaa15c91838e67ce44231a1ac3421f9a298902b62805a7d8e",
+    "src/socnav_metrology/profiles/hunav_path_irregularity.yaml": "2f535ae80f59581d7285dcd5f755458b70df60691460c0ebcc475ad410ebfc4a",
+    "src/socnav_metrology/profiles/hunav_person_on_robot_collision.yaml": "d52a9b8fa47dbdf035d50c5202b72f3714400b54272649d4f42e4a5b8338c600",
+    "src/socnav_metrology/profiles/hunav_personal_space_intrusions.yaml": "fd368cf5c5bdd2df92fcb13b06ce0c97164355f7c7698878e34e6e04b9dc6e99",
+    "src/socnav_metrology/profiles/hunav_robot_on_person_collision.yaml": "a386222861d94254ec70973823a7cafeca8006f2c194b32e7e47d989384bc106",
+    "src/socnav_metrology/profiles/hunav_robot_path_length.yaml": "58a3642f352a4d3f17e8be3dc7947a4018d19c0e31ba79d4e12a76e2fe151ced",
+    "src/socnav_metrology/profiles/hunav_social_space_intrusions.yaml": "e40f6cc7d5463dc63f5e7eb2340fa98cfebc226d1ef20e34749267a7e2befe3d",
+    "src/socnav_metrology/profiles/igibson_pedestrian_collision.yaml": "1b2e8b13f2ba607bf019631805ce68e22c6756008a56aea1ee1cb8bd2aba2797",
+    "src/socnav_metrology/profiles/igibson_personal_space_violation_steps.yaml": "d600763454b5e30d64f26dead41a30bb7422ea67e77dd4a7ec54021018e18796",
+    "src/socnav_metrology/profiles/igibson_psc.yaml": "e4acd6e62f47b62c0283ccf9b50b031755c0f267c29f4c185961cc765b1a90b4",
+    "src/socnav_metrology/profiles/igibson_success.yaml": "52a6a347a8d3c4e8b04cb4d6e3483a886ffc25578407609291f78bfd9d662b31",
+    "src/socnav_metrology/profiles/ref_jerk_vector.yaml": "16716d8664d8f6d6eb52d2fba27ea95bf717568aa03073bf014e7919779c8173",
+    "src/socnav_metrology/profiles/ref_min_sampled.yaml": "8a02adfb5b130f8e82127d1cbc37eaf314ece55a16f5c92db38c6c8e85d218b4",
+    "src/socnav_metrology/profiles/ref_min_segment.yaml": "7b74a6cc6873e0fb78b2d20875d63a263d6e24056d3b8e62a194d330767e29b8",
+    "src/socnav_metrology/profiles/ref_path_length.yaml": "e260348cce48723091c11660840f505a92950f3162be523f945ef893e2d71662",
+    "src/socnav_metrology/profiles/ref_path_ratio.yaml": "550db1cb50fd57aa26c77d8ca92d8871817b756cf5c2e78b403b583bfb725286",
+    "src/socnav_metrology/profiles/socnavbench_closest_pedestrian_distance.yaml": "7811e73999aebc4cb4ec672b97b503dd48c4dfc106fcba6a21625e84561e800f",
+    "src/socnav_metrology/profiles/socnavbench_path_irregularity.yaml": "fef17022dcf3aff1e0c612a989a02f1b23b9a1f0eed90745c71ba22f7275532f",
+    "src/socnav_metrology/profiles/socnavbench_path_length.yaml": "1889d9fbb779450a06fd66a5a6a7202c6a745f46d983b20277c6e8f50e1957c2",
+    "src/socnav_metrology/profiles/socnavbench_path_length_ratio.yaml": "3c019791e766ea8ba0fc4fb47d1df58a2e6aef314e765f72d43ba4831f36e577",
+    "src/socnav_metrology/profiles/socnavbench_robot_acceleration.yaml": "ec96e157098daaed57f855063326b646400856ae48616b2e62cac8dace9d49ea",
+    "src/socnav_metrology/profiles/socnavbench_robot_jerk.yaml": "ccbb7f621a768e260566c2ef765d12c5eedad2a70cb5f1a18fb7b2d141278438",
+    "src/socnav_metrology/profiles/srpb_cumulative_heading_change.yaml": "23b7e8e257c3911ed98e68c4c3d62e52aabb7f59d0c760e12b1c2e46e846bded",
+    "src/socnav_metrology/profiles/srpb_goal_reached.yaml": "10e53b67e7fd9023c8ee4a230767a85178d0534ec594b5a93db535706d1c2519",
+    "src/socnav_metrology/profiles/srpb_heading_change_smoothness.yaml": "baad53b3febc38ce467bf1d488c92f8c5946db600dcf8d90ad4122539cdd42c1",
+    "src/socnav_metrology/profiles/srpb_motion_efficiency.yaml": "83d87266059003933933c77d6a23779cc8cf4ec467298258424b509a810b152e",
+    "src/socnav_metrology/profiles/srpb_path_linear_length.yaml": "541733f1175cba259a8c83e8cd8686c7bf6cc2d20f21fb50034fcad278f9b9d2",
+    "src/socnav_metrology/profiles/srpb_personal_space_intrusion.yaml": "28f95ff397f70461e8fd0ebe802667e5caa3a4c85ef51e6c6c41b324ebe19bb1",
+    "src/socnav_metrology/profiles/srpb_velocity_smoothness.yaml": "09e9770063840f8e8251eb6064980c313fbbc7d8063f5d896b62f6ed8cb2489b"
+  },
+  "profiles": {
+    "hunav.avg_overacceleration@35c2d81fc0e8:contract1": {
+      "cases": {
+        "absolute_epoch_stamps": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "decreasing_timestamp": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "duplicate_timestamp": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "float32_message_speeds_100hz": {
+          "outcome": "diagnostic_only",
+          "release_status": "ok"
+        },
+        "float64_speeds_100hz": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "minimum_n2": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "n0": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "ZeroDivisionError"
+        },
+        "n1": {
+          "outcome": "documented_status",
+          "release_status": "unsupported",
+          "upstream": "value"
+        },
+        "negative_absolute_stamp": {
+          "outcome": "documented_status",
+          "release_status": "unsupported",
+          "upstream": "ValueError"
+        },
+        "negative_speeds": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "nonfinite_speed": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "stamp_beyond_int32_seconds": {
+          "outcome": "documented_status",
+          "release_status": "unsupported",
+          "upstream": "AssertionError"
+        },
+        "step_at_least_one_second": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "unequal_steps": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "v01_h10000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "v01_h400000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "v02_h10000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "v02_h400000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "v03_h10000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "v03_h400000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        }
+      },
+      "conformance_status_in_record": "faithful",
+      "counts": {
+        "diagnostic_only": 1,
+        "documented_status": 7,
+        "not_representable": 0,
+        "parity": 12
+      },
+      "max_abs_diff_over_parity_cases": 0.0,
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the upstream float64 operation order (dv/dt then /dt, np.abs accumulation, division by N); bitwise agreement is expected and 1e-12 only guards against platform libm differences",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float / numpy.float64 scalar accumulation"
+      }
+    },
+    "hunav.minimum_distance_to_people@35c2d81fc0e8:contract1": {
+      "cases": {
+        "agents_longer_than_robot": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "agents_shorter_than_robot": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "IndexError"
+        },
+        "coincident_centres": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "float32_message_radii": {
+          "outcome": "diagnostic_only",
+          "release_status": "ok"
+        },
+        "float64_radii_same_geometry": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "multiple_people_radii": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "no_people": {
+          "outcome": "documented_status",
+          "release_status": "upstream_error",
+          "upstream": "ValueError"
+        },
+        "nonfinite_position": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "overlap_clipped": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep75cm_h100000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep75cm_h10000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep75cm_h400000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep80cm_h100000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep80cm_h10000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep80cm_h400000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep85cm_h100000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep85cm_h10000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p01_sep85cm_h400000000_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "person_absent_some_frames": {
+          "outcome": "not_representable"
+        },
+        "single_person_positive": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "single_sample": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "touching": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "zero_radii": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        }
+      },
+      "conformance_status_in_record": "faithful",
+      "counts": {
+        "diagnostic_only": 1,
+        "documented_status": 4,
+        "not_representable": 1,
+        "parity": 17
+      },
+      "max_abs_diff_over_parity_cases": 0.0,
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot then person radius, max with 0.0, min); bitwise agreement is expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (math.sqrt)"
+      }
+    },
+    "socnavbench.path_irregularity@2724ea85ff22:contract1": {
+      "cases": {
+        "empty": {
+          "outcome": "not_representable"
+        },
+        "nonfinite_position": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "p01_robot_10hz_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p05_robot_10hz_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "single_point": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "single_point_origin_offset": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_101pt": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_aspirational_goal": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_explicit_endpoint_goal": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_far_origin_x1e6": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_goal_1x1x3": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_heading_changed": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_rotated": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_translated_x5": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_11pt_translated_y10": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "straight_3pt": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "two_column_input": {
+          "outcome": "not_representable"
+        },
+        "wrapper_success_goal_beyond_endpoint": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "wrapper_timeout_goal_beyond_endpoint": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        }
+      },
+      "conformance_status_in_record": "faithful",
+      "counts": {
+        "diagnostic_only": 0,
+        "documented_status": 1,
+        "not_representable": 2,
+        "parity": 17
+      },
+      "max_abs_diff_over_parity_cases": 0.0,
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "identical numpy operation sequence (vector differences, row sums, linalg.norm along rows, +1e-10, arccos, mean); arccos is ill-conditioned near +-1, so only an identical sequence is acceptable",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays"
+      }
+    },
+    "socnavbench.path_length_ratio@2724ea85ff22:contract1": {
+      "cases": {
+        "detour_2col": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "detour_2col_aspirational_goal": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "detour_2col_explicit_endpoint_goal": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "detour_3col_goal_2col": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "detour_3col_goal_3col": {
+          "outcome": "not_representable"
+        },
+        "detour_3col_omitted_goal": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "detour_translated": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "empty": {
+          "outcome": "not_representable"
+        },
+        "nonfinite_position": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "p01_robot_10hz_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p05_robot_10hz_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "single_point": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "nonfinite_output"
+        },
+        "stationary": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "nonfinite_output"
+        },
+        "straight_3pt_2col": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "wrapper_goal_at_endpoint": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "wrapper_goal_beyond_endpoint": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "zero_displacement_loop": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "nonfinite_output"
+        }
+      },
+      "conformance_status_in_record": "faithful",
+      "counts": {
+        "diagnostic_only": 0,
+        "documented_status": 1,
+        "not_representable": 2,
+        "parity": 14
+      },
+      "max_abs_diff_over_parity_cases": 0.0,
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "identical numpy operation sequence (diff, power, sum, sqrt, sum, +1e-5, linalg.norm, divide); bitwise agreement expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays"
+      }
+    },
+    "socnavbench.robot_jerk@2724ea85ff22:contract1": {
+      "cases": {
+        "cubic_straight_h10000000": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "cubic_straight_h100000000": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "cubic_straight_h50000000": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "cubic_straight_n8": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "cubic_straight_n8_far_origin": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "cubic_straight_n8_rotated": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "cubic_straight_n8_translated": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "empty_n0": {
+          "outcome": "not_representable"
+        },
+        "heading_values_changed": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "nonfinite_position": {
+          "outcome": "documented_status",
+          "release_status": "invalid_input",
+          "upstream": "value"
+        },
+        "p01_straight_2p5hz_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p05_arc_10hz_phase0": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p05_arc_float32_storage_h10000000": {
+          "outcome": "diagnostic_only",
+          "release_status": "ok"
+        },
+        "p05_arc_float32_storage_h50000000": {
+          "outcome": "diagnostic_only",
+          "release_status": "ok"
+        },
+        "p05_arc_float64_storage_h10000000": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "p05_arc_float64_storage_h50000000": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "quadratic_straight_h50000000": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "short_n1": {
+          "outcome": "documented_status",
+          "release_status": "unsupported",
+          "upstream": "IndexError"
+        },
+        "short_n2": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "short_n3": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "short_n4": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        },
+        "stationary_n10": {
+          "max_abs_diff": 0.0,
+          "outcome": "parity",
+          "release_status": "ok"
+        }
+      },
+      "conformance_status_in_record": "faithful",
+      "counts": {
+        "diagnostic_only": 2,
+        "documented_status": 2,
+        "not_representable": 1,
+        "parity": 17
+      },
+      "max_abs_diff_over_parity_cases": 0.0,
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the identical numpy operation sequence (three np.diff calls, each divided by the Python-float dt); bitwise agreement is expected; an operation reordering would produce differences up to 8 ulp(|x|)/h^3 (about 1.5e-8 on the far-origin case) and must be investigated, not absorbed",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays (float32 in the default simulator storage)"
+      }
+    }
+  },
+  "schema_version": 1,
+  "tests_run": 24
+}

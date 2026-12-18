@@ -1,0 +1,135 @@
+schema_version: 1
+id: srpb.heading_change_smoothness@92db40f9a069:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.srpb:heading_change_smoothness_native
+adapter: socnav_metrology.adapters_ext:srpb_heading_change_smoothness
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/rayvburn/srpb
+  commit: 92db40f9a069d8f4427a09548a32505b2ecf951d
+  path: srpb_evaluation/include/srpb_evaluation/metrics/heading_change_smoothness.h
+  class: srpb::evaluation::HeadingChangeSmoothness
+  lines:
+  - 8
+  - 43
+  sha256: efe19c625e74680d38ce9f013be9c758a055bb2e91b25975ba7f5c8934be176d
+  helpers:
+  - path: srpb_evaluation/src/rewinder.cpp
+    lines:
+    - 66
+    - 230
+    sha256: 16e072a1d7399a06c0a465c35017803119edfc0fb2c57e6f9434da67a00ab2d7
+    use: 'Rewinder::perform: N < 2 returns false before any handler; next-timestamp handler at samples 0..N-2 (dt
+      = t[k+1]-t[k]); last-timestamp handler at sample N-1'
+  - path: srpb_logger/include/srpb_logger/robot_data.h
+    sha256: e6faa89f197ad8c8bb093d4b29028ae91bf2b03c992c03056ef5b31fd5776426
+    use: getOrientationYaw / getVelocityTheta / getGoalOrientationYaw = tf2::getYaw of a quaternion built with setRPY(0,
+      0, value) (robot_logger.cpp robotFromString, lines 98-166)
+  - path: srpb_evaluation/src/main.cpp
+    sha256: 76dcf746b66ee27fa0832c902b1d1bafb2fe16a7c23bc84e00261d550c7e9955
+    use: default parameters (inspected); the file does not compile at this commit (line 98 uses the undeclared osc_vel_lin_x_threshold;
+      line 32 declares osc_vel_lin_xy_threshold)
+  licence: BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)
+caller_and_reporting_layer:
+  caller: srpb_evaluation/src/main.cpp constructs the metric class from parsed log files (inspected; the harness
+    stands in for main.cpp because main.cpp does not compile at the pinned commit)
+  summary_export: createResultsFile (srpb_evaluation/src/utils.cpp) writes getValue() with std::fixed setprecision(4);
+    printResults prints %.4f; the contract is the unrounded getter
+  input_transport: robot and people logs are text with fixed 4 decimals (people covariances 6); the contract consumes
+    supplied float64 values (fixture logger_text_p01_100hz documents the effect)
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- timestamps_ns
+- yaw_rate_radps
+channel_semantics:
+  yaw_rate_radps: robot angular velocity (twist.angular.z). NOT in the current data model. SRPB stores it as the
+    yaw of a quaternion (setRPY(0,0,w)) and reads it back with tf2::getYaw, so values outside (-pi, pi] rad/s wrap
+    (fixture yaw_rate_beyond_pi_wrap)
+  timestamps_ns: t = ns / 1e9
+semantics:
+  quantity: mean absolute angular acceleration
+  input_channel: angular velocity derived from the supplied yaw (central differences)
+  units: rad/s^2
+  aggregation: sum over N-1 steps / (N-1)
+  time_source: per-step dt
+native_output:
+  kind: scalar_float64
+  units: rad/s^2
+  formula: sum_k |w'[k+1]-w'[k]|/dt_k / (N-1), w' = getYaw(setRPY(0,0,w))
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+  timestamps: strictly increasing
+  yaw_rate: finite
+outside_domain_behavior:
+  one_sample: NaN (0/0)
+  zero_samples: 0.0 (unsigned wrap)
+  duplicate_timestamp: +inf or NaN
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: C++ double (IEEE binary64); libm hypot/sin/cos/atan2
+  rationale: the port repeats setRPY (sin/cos of w/2) and getYaw (atan2) with the same libm and the same step arithmetic;
+    bitwise agreement expected on the fixture platform; atol 1e-12 absorbs cross-platform libm ulp effects only
+known_limits:
+- Named 'heading change' but differentiates the logged angular velocity, not the heading.
+fixtures:
+- srpb_heading_change_smoothness__p01_2p5hz_phase0__v1
+- srpb_heading_change_smoothness__p01_10hz_phase0__v1
+- srpb_heading_change_smoothness__p01_100hz_phase0__v1
+- srpb_heading_change_smoothness__p02_2p5hz_phase0__v1
+- srpb_heading_change_smoothness__p02_10hz_phase0__v1
+- srpb_heading_change_smoothness__p02_100hz_phase0__v1
+- srpb_heading_change_smoothness__p03_2p5hz_phase0__v1
+- srpb_heading_change_smoothness__p03_10hz_phase0__v1
+- srpb_heading_change_smoothness__p03_100hz_phase0__v1
+- srpb_heading_change_smoothness__p04_2p5hz_phase0__v1
+- srpb_heading_change_smoothness__p04_10hz_phase0__v1
+- srpb_heading_change_smoothness__p04_100hz_phase0__v1
+- srpb_heading_change_smoothness__p05_2p5hz_phase0__v1
+- srpb_heading_change_smoothness__p05_10hz_phase0__v1
+- srpb_heading_change_smoothness__p05_100hz_phase0__v1
+- srpb_heading_change_smoothness__v01_10hz_phase0__v1
+- srpb_heading_change_smoothness__v01_100hz_phase0__v1
+- srpb_heading_change_smoothness__v02_10hz_phase0__v1
+- srpb_heading_change_smoothness__v02_100hz_phase0__v1
+- srpb_heading_change_smoothness__v03_10hz_phase0__v1
+- srpb_heading_change_smoothness__v03_100hz_phase0__v1
+- srpb_heading_change_smoothness__n2__v1
+- srpb_heading_change_smoothness__irregular_timestamps__v1
+- srpb_heading_change_smoothness__varying_yaw_rate_10hz__v1
+- srpb_heading_change_smoothness__yaw_rate_beyond_pi_wrap__v1
+fixture_files:
+- fixtures/srpb_heading_change_smoothness/golden.json
+documented_outside_domain_or_diagnostic_fixtures:
+- srpb_heading_change_smoothness__n1__v1
+- srpb_heading_change_smoothness__n0__v1
+- srpb_heading_change_smoothness__duplicate_timestamp__v1
+harness:
+  generator: dev/upstream_harness/srpb/generate_srpb_fixtures.py
+  build: dev/upstream_harness/srpb/build_harness.sh
+  notes: dev/upstream_harness/srpb/NOTES.md
+conformance:
+  status_basis: every advertised fixture matched the compiled upstream output (tests/test_srpb_conformance.py, tolerances predeclared in evidence/srpb-tolerance-predeclaration.json); promoted 2026-09-30
+native_parameters: {}
+parameters: {}
+requirements_native:
+  robot_channels:
+  - yaw_rate_radps
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+requirements:
+  robot_channels:
+  - xy_m
+  - yaw_rad
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+adapter_channel_rule: timestamps as float seconds; robot and people velocities from positions by central differences
+  (numpy.gradient); people heading = direction of that velocity (0 while stationary); zero pose covariance; robot
+  body-frame velocity = world velocity rotated by the robot yaw; angular velocity = gradient of the unwrapped yaw
+registered_from_draft: dev/upstream_harness/srpb/profile-drafts/srpb_heading_change_smoothness.yaml

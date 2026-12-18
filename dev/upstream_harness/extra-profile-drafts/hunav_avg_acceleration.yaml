@@ -1,0 +1,135 @@
+# DRAFT profile record (not bundled, not registered). Mirrors src/socnav_metrology/profiles/*.yaml;
+# the lead integrates the adapter and registers it. adapter is null until then.
+schema_version: 1
+id: hunav.avg_acceleration@35c2d81fc0e8:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.hunav:avg_acceleration_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_function_check
+draft_note: Not registered. Adapter and registration are left to integration.
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: avg_acceleration
+  lines:
+  - 698
+  - 725
+  helper_functions: []
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics via hunav_metrics.metrics['avg_acceleration'] (inspected,
+    not executed)
+  summary_export: metric[0] written to the results CSV (pandas.DataFrame.to_csv) without rounding
+  sequence_export: metric[1] written to the steps CSV only when len(metric) > 1 and its length equals the time-stamp count
+  record_truncation: check_data truncates agents and robot lists to their common length
+port:
+  revision: contract1-r1-draft
+  package_version: 0.1.0a2
+required_channels:
+- linear_vel_mps
+- timestamps_ns
+requirements:
+  robot_channels:
+  - xy_m
+  - linear_vel_mps
+  humans: optional_synchronized
+  time_grid: strictly_increasing
+  timestamp_domain: ros_time
+  min_samples: 2
+parameters: {}
+channel_semantics:
+  linear_vel_mps: supplied scalar robot speed (hunav_msgs/Agent.linear_vel); not derived from position; negative values
+    preserved
+  timestamps_ns: Agents header stamps (ROS time)
+  transport_dtype: float32 in ROS transport; fixture float32_message_speeds_100hz documents the effect
+semantics:
+  quantity: mean over N samples of |dv/dt|
+  input_channel: supplied scalar speed
+  units: m/s^2
+  aggregation: sum of N-1 absolute step values divided by N; signed per-step list with leading 0.0
+  time_source: Agents header stamps
+time_policy:
+  grid: strictly_increasing
+  step_seconds: Duration.nanoseconds / 1e9 (differs from avg_overacceleration's float(sec + nanosec/1e9) by one ulp for
+    some steps, e.g. 1000095866 ns)
+  duplicate_timestamps: rejected by release validation (upstream appends 0.0, skips the sum)
+  negative_or_int32_overflow_stamps: unsupported (upstream raises)
+native_output:
+  kind: heterogeneous_list
+  shape:
+  - scalar_mean
+  - signed_sequence_N
+  units: m/s^2
+  formula: a_i = (v_i - v_(i-1)) / dt_i; mean = sum |a_i| / N
+  rounding: none
+  added_summaries:
+    native_mean: metric[0]
+supported_domain:
+  minimum_samples: 2
+  timestamps: signed int64 ns, strictly increasing, 0 <= t < 2^31 s
+  scalar_speed: finite float64; negative values preserved
+  persons: optional; identical timestamps when present
+outside_domain_behavior:
+  one_sample: upstream returns [0.0, [0.0]]; release status unsupported (below_minimum_samples)
+  zero_samples: upstream raises ZeroDivisionError; release status invalid_input (empty_track)
+  duplicate_or_decreasing_stamps: upstream computes (0.0 or negative-dt values); release status invalid_input
+  negative_stamp: upstream raises ValueError (rclpy Time); release status unsupported
+  stamp_beyond_int32_seconds: message construction fails (builtin_interfaces int32); release unsupported
+  nonfinite_speed: upstream propagates NaN; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: Python float steps; numpy.float64 accumulation (np.abs)
+  rationale: the port repeats the upstream order (integer nanosecond difference / 1e9, dv/dt, np.abs accumulation from int
+    0, division by N); bitwise agreement is expected; 1e-12 only guards against platform differences
+applicable_observation_models:
+- speed_additive (E1-V)
+known_limits:
+- Divides N-1 step magnitudes by N samples (biased low by (N-1)/N).
+- Uses a different Duration-to-seconds path than avg_overacceleration in the same file.
+fixtures:
+- hunav_avg_acceleration__p01_2p5hz_phase0__v1
+- hunav_avg_acceleration__p01_10hz_phase0__v1
+- hunav_avg_acceleration__p01_100hz_phase0__v1
+- hunav_avg_acceleration__p02_2p5hz_phase0__v1
+- hunav_avg_acceleration__p02_10hz_phase0__v1
+- hunav_avg_acceleration__p02_100hz_phase0__v1
+- hunav_avg_acceleration__p03_2p5hz_phase0__v1
+- hunav_avg_acceleration__p03_10hz_phase0__v1
+- hunav_avg_acceleration__p03_100hz_phase0__v1
+- hunav_avg_acceleration__p04_2p5hz_phase0__v1
+- hunav_avg_acceleration__p04_10hz_phase0__v1
+- hunav_avg_acceleration__p04_100hz_phase0__v1
+- hunav_avg_acceleration__p05_2p5hz_phase0__v1
+- hunav_avg_acceleration__p05_10hz_phase0__v1
+- hunav_avg_acceleration__p05_100hz_phase0__v1
+- hunav_avg_acceleration__v01_2p5hz_phase0__v1
+- hunav_avg_acceleration__v01_100hz_phase0__v1
+- hunav_avg_acceleration__v02_2p5hz_phase0__v1
+- hunav_avg_acceleration__v02_100hz_phase0__v1
+- hunav_avg_acceleration__stationary_n10__v1
+- hunav_avg_acceleration__unequal_steps__v1
+- hunav_avg_acceleration__step_at_least_one_second__v1
+- hunav_avg_acceleration__absolute_epoch_stamps__v1
+- hunav_avg_acceleration__negative_speeds__v1
+- hunav_avg_acceleration__step_1000095866ns__v1
+- hunav_avg_acceleration__float64_speeds_100hz__v1
+fixture_files:
+- fixtures/hunav_avg_acceleration/golden.json
+conformance:
+  status_basis: pending integration; port-vs-fixture parity is checked by tests/test_e0_extra_conformance.py with the tolerances
+    predeclared in evidence/e0-extra-tolerance-predeclaration.json
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - hunav_avg_acceleration__single_sample__v1
+  - hunav_avg_acceleration__empty_n0__v1
+  - hunav_avg_acceleration__float32_message_speeds_100hz__v1
+  - hunav_avg_acceleration__duplicate_timestamp__v1
+  - hunav_avg_acceleration__decreasing_timestamp__v1
+  - hunav_avg_acceleration__negative_absolute_stamp__v1
+  - hunav_avg_acceleration__stamp_beyond_int32_seconds__v1
+  - hunav_avg_acceleration__nonfinite_speed__v1

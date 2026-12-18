@@ -1,0 +1,137 @@
+{
+  "command": "scripts/run_e4r_s45.py --data-dir <data-dir>/extracted_v1.1 --output results/core-v2/e4r-s45 --workers 24",
+  "core_v2_sha256": "b935d0c8728144a7b1f4984b89a79543fdfa1aa41fa60ab4393ba028554b43a8",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_min",
+    "ref_segment",
+    "crowdnav_danger",
+    "crowdnav_collision",
+    "crowdnav_pp_intrusion",
+    "crowdnav_pp_collision",
+    "igibson_violation",
+    "igibson_collision",
+    "srpb_violation",
+    "hunav_intimate",
+    "hunav_personal",
+    "hunav_collision",
+    "snb_closest"
+  ],
+  "expected_rows": 252,
+  "file_sha256": {
+    "300922_SC4A_R1": "417387576ba4b2c13e92ff679b5f97bfe5cda6da0cb03a27ca366106aa5b6eea",
+    "300922_SC4A_R2": "08e202ba118f88988a9a4c9ea9950c2fae6b47ca78b96b1b5146e5e16837fe54",
+    "300922_SC4A_R3": "b3d8436c828504eb1957cd3621e22d989acfd722b9ef76096bfcb59dc0ce2170",
+    "300922_SC4A_R4": "85661f6592fd19f54808e6d301606cce607aeaabc3be5a9a68c9803ae6a24c8c",
+    "300922_SC4B_R1": "548a3c2139e25d3db458ed8b64024b5f213f138ac3621f5e745c9dbc72dce81a",
+    "300922_SC4B_R2": "da1abe282bbbef195d007a3ca525823ac8e08ecfd05faba18c906823b8561354",
+    "300922_SC4B_R3": "0cee204d1f82406ee95b6d73e02f6ae2d5d85967986b6a2d7dd02b37c0353dda",
+    "300922_SC4B_R4": "1a491dbc0831d235d22f099d0c8965244364e693b37943db723536a723892f55",
+    "300922_SC5_R1": "dd161e30056c4cd34e8b2b98ed42b8d83f5f7baaa098a7e464cc0ce2c17b7968",
+    "300922_SC5_R2": "8a6ebd5435d9fe0f23aa007a701c3b03373c24a2f47c4bc914828b3e86071963",
+    "300922_SC5_R3": "f7982cec15afeb0b915fa1c8910622d2e19e5c417fa2c14cdb74a1d3ac8512d6",
+    "300922_SC5_R4": "34a6e51216aecc8b49d2928e67bf7f6a734b2526da888c0cb4c227870925794a"
+  },
+  "gate_assessment_sha256": "c0ade46f46cfdebc0b00687923aa0205427438cf275c964a915f83eea3e0366f",
+  "optional_evaluations_skipped": [],
+  "outputs_sha256": {
+    "e4r_disagreement.csv": "0f7d5d4a65edc472d6a5cfab5a3a9cd03921583189e3c11050aefc6bd37e6d9b",
+    "e4r_verdict_counts.csv": "60ecd0e10cbbe89bed4ddd5903764fbfb041e000127707762f6f0dc73c2e43df",
+    "rows.csv.gz": "c3f20d6ba92dd6b56ad496c2c2a17fd716f8136c9a5603f4f58cdf9faecd7241"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "e2-v2-s45",
+  "protocol_sha256": "427dde24ff6dd4b6316b663197684644e7205977f54ebbc6525da17231555569",
+  "radius_m_assumed": 0.3,
+  "rates_hz": [
+    2.5,
+    5,
+    10,
+    20,
+    25,
+    50,
+    100
+  ],
+  "recordings": 12,
+  "reported_separately_from": "results/core-v2/e4r (Scenario 3); no pooled summary",
+  "rows": 252,
+  "rows_reconcile": true,
+  "rules_from": "experiments/core-v2.yaml verdicts_real",
+  "runner_sha256": {
+    "scripts/run_e2.py": "3f301b50f75d5b6a78039fa86fc050a252414ac1d956a1cb776bf7805d97c780",
+    "scripts/run_e2_s45.py": "2f7eff7b2d682047d5417fb5c1905d811c9cfc8a230a8191ca0eefce9806d7a0",
+    "scripts/run_e4.py": "1c8e3a42387c1cad7c5451a2840e45cf3fbad14069219b849aa8532f649770b4",
+    "scripts/run_e4r_s45.py": "d3e87427972c9152389632f13a71b5e7f2d1f6c8f787fbf8134ba103b0ebf694"
+  },
+  "runtime_s": 1.27,
+  "schema_version": 1,
+  "selection_log_sha256": "38cf04f61ca96b9cd40204c6f20db2c14ab5f0f0cae67286dabbb4ae89dff437",
+  "started_at_utc": "2026-12-16T06:34:18Z",
+  "status_counts": {
+    "crowdnav_collision": {
+      "ok": 252
+    },
+    "crowdnav_danger": {
+      "ok": 252
+    },
+    "crowdnav_pp_collision": {
+      "ok": 216,
+      "unsupported": 36
+    },
+    "crowdnav_pp_intrusion": {
+      "ok": 216,
+      "unsupported": 36
+    },
+    "hunav_collision": {
+      "ok": 252
+    },
+    "hunav_intimate": {
+      "ok": 252
+    },
+    "hunav_min": {
+      "ok": 252
+    },
+    "hunav_personal": {
+      "ok": 252
+    },
+    "igibson_collision": {
+      "ok": 252
+    },
+    "igibson_violation": {
+      "ok": 252
+    },
+    "ref_segment": {
+      "ok": 252
+    },
+    "snb_closest": {
+      "ok": 252
+    },
+    "srpb_violation": {
+      "ok": 252
+    }
+  },
+  "summary": {
+    "intrusion_disagree_by_rate": {
+      "10.0": 16,
+      "100.0": 16,
+      "2.5": 11,
+      "20.0": 16,
+      "25.0": 16,
+      "5.0": 14,
+      "50.0": 16
+    },
+    "windows": 36
+  },
+  "task": "E4-R-S45",
+  "windows": 36,
+  "windows_by_scenario": {
+    "Scenario_4": 24,
+    "Scenario_5": 12
+  },
+  "workers": 24
+}

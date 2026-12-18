@@ -1,0 +1,241 @@
+{
+  "demo": {
+    "command": [
+      "<scratch>/final/fresh-3.12/venv/bin/snm",
+      "demo",
+      "--output",
+      "<scratch>/final/fresh-3.12/demo-output"
+    ],
+    "elapsed_s": 0.303,
+    "exit_code": 0,
+    "expected_lines_present": {
+      "10 Hz: 9.090909": true,
+      "20 Hz: 19.047619": true,
+      "5 Hz: 4.166667": true
+    },
+    "limit_s": 300.0,
+    "observed_means": {
+      "10 Hz": "9.090909",
+      "20 Hz": "19.047619",
+      "5 Hz": "4.166667"
+    },
+    "outputs": {
+      "manifest.json": {
+        "external_dependencies": {
+          "dataset": false,
+          "network": false,
+          "ros": false,
+          "upstream_repositories": false
+        },
+        "sha256": "ebe1c60f1ab5047e60c02334494b5675a24bc3a220e59916c7d44fe3f0b9883a",
+        "strict_json": true
+      },
+      "results.json": {
+        "native_means_full_precision": [
+          4.166666666666667,
+          9.090909090909092,
+          19.047619047619044,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sha256": "b8cec93f47b44eeb127bb1fcfddded0ab7600dc5788c8edd2b1bb8ec2eb14d87",
+        "signatures": [
+          "snm-signature-v1|profile=hunav.avg_overacceleration%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=5Hz|channel=supplied_scalar_speed|sigma=unknown|tau=unknown|agent_cov=unknown|aggregation=native_mean_abs|rounding=none|resampling=none|time_grid_sha256=0e428ff3c40319c9f644e33e3cc98b59e59c17c1b4763b8b8b53bd2ca650d79e|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1",
+          "snm-signature-v1|profile=hunav.avg_overacceleration%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=10Hz|channel=supplied_scalar_speed|sigma=unknown|tau=unknown|agent_cov=unknown|aggregation=native_mean_abs|rounding=none|resampling=none|time_grid_sha256=d21d3c647d3678913ef225fa16af03d475f4c5b635625e202148a4717c5fb423|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1",
+          "snm-signature-v1|profile=hunav.avg_overacceleration%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=20Hz|channel=supplied_scalar_speed|sigma=unknown|tau=unknown|agent_cov=unknown|aggregation=native_mean_abs|rounding=none|resampling=none|time_grid_sha256=bb2bd66409670c8ca9a5fbbf38c2c953d657cda23ccad74f71a72f6d1ba0936e|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1",
+          "snm-signature-v1|profile=socnavbench.path_irregularity%402724ea85ff22%3Acontract1|contract=contract1|rate=10Hz|channel=position_heading|sigma=unknown|tau=unknown|agent_cov=unknown|aggregation=native_mean_angle|rounding=none|resampling=none|time_grid_sha256=d21d3c647d3678913ef225fa16af03d475f4c5b635625e202148a4717c5fb423|params_sha256=3580737cc7570e275bfd5461be7a7587598fa44918744c6a46a53cea2771a951|lib=0.2.0a1",
+          "snm-signature-v1|profile=socnavbench.path_irregularity%402724ea85ff22%3Acontract1|contract=contract1|rate=10Hz|channel=position_heading|sigma=unknown|tau=unknown|agent_cov=unknown|aggregation=native_mean_angle|rounding=none|resampling=none|time_grid_sha256=d21d3c647d3678913ef225fa16af03d475f4c5b635625e202148a4717c5fb423|params_sha256=3580737cc7570e275bfd5461be7a7587598fa44918744c6a46a53cea2771a951|lib=0.2.0a1",
+          "snm-signature-v1|profile=hunav.minimum_distance_to_people%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=2.5Hz|channel=position_radius|sigma=0|tau=none|agent_cov=none|aggregation=native_min_clipped|rounding=none|resampling=none|time_grid_sha256=f9048d915f03f945f0b0d7cfa6db149bc7d722a20e3a7bca4ba7eb1529ab9834|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1",
+          "snm-signature-v1|profile=hunav.minimum_distance_to_people%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=2.5Hz|channel=position_radius|sigma=0.05m_per_axis|tau=iid|agent_cov=independent_agents_axes|aggregation=native_min_clipped|rounding=none|resampling=none|time_grid_sha256=f9048d915f03f945f0b0d7cfa6db149bc7d722a20e3a7bca4ba7eb1529ab9834|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1",
+          "snm-signature-v1|profile=hunav.minimum_distance_to_people%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=100Hz|channel=position_radius|sigma=0|tau=none|agent_cov=none|aggregation=native_min_clipped|rounding=none|resampling=none|time_grid_sha256=4784eb88880c76ea920da9f9520b095576b918b8c7ddae5bbdab3cf346bdd38a|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1",
+          "snm-signature-v1|profile=hunav.minimum_distance_to_people%4035c2d81fc0e8%3Acontract1|contract=contract1|rate=100Hz|channel=position_radius|sigma=0.05m_per_axis|tau=iid|agent_cov=independent_agents_axes|aggregation=native_min_clipped|rounding=none|resampling=none|time_grid_sha256=4784eb88880c76ea920da9f9520b095576b918b8c7ddae5bbdab3cf346bdd38a|params_sha256=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a|lib=0.2.0a1"
+        ],
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "strict_json": true
+      }
+    },
+    "stdout": "hunav.avg_overacceleration@35c2d81fc0e8:contract1\n5 Hz: 4.166667\n10 Hz: 9.090909\n20 Hz: 19.047619\n  (supplied speed s(t)=1+t over 1 s: physical jerk is 0; this is HuNav's legacy quantity)\n\nsocnavbench.path_irregularity@2724ea85ff22:contract1\npath (0,0)->(2,0), 11 samples: 0.285614 rad\nsame path shifted +10 m in y: 1.489462 rad\n\nhunav.minimum_distance_to_people@35c2d81fc0e8:contract1\n  P01 opposing pass (core-v1 trial 0), analytic minimum clearance 0.200 m\n2.5 Hz: clean 0.2025 m; with 0.05 m i.i.d. position error 0.2112 m\n100 Hz: clean 0.2000 m; with 0.05 m i.i.d. position error 0.1189 m\n\nresults: <scratch>/final/fresh-3.12/demo-output/results.json\nmanifest: <scratch>/final/fresh-3.12/demo-output/manifest.json\n"
+  },
+  "environment": {
+    "base_interpreter": "/usr/bin/python3.12",
+    "dependency_versions": {
+      "PyYAML": "6.0.3",
+      "numpy": "2.5.3",
+      "socnav-metrology": "0.2.0a1"
+    },
+    "fresh_venv_created_by": "python -m venv --clear (new directory, removed first if present)",
+    "implementation": "CPython",
+    "packages_after_install": {
+      "PyYAML": "6.0.3",
+      "numpy": "2.5.3",
+      "pip": "24.0",
+      "socnav-metrology": "0.2.0a1"
+    },
+    "packages_before_install": {
+      "pip": "24.0"
+    },
+    "python": "3.12.3",
+    "pythonpath_cleared": true,
+    "system_site_packages": false,
+    "user_site_disabled": true
+  },
+  "failures": [],
+  "finished_at_utc": "2026-10-02T07:33:18Z",
+  "host": {
+    "driver_python": "3.12.3",
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39"
+  },
+  "install": {
+    "import_path": "<scratch>/final/fresh-3.12/venv/lib/python3.12/site-packages/socnav_metrology/__init__.py",
+    "imported_from_venv": true
+  },
+  "network": {
+    "downloaded_distributions": [
+      "numpy-2.5.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "network_required_for_dependencies": true,
+    "offline_install_possible": false,
+    "pip_cache_disabled": true
+  },
+  "result": "pass",
+  "schema_version": 1,
+  "started_at_utc": "2026-10-02T07:33:14Z",
+  "steps": {
+    "create_venv": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "venv",
+        "--clear",
+        "<scratch>/final/fresh-3.12/venv"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 1.371,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/01-create-venv.log"
+    },
+    "demo": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/snm",
+        "demo",
+        "--output",
+        "<scratch>/final/fresh-3.12/demo-output"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.303,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/09-snm-demo.log"
+    },
+    "freeze_after": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/python",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.155,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/06-pip-list-after.log"
+    },
+    "freeze_before": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/python",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.16,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/03-pip-list-before.log"
+    },
+    "import_location": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/python",
+        "-c",
+        "import socnav_metrology,numpy,yaml;print(socnav_metrology.__file__)"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.119,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/07-import-location.log"
+    },
+    "install": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "<artifact>/dist/socnav_metrology-0.2.0a1-py3-none-any.whl"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 1.84,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/05-pip-install.log"
+    },
+    "interpreter": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/python",
+        "-c",
+        "import json,sys,platform;print(json.dumps({'version':platform.python_version(),'implementation':platform.python_implementation(),'executable':sys.executable,'prefix':sys.prefix,'base_prefix':sys.base_prefix,'no_user_site':sys.flags.no_user_site,'path':sys.path}))"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.013,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/02-interpreter.log"
+    },
+    "offline_probe": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-cache-dir",
+        "--dry-run",
+        "<artifact>/dist/socnav_metrology-0.2.0a1-py3-none-any.whl"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.185,
+      "exit_code": 1,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/04-offline-probe.log"
+    },
+    "version": {
+      "command": [
+        "<scratch>/final/fresh-3.12/venv/bin/snm",
+        "--version"
+      ],
+      "cwd": "<scratch>/final/fresh-3.12",
+      "elapsed_s": 0.123,
+      "exit_code": 0,
+      "log": "<artifact>/evidence/release-clean-install-2026-10-02-py312/08-snm-version.log"
+    }
+  },
+  "task": "VS1-007",
+  "tests": null,
+  "wheel": {
+    "path": "dist/socnav_metrology-0.2.0a1-py3-none-any.whl",
+    "sha256": "9db2daa97d35893199d3a355b1384f7900756897d3e8e45280fda38e7617197a",
+    "size_bytes": 229578
+  }
+}

@@ -1,0 +1,15 @@
+,,n_category_above,n_category_above,n_category_above,n_category_above,n_category_above,n_category_above,n_category_above,n_category_below,n_category_below,n_category_below,n_category_below,n_category_below,n_category_below,n_category_below,n_category_boundary,n_category_boundary,n_category_boundary,n_category_boundary,n_category_boundary,n_category_boundary,n_category_boundary
+rate_hz,,2.5,5.0,10.0,20.0,25.0,50.0,100.0,2.5,5.0,10.0,20.0,25.0,50.0,100.0,2.5,5.0,10.0,20.0,25.0,50.0,100.0
+evaluation,condition,,,,,,,,,,,,,,,,,,,,,
+hunav_min,σ=0,100,100,100,100,100,100,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+hunav_min,σ=0.05 exp_tau0.2,76,59,47,36,32,29,27,24,41,53,64,68,71,73,0,0,0,0,0,0,0
+hunav_min,σ=0.05 exp_tau1,73,54,47,39,37,36,34,27,46,53,61,63,64,66,0,0,0,0,0,0,0
+hunav_min,σ=0.05 iid,77,48,20,9,3,0,0,23,52,80,91,97,100,100,0,0,0,0,0,0,0
+ref_min_sampled,σ=0,100,100,100,100,100,100,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ref_min_sampled,σ=0.05 exp_tau0.2,76,59,47,36,32,29,27,24,41,53,64,68,71,73,0,0,0,0,0,0,0
+ref_min_sampled,σ=0.05 exp_tau1,73,54,47,39,37,36,34,27,46,53,61,63,64,66,0,0,0,0,0,0,0
+ref_min_sampled,σ=0.05 iid,77,48,20,9,3,0,0,23,52,80,91,97,100,100,0,0,0,0,0,0,0
+ref_min_segment,σ=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100,100,100,100,100,100
+ref_min_segment,σ=0.05 exp_tau0.2,49,49,44,36,32,29,27,51,51,56,64,68,71,73,0,0,0,0,0,0,0
+ref_min_segment,σ=0.05 exp_tau1,49,45,45,39,37,36,34,51,55,55,61,63,64,66,0,0,0,0,0,0,0
+ref_min_segment,σ=0.05 iid,57,41,20,9,3,0,0,43,59,80,91,97,100,100,0,0,0,0,0,0,0

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "units": {
+    "position": "m",
+    "time": "s",
+    "linear_speed": "m/s",
+    "angle": "rad",
+    "radius": "m"
+  },
+  "coordinate_frame": "analytic_cartesian",
+  "source": "protocol core-v1 scenario P01 (opposing straight pass), phase 0, 10 Hz, no injected error",
+  "body_reference_point": "footprint centre; circular footprints of radius 0.30 m",
+  "timestamp_source": "analytic; used as Agents header stamps by the HuNav adapter",
+  "preprocessing": "none",
+  "synchronization": "identical robot and person timestamp arrays",
+  "channel_provenance": {
+    "timestamp_s": "analytic",
+    "x_m": "analytic",
+    "y_m": "analytic",
+    "yaw_rad": "analytic",
+    "linear_vel_mps": "analytic supplied scalar channel",
+    "radius_m": "declared",
+    "goal": "clean endpoint of the window"
+  }
+}

@@ -1,0 +1,71 @@
+evaluation,construct,rate_hz,n_windows,n_valid,n_verdict
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,2.5,39,0,0
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,5,39,0,0
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,10,39,0,0
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,20,39,39,0
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,25,39,0,0
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,50,39,0,0
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,100,39,39,0
+crowdnav_collision,collision: swept edge distance < 0,2.5,39,0,0
+crowdnav_collision,collision: swept edge distance < 0,5,39,0,0
+crowdnav_collision,collision: swept edge distance < 0,10,39,0,0
+crowdnav_collision,collision: swept edge distance < 0,20,39,39,0
+crowdnav_collision,collision: swept edge distance < 0,25,39,0,0
+crowdnav_collision,collision: swept edge distance < 0,50,39,0,0
+crowdnav_collision,collision: swept edge distance < 0,100,39,39,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,2.5,39,0,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,5,39,39,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,10,39,39,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,20,39,39,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,25,39,39,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,50,39,39,0
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,100,39,39,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,2.5,39,0,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,5,39,39,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,10,39,39,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,20,39,39,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,25,39,39,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,50,39,39,0
+crowdnav_pp_collision,collision: sampled edge distance < 0,100,39,39,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,2.5,39,0,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,5,39,0,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,10,39,39,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,20,39,39,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,25,39,0,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,50,39,39,0
+igibson_violation,personal-space violation: centre distance < 0.5 m,100,39,39,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),2.5,39,0,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),5,39,0,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),10,39,39,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),20,39,39,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),25,39,0,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),50,39,39,0
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),100,39,39,0
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,2.5,39,39,6
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,5,39,39,6
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,10,39,39,6
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,20,39,39,7
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,25,39,39,7
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,50,39,39,7
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,100,39,39,7
+hunav_intimate,intimate zone: edge distance < 0.45 m,2.5,39,39,0
+hunav_intimate,intimate zone: edge distance < 0.45 m,5,39,39,0
+hunav_intimate,intimate zone: edge distance < 0.45 m,10,39,39,0
+hunav_intimate,intimate zone: edge distance < 0.45 m,20,39,39,0
+hunav_intimate,intimate zone: edge distance < 0.45 m,25,39,39,0
+hunav_intimate,intimate zone: edge distance < 0.45 m,50,39,39,0
+hunav_intimate,intimate zone: edge distance < 0.45 m,100,39,39,0
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",2.5,39,39,13
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",5,39,39,13
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",10,39,39,13
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",20,39,39,13
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",25,39,39,13
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",50,39,39,13
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",100,39,39,13
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),2.5,39,39,0
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),5,39,39,0
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),10,39,39,0
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),20,39,39,0
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),25,39,39,0
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),50,39,39,0
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),100,39,39,0

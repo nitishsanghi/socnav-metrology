@@ -1,0 +1,115 @@
+# DRAFT profile record (not bundled, not registered). Mirrors src/socnav_metrology/profiles/*.yaml;
+# the lead integrates the adapter and registers it. adapter is null until then.
+schema_version: 1
+id: socnavbench.path_length@2724ea85ff22:contract1
+family: path_geometry
+implementation: socnav_metrology.metrics.socnavbench:episode_path_length_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_function_check
+draft_note: Not registered. Adapter and registration are left to integration.
+source:
+  repository: https://github.com/CMU-TBD/SocNavBench
+  commit: 2724ea85ff22ca61a88ee95285dfc3fa056656c6
+  path: metrics/metrics_sim_utils.py
+  function: path_length
+  lines:
+  - 146
+  - 157
+  sha256: d17c83dbaa5f0b3c3a99968b61c6aae5c39985ca121b6e4310a6406aebf26e1e
+  licence: MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)
+  helpers:
+  - trajectory/trajectory.py Trajectory.position_and_heading_nk3 (379-387), sha256 b71612f46e7aa61b0f6a9b5a7ad298c6beb4eee7aa6b5e2f7753d45e69052ef1
+  - metrics/cost_functions.py path_length (76-81), sha256 c6cd33bab0c63f4d1a914585d84f0e25c1547fbc5127608162b9111f25e3fc90
+caller_and_reporting_layer:
+  caller: simulators/simulator.py Simulator.generate_episode_score_report dispatches metrics_sim_utils.path_length (inspected)
+  export: returned value stored in the pickled episode_score dict without rounding or reduction
+port:
+  revision: contract1-r1-draft
+  package_version: 0.1.0a2
+required_channels:
+- xy_m
+requirements:
+  robot_channels:
+  - xy_m
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+parameters: {}
+relation_to_cost_function: 'metrics_sim_utils.path_length squeezes position_and_heading_nk3, drops the heading column and
+  calls cost_functions.path_length (same body), which would drop a heading column itself; for N >= 2 both layers perform
+  the identical numpy sequence (diff, power 2, row sum, sqrt, sum). They differ only for one sample: the wrapper raises
+  IndexError, the cost function returns 0.0 (diagnostic fixtures cost_function_*). The existing port path_length_native
+  is the cost function; episode_path_length_native is the wrapper contract.'
+channel_semantics:
+  xy_m: robot position trajectory; heading dropped
+  timestamps_ns: not used (sample order only)
+semantics:
+  quantity: polyline length of the stored robot trajectory
+  input_channel: position
+  units: m
+  aggregation: np.sum of N-1 segment lengths
+  time_source: sample order
+native_output:
+  kind: scalar_float64
+  shape: []
+  units: m
+  formula: sum(sqrt(sum(diff(xy)^2, axis=1)))
+  rounding: none
+  added_summaries:
+    native_value: the scalar
+supported_domain:
+  minimum_samples: 2
+  positions: finite float64 supplied values
+outside_domain_behavior:
+  one_sample: wrapper raises IndexError (np.squeeze leaves a 1-D array before [:, :-1]); release status unsupported (cost_functions.path_length
+    alone would return 0.0)
+  zero_samples: upstream returns 0.0; release status invalid_input (empty_track)
+  nonfinite_position: upstream propagates NaN; release status invalid_input
+  float32_storage: simulator float32 storage returns numpy.float32; fixture p05_float32_storage_100hz
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: numpy.float64 for supplied float64 arrays
+  rationale: identical numpy operation sequence (diff, power, row sum, sqrt, pairwise np.sum); bitwise agreement expected
+applicable_observation_models:
+- position_additive (E1-P)
+known_limits:
+- Chord length of the samples (P05 arc 6.3932/6.3996/6.4000 m at 2.5/10/100 Hz; analytic 6.4 m).
+fixtures:
+- socnavbench_path_length__p01_2p5hz_phase0__v1
+- socnavbench_path_length__p01_10hz_phase0__v1
+- socnavbench_path_length__p01_100hz_phase0__v1
+- socnavbench_path_length__p02_2p5hz_phase0__v1
+- socnavbench_path_length__p02_10hz_phase0__v1
+- socnavbench_path_length__p02_100hz_phase0__v1
+- socnavbench_path_length__p03_2p5hz_phase0__v1
+- socnavbench_path_length__p03_10hz_phase0__v1
+- socnavbench_path_length__p03_100hz_phase0__v1
+- socnavbench_path_length__p04_2p5hz_phase0__v1
+- socnavbench_path_length__p04_10hz_phase0__v1
+- socnavbench_path_length__p04_100hz_phase0__v1
+- socnavbench_path_length__p05_2p5hz_phase0__v1
+- socnavbench_path_length__p05_10hz_phase0__v1
+- socnavbench_path_length__p05_100hz_phase0__v1
+- socnavbench_path_length__straight_3pt__v1
+- socnavbench_path_length__detour_3pt__v1
+- socnavbench_path_length__detour_3pt_heading_changed__v1
+- socnavbench_path_length__detour_3pt_translated__v1
+- socnavbench_path_length__stationary_n10__v1
+- socnavbench_path_length__short_n2__v1
+- socnavbench_path_length__straight_11pt_far_origin_x1e6__v1
+fixture_files:
+- fixtures/socnavbench_path_length/golden.json
+conformance:
+  status_basis: pending integration; port-vs-fixture parity is checked by tests/test_e0_extra_conformance.py with the tolerances
+    predeclared in evidence/e0-extra-tolerance-predeclaration.json
+  scope: episode-score wrapper executed by AST extraction with documented simulator substitutes; not a full simulator run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - socnavbench_path_length__short_n1__v1
+  - socnavbench_path_length__empty_n0__v1
+  - socnavbench_path_length__nonfinite_position__v1
+  - socnavbench_path_length__p05_float32_storage_100hz__v1
+  - socnavbench_path_length__cost_function_detour_3col__v1
+  - socnavbench_path_length__cost_function_single_point__v1

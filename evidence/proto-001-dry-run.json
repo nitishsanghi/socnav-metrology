@@ -1,0 +1,119 @@
+{
+  "command": "python scripts/protocol_dry_run.py",
+  "created_at_utc": "2026-12-16T06:34:20Z",
+  "declared": {
+    "core_totals": [
+      79800,
+      64400
+    ],
+    "e1_position": [
+      42000,
+      35000
+    ],
+    "e1_velocity": [
+      25200,
+      21000
+    ],
+    "e3": [
+      12600,
+      8400
+    ]
+  },
+  "dry_run": {
+    "core_totals_main": {
+      "nominal": 79800,
+      "unique": 64400
+    },
+    "e1-position": {
+      "main": {
+        "nominal": 42000,
+        "unique": 35000
+      },
+      "main_trial_ids": [
+        0,
+        99
+      ],
+      "pilot": {
+        "nominal": 4200,
+        "unique": 3500
+      },
+      "pilot_trial_ids": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009
+      ]
+    },
+    "e1-velocity": {
+      "main": {
+        "nominal": 25200,
+        "unique": 21000
+      },
+      "main_trial_ids": [
+        0,
+        99
+      ],
+      "pilot": {
+        "nominal": 2520,
+        "unique": 2100
+      },
+      "pilot_trial_ids": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009
+      ]
+    },
+    "e3": {
+      "main": {
+        "nominal": 12600,
+        "unique": 8400
+      },
+      "main_trial_ids": [
+        0,
+        99
+      ],
+      "pilot": {
+        "nominal": 1260,
+        "unique": 840
+      },
+      "pilot_trial_ids": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009
+      ]
+    }
+  },
+  "environment": {
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0",
+    "numpy": "2.4.6",
+    "python": "3.11.16"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "experiments/core-v1.yaml",
+  "protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "schema_sha256": "0944a47fb3683c6189b1d9dcf79ac64630278c40ea5ba7b4d823fb061037ae60",
+  "schema_version": 1,
+  "valid": true,
+  "validation_errors": []
+}

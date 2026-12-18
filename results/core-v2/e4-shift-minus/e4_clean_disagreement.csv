@@ -1,0 +1,8 @@
+rate_hz,intrusion_disagree,collision_disagree,n_encounters
+2.5,91,32,185
+5,98,32,185
+10,96,32,185
+20,95,32,185
+25,95,32,185
+50,95,32,185
+100,94,32,185

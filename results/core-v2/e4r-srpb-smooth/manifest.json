@@ -1,0 +1,93 @@
+{
+  "command": "scripts/run_e4.py --real --config experiments/core-v2-srpb-smooth.yaml --data-dir ../data/thor-magni/extracted_v1.1 --output results/core-v2/e4r-srpb-smooth --workers 24",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "evaluations": [
+    "hunav_min",
+    "ref_segment",
+    "crowdnav_danger",
+    "crowdnav_collision",
+    "crowdnav_pp_intrusion",
+    "crowdnav_pp_collision",
+    "igibson_violation",
+    "igibson_collision",
+    "srpb_violation",
+    "hunav_intimate",
+    "hunav_personal",
+    "hunav_collision",
+    "snb_closest"
+  ],
+  "optional_evaluations_skipped": [],
+  "outputs_sha256": {
+    "e4r_disagreement.csv": "726e9f3e693d786180cd92f219b1c9c4017ec90c44611a98c718635786c80a23",
+    "e4r_verdict_counts.csv": "97db48fb5c6bb99823357a8e56a873013a8fe7b247af218a0953f1a6d17f622c",
+    "rows.csv.gz": "625776e31e09e7756b81902605817de5f6794001a1d13d2308d852a7beb80a71"
+  },
+  "package_version": "0.2.0a1",
+  "protocol": "core-v2",
+  "protocol_sha256": "1c93909dd24049bd0f3533fe21997c71db867dc0f3c46c29b2a0573bac0dcb2b",
+  "rows": 273,
+  "runtime_s": 1.56,
+  "schema_version": 1,
+  "started_at_utc": "2026-12-16T06:27:05Z",
+  "status_counts": {
+    "crowdnav_collision": {
+      "ok": 273
+    },
+    "crowdnav_danger": {
+      "ok": 273
+    },
+    "crowdnav_pp_collision": {
+      "ok": 234,
+      "unsupported": 39
+    },
+    "crowdnav_pp_intrusion": {
+      "ok": 234,
+      "unsupported": 39
+    },
+    "hunav_collision": {
+      "ok": 273
+    },
+    "hunav_intimate": {
+      "ok": 273
+    },
+    "hunav_min": {
+      "ok": 273
+    },
+    "hunav_personal": {
+      "ok": 273
+    },
+    "igibson_collision": {
+      "ok": 273
+    },
+    "igibson_violation": {
+      "ok": 273
+    },
+    "ref_segment": {
+      "ok": 273
+    },
+    "snb_closest": {
+      "ok": 273
+    },
+    "srpb_violation": {
+      "ok": 273
+    }
+  },
+  "summary": {
+    "intrusion_disagree_by_rate": {
+      "10.0": 6,
+      "100.0": 6,
+      "2.5": 6,
+      "20.0": 6,
+      "25.0": 6,
+      "5.0": 6,
+      "50.0": 6
+    },
+    "windows": 39
+  },
+  "task": "E4-R",
+  "workers": 24
+}

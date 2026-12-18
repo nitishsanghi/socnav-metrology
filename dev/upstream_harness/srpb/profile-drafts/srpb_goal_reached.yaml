@@ -1,0 +1,146 @@
+schema_version: 1
+id: srpb.goal_reached@92db40f9a069:contract1
+family: task_success
+implementation: socnav_metrology.metrics.srpb:goal_reached_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_compiled_upstream
+draft_note: Not registered. Adapter, data-model channels and conformance promotion are left to integration.
+source:
+  repository: https://github.com/rayvburn/srpb
+  commit: 92db40f9a069d8f4427a09548a32505b2ecf951d
+  path: srpb_evaluation/include/srpb_evaluation/metrics/goal_reached.h
+  class: srpb::evaluation::GoalReached
+  lines:
+  - 11
+  - 68
+  sha256: b6a8275154af88c48cd46fcaf7a95c1d2eed25ab056c49bdeadedb775d98fb4b
+  helpers:
+  - path: srpb_evaluation/src/rewinder.cpp
+    lines:
+    - 66
+    - 230
+    sha256: 16e072a1d7399a06c0a465c35017803119edfc0fb2c57e6f9434da67a00ab2d7
+    use: 'Rewinder::perform: N < 2 returns false before any handler; next-timestamp handler at samples 0..N-2 (dt
+      = t[k+1]-t[k]); last-timestamp handler at sample N-1'
+  - path: srpb_logger/include/srpb_logger/robot_data.h
+    sha256: e6faa89f197ad8c8bb093d4b29028ae91bf2b03c992c03056ef5b31fd5776426
+    use: getOrientationYaw / getVelocityTheta / getGoalOrientationYaw = tf2::getYaw of a quaternion built with setRPY(0,
+      0, value) (robot_logger.cpp robotFromString, lines 98-166)
+  - path: srpb_evaluation/src/main.cpp
+    sha256: 76dcf746b66ee27fa0832c902b1d1bafb2fe16a7c23bc84e00261d550c7e9955
+    use: default parameters (inspected); the file does not compile at this commit (line 98 uses the undeclared osc_vel_lin_x_threshold;
+      line 32 declares osc_vel_lin_xy_threshold)
+  - path: (ROS angles) angles::shortest_angular_distance
+    use: normalize_angle(to - from); stand-in copied from ROS angles 1.16.1; legacy variant gives identical fixtures
+  licence: BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)
+caller_and_reporting_layer:
+  caller: srpb_evaluation/src/main.cpp constructs the metric class from parsed log files (inspected; the harness
+    stands in for main.cpp because main.cpp does not compile at the pinned commit)
+  summary_export: createResultsFile (srpb_evaluation/src/utils.cpp) writes getValue() with std::fixed setprecision(4);
+    printResults prints %.4f; the contract is the unrounded getter
+  input_transport: robot and people logs are text with fixed 4 decimals (people covariances 6); the contract consumes
+    supplied float64 values (fixture logger_text_p01_100hz documents the effect)
+port:
+  revision: contract1-r1
+  package_version: draft
+required_channels:
+- timestamps_ns
+- xy_m
+- yaw_rad
+- goal_xy_m
+- goal_yaw_rad
+requirements:
+  robot_channels:
+  - xy_m
+  - yaw_rad
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+  goal: goal of the LAST sample (per-sample log field)
+parameters:
+  goal_tolerance_xy:
+    default: 0.2
+    source: main.cpp (class default 0.1)
+  goal_tolerance_yaw:
+    default: 0.2
+    source: main.cpp and class default
+channel_semantics:
+  goal_xy_m: goal position logged with every robot sample; only the last is read
+  goal_yaw_rad: goal heading; setRPY/getYaw round trip
+semantics:
+  quantity: final pose within tolerance of the final goal
+  input_channel: pose and goal
+  units: bool (0.0/1.0)
+  aggregation: last sample
+  time_source: none
+native_output:
+  kind: list_float64
+  shape:
+  - 3
+  units: '1'
+  fields:
+  - getValue
+  - tolerance_xy_violated_
+  - tolerance_yaw_violated_
+  formula: xy = hypot(x-gx, y-gy) > tol_xy; yaw = |shortest_angular_distance(yaw', gyaw')| > |tol_yaw|; value =
+    !(xy or yaw)
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+outside_domain_behavior:
+  fewer_than_two_samples: 1.0 regardless of pose (flags never evaluated)
+tolerances:
+  atol: 0.0
+  rtol: 0.0
+  upstream_dtype: bool reported as double
+  rationale: boolean outcome of strict comparisons; exact agreement required (including the hypot rounding at exactly
+    0.2 m, fixture goal_offset_xy_pythagorean_0p2)
+known_limits:
+- Strict '>' comparisons; hypot rounding decides cases at exactly the tolerance.
+fixtures:
+- srpb_goal_reached__p01_2p5hz_phase0__v1
+- srpb_goal_reached__p01_10hz_phase0__v1
+- srpb_goal_reached__p01_100hz_phase0__v1
+- srpb_goal_reached__p02_2p5hz_phase0__v1
+- srpb_goal_reached__p02_10hz_phase0__v1
+- srpb_goal_reached__p02_100hz_phase0__v1
+- srpb_goal_reached__p03_2p5hz_phase0__v1
+- srpb_goal_reached__p03_10hz_phase0__v1
+- srpb_goal_reached__p03_100hz_phase0__v1
+- srpb_goal_reached__p04_2p5hz_phase0__v1
+- srpb_goal_reached__p04_10hz_phase0__v1
+- srpb_goal_reached__p04_100hz_phase0__v1
+- srpb_goal_reached__p05_2p5hz_phase0__v1
+- srpb_goal_reached__p05_10hz_phase0__v1
+- srpb_goal_reached__p05_100hz_phase0__v1
+- srpb_goal_reached__v01_10hz_phase0__v1
+- srpb_goal_reached__v01_100hz_phase0__v1
+- srpb_goal_reached__v02_10hz_phase0__v1
+- srpb_goal_reached__v02_100hz_phase0__v1
+- srpb_goal_reached__v03_10hz_phase0__v1
+- srpb_goal_reached__v03_100hz_phase0__v1
+- srpb_goal_reached__n2__v1
+- srpb_goal_reached__irregular_timestamps__v1
+- srpb_goal_reached__goal_offset_xy_0p19__v1
+- srpb_goal_reached__goal_offset_xy_exactly_0p2__v1
+- srpb_goal_reached__goal_offset_xy_0p21__v1
+- srpb_goal_reached__goal_offset_xy_pythagorean_0p2__v1
+- srpb_goal_reached__goal_offset_yaw_0p19__v1
+- srpb_goal_reached__goal_offset_yaw_0p21__v1
+- srpb_goal_reached__goal_offset_yaw_minus_0p21__v1
+- srpb_goal_reached__yaw_across_pi__v1
+- srpb_goal_reached__goal_changes_over_time__v1
+- srpb_goal_reached__class_default_xy_tolerance_0p1__v1
+fixture_files:
+- fixtures/srpb_goal_reached/golden.json
+documented_outside_domain_or_diagnostic_fixtures:
+- srpb_goal_reached__n1__v1
+- srpb_goal_reached__n0__v1
+- srpb_goal_reached__duplicate_timestamp__v1
+harness:
+  generator: dev/upstream_harness/srpb/generate_srpb_fixtures.py
+  build: dev/upstream_harness/srpb/build_harness.sh
+  notes: dev/upstream_harness/srpb/NOTES.md
+conformance:
+  status_basis: 'pending: parity recorded in tests/test_srpb_conformance.py; promotion by the lead'

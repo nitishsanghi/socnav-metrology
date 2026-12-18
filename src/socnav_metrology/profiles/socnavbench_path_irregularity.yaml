@@ -1,0 +1,99 @@
+schema_version: 1
+id: socnavbench.path_irregularity@2724ea85ff22:contract1
+family: path_geometry
+implementation: socnav_metrology.metrics.socnavbench:path_irregularity_native
+adapter: socnav_metrology.adapters:socnavbench_path_irregularity
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/CMU-TBD/SocNavBench
+  commit: 2724ea85ff22ca61a88ee95285dfc3fa056656c6
+  path: metrics/cost_functions.py
+  function: path_irregularity
+  lines: [108, 135]
+  sha256: c6cd33bab0c63f4d1a914585d84f0e25c1547fbc5127608162b9111f25e3fc90
+  licence: MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)
+caller_and_reporting_layer:
+  caller: metrics/metrics_sim_utils.py path_irregularity (180-200) called by Simulator.generate_episode_score_report
+  reporting_goal: endpoint (omitted goal) when termination_cause == "Success", otherwise the configured goal
+  export: scalar stored in the pickled episode_score dict without rounding
+  documentation_mismatch: the docstring describes unnecessary turning in rad/m; the code averages the angle between each absolute position vector and its vector to the goal, without dividing by path length
+port:
+  revision: contract1-r1
+  package_version: 0.1.0a0
+required_channels: [xy_m, yaw_rad]
+requirements:
+  robot_channels: [xy_m, yaw_rad]
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 1
+  goal:
+    default_policy: endpoint
+    policies: [endpoint, explicit]
+    explicit_requires_yaw: true
+parameters:
+  goal_policy:
+    default: endpoint
+    allowed: [endpoint, explicit]
+    meaning: endpoint = omitted goal_config (last observed pose); explicit = supplied goal_xy_m and goal_yaw_rad
+channel_semantics:
+  xy_m: robot positions in the absolute coordinate frame (the result depends on the frame origin)
+  yaw_rad: required by the native three-column input; its values are not used by the calculation
+semantics:
+  quantity: mean angle between absolute position vector and vector to goal
+  input_channel: position (heading column required but unused)
+  units: rad
+  aggregation: mean over N samples
+  time_source: none
+native_output:
+  kind: scalar_float64
+  shape: []
+  units: rad
+  formula: mean_i arccos(<g - x_i, x_i> / (||g - x_i|| ||x_i|| + 1e-10))
+  rounding: none
+supported_domain:
+  minimum_samples: 1
+  positions: finite float64 in the supplied frame
+  zero_vectors: a zero position vector or a zero vector to goal contributes pi/2 through the 1e-10 regularizer
+outside_domain_behavior:
+  zero_samples: upstream raises IndexError; not representable
+  two_column_input: upstream raises AssertionError; the adapter always supplies three columns
+  nonfinite_position: upstream returns nan; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: numpy.float64 for supplied float64 arrays
+  rationale: identical numpy operation sequence (vector differences, row sums, linalg.norm along rows, +1e-10, arccos, mean); arccos is ill-conditioned near +-1, so only an identical sequence is acceptable
+fixtures:
+  - socnavbench_path_irregularity__straight_3pt__v1
+  - socnavbench_path_irregularity__straight_11pt__v1
+  - socnavbench_path_irregularity__straight_101pt__v1
+  - socnavbench_path_irregularity__straight_11pt_translated_y10__v1
+  - socnavbench_path_irregularity__straight_11pt_translated_x5__v1
+  - socnavbench_path_irregularity__straight_11pt_rotated__v1
+  - socnavbench_path_irregularity__straight_11pt_heading_changed__v1
+  - socnavbench_path_irregularity__straight_11pt_explicit_endpoint_goal__v1
+  - socnavbench_path_irregularity__straight_11pt_aspirational_goal__v1
+  - socnavbench_path_irregularity__straight_11pt_goal_1x1x3__v1
+  - socnavbench_path_irregularity__single_point__v1
+  - socnavbench_path_irregularity__single_point_origin_offset__v1
+  - socnavbench_path_irregularity__straight_11pt_far_origin_x1e6__v1
+  - socnavbench_path_irregularity__p01_robot_10hz_phase0__v1
+  - socnavbench_path_irregularity__p05_robot_10hz_phase0__v1
+  - socnavbench_path_irregularity__wrapper_success_goal_beyond_endpoint__v1
+  - socnavbench_path_irregularity__wrapper_timeout_goal_beyond_endpoint__v1
+fixture_files:
+  - fixtures/socnavbench_path_irregularity/golden.json
+applicable_observation_models: [position_additive (E1-P)]
+known_limits:
+  - Coordinate-origin dependent; translation of path and goal changes the value.
+  - Not cumulative turning and not rad/m despite the docstring.
+conformance:
+  status_basis: every advertised closure-set fixture matched the pinned upstream output (max abs diff 0.0)
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  evidence: evidence/e0-conformance-report.json
+  promoted_at_utc: "2026-09-25T20:57:05Z"
+  documented_outside_domain_or_diagnostic_fixtures:
+    - socnavbench_path_irregularity__two_column_input__v1
+    - socnavbench_path_irregularity__empty__v1
+    - socnavbench_path_irregularity__nonfinite_position__v1

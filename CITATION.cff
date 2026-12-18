@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below and the archived release."
+title: "socnav-metrology"
+version: "0.2.0a1"
+license: MIT
+authors:
+  - family-names: "Sanghi"
+    given-names: "Nitish"
+    orcid: "https://orcid.org/0009-0008-0003-9948"
+repository-code: "https://github.com/nitishsanghi/socnav-metrology"
+doi: "10.5281/zenodo.25318194"
+preferred-citation:
+  type: conference-paper
+  title: "Same Metric, Different Number: Auditing Social-Navigation Metric Implementations"
+  authors:
+    - family-names: "Sanghi"
+      given-names: "Nitish"
+      orcid: "https://orcid.org/0009-0008-0003-9948"
+  collection-title: "Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI '27)"
+  publisher:
+    name: "ACM"
+  year: 2027
+  doi: "10.1145/3833868.3874652"

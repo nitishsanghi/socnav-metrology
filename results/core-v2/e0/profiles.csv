@@ -1,0 +1,37 @@
+benchmark,family_key,profile_id,conformance_status,construct_family,commit,licence,atol,rtol,advertised_fixtures,outside_domain_fixtures
+CrowdNav,crowdnav,crowdnav.collision@20d678085c06:contract1,faithful,safety_event,20d678085c06,"MIT (repository LICENSE, Copyright (c) 2018 VITA lab at EPFL)",1e-12,1e-12,54,4
+CrowdNav,crowdnav,crowdnav.danger_frequency@20d678085c06:contract1,faithful,proximity,20d678085c06,"MIT (repository LICENSE, Copyright (c) 2018 VITA lab at EPFL)",1e-12,1e-12,54,4
+CrowdNav,crowdnav,crowdnav.danger_min_separation@20d678085c06:contract1,faithful,proximity,20d678085c06,"MIT (repository LICENSE, Copyright (c) 2018 VITA lab at EPFL)",1e-12,1e-12,54,4
+CrowdNav,crowdnav,crowdnav.success_nav_time@20d678085c06:contract1,faithful,task_outcome,20d678085c06,"MIT (repository LICENSE, Copyright (c) 2018 VITA lab at EPFL)",1e-12,1e-12,54,4
+CrowdNav++,crowdnav_pp,crowdnav_pp.episode_outcome@390773137be0:contract1,faithful,task_outcome,390773137be0,"MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)",0.0,0.0,45,6
+CrowdNav++,crowdnav_pp,crowdnav_pp.intrusion_ratio@390773137be0:contract1,faithful,proximity,390773137be0,"MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)",0.0,0.0,45,6
+CrowdNav++,crowdnav_pp,crowdnav_pp.navigation_time@390773137be0:contract1,faithful,efficiency,390773137be0,"MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)",0.0,0.0,45,6
+CrowdNav++,crowdnav_pp,crowdnav_pp.path_length@390773137be0:contract1,faithful,path_geometry,390773137be0,"MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)",1e-12,1e-12,45,6
+CrowdNav++,crowdnav_pp,crowdnav_pp.social_distance_during_intrusions@390773137be0:contract1,faithful,proximity,390773137be0,"MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)",1e-12,1e-12,45,6
+HuNavSim,hunav,hunav.avg_acceleration@35c2d81fc0e8:contract1,faithful,smoothness,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,26,8
+HuNavSim,hunav,hunav.avg_overacceleration@35c2d81fc0e8:contract1,faithful,smoothness,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,15,8
+HuNavSim,hunav,hunav.cumulative_heading_changes@35c2d81fc0e8:contract1,faithful,smoothness,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,25,3
+HuNavSim,hunav,hunav.intimate_space_intrusions@35c2d81fc0e8:contract1,faithful,proximity,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,56,7
+HuNavSim,hunav,hunav.minimum_distance_to_people@35c2d81fc0e8:contract1,faithful,proximity,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,17,6
+HuNavSim,hunav,hunav.person_on_robot_collision@35c2d81fc0e8:contract1,faithful,safety_event,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,56,7
+HuNavSim,hunav,hunav.personal_space_intrusions@35c2d81fc0e8:contract1,faithful,proximity,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,56,7
+HuNavSim,hunav,hunav.robot_on_person_collision@35c2d81fc0e8:contract1,faithful,safety_event,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,56,7
+HuNavSim,hunav,hunav.robot_path_length@35c2d81fc0e8:contract1,faithful,path_geometry,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,24,2
+HuNavSim,hunav,hunav.social_space_intrusions@35c2d81fc0e8:contract1,faithful,proximity,35c2d81fc0e8,"MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)",1e-12,1e-12,56,7
+SRPB,srpb,srpb.cumulative_heading_change@92db40f9a069:contract1,faithful,smoothness,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",1e-12,1e-12,26,3
+SRPB,srpb,srpb.goal_reached@92db40f9a069:contract1,faithful,task_outcome,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",0.0,0.0,33,3
+SRPB,srpb,srpb.heading_change_smoothness@92db40f9a069:contract1,faithful,smoothness,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",1e-12,1e-12,25,3
+SRPB,srpb,srpb.motion_efficiency@92db40f9a069:contract1,faithful,efficiency,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",0.0,0.0,24,3
+SRPB,srpb,srpb.path_linear_length@92db40f9a069:contract1,faithful,path_geometry,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",1e-12,1e-12,26,3
+SRPB,srpb,srpb.personal_space_intrusion@92db40f9a069:contract1,faithful_toolchain_dependent,proximity,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",0.0,1e-12,46,5
+SRPB,srpb,srpb.velocity_smoothness@92db40f9a069:contract1,faithful,smoothness,92db40f9a069,"BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)",1e-12,1e-12,24,4
+SocNavBench,socnavbench,socnavbench.closest_pedestrian_distance@2724ea85ff22:contract1,faithful,proximity,2724ea85ff22,"MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)",1e-12,1e-12,20,4
+SocNavBench,socnavbench,socnavbench.path_irregularity@2724ea85ff22:contract1,faithful,path_geometry,2724ea85ff22,"MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)",1e-12,1e-12,17,3
+SocNavBench,socnavbench,socnavbench.path_length@2724ea85ff22:contract1,faithful,path_geometry,2724ea85ff22,"MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)",1e-12,1e-12,22,6
+SocNavBench,socnavbench,socnavbench.path_length_ratio@2724ea85ff22:contract1,faithful,path_geometry,2724ea85ff22,"MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)",1e-12,1e-12,14,3
+SocNavBench,socnavbench,socnavbench.robot_acceleration@2724ea85ff22:contract1,faithful,smoothness,2724ea85ff22,"MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)",1e-12,1e-12,27,5
+SocNavBench,socnavbench,socnavbench.robot_jerk@2724ea85ff22:contract1,faithful,smoothness,2724ea85ff22,"MIT (repository LICENSE, Copyright (c) 2020 Transportation, Bots, and Disability (TBD) Lab)",1e-12,1e-12,17,5
+iGibson Social Nav,igibson,igibson.pedestrian_collision@c1bc8e8a8d26:contract1,faithful,safety_event,c1bc8e8a8d26,"MIT (repository LICENSE, Copyright (c) 2017 Stanford Vision and Learning Group)",0.0,0.0,54,5
+iGibson Social Nav,igibson,igibson.personal_space_violation_steps@c1bc8e8a8d26:contract1,faithful,proximity,c1bc8e8a8d26,"MIT (repository LICENSE, Copyright (c) 2017 Stanford Vision and Learning Group)",0.0,0.0,54,5
+iGibson Social Nav,igibson,igibson.psc@c1bc8e8a8d26:contract1,faithful,proximity,c1bc8e8a8d26,"MIT (repository LICENSE, Copyright (c) 2017 Stanford Vision and Learning Group)",0.0,0.0,54,5
+iGibson Social Nav,igibson,igibson.success@c1bc8e8a8d26:contract1,faithful,task_outcome,c1bc8e8a8d26,"MIT (repository LICENSE, Copyright (c) 2017 Stanford Vision and Learning Group)",0.0,0.0,54,5

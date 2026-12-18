@@ -1,0 +1,37 @@
+schema_version: 1
+id: hunav.path_irregularity@35c2d81fc0e8:contract1
+family: path_geometry
+implementation: null
+adapter: null
+conformance_status: unavailable
+evidence_level: source_inspection
+unavailable_reason: pinned HuNav path_irregularity is a `pass` stub (returns None); no implemented-profile credit
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: path_irregularity
+  lines:
+  - 1294
+  - 1295
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+required_channels: []
+requirements: {}
+parameters: {}
+semantics:
+  quantity: unimplemented upstream stub
+  input_channel: null
+  units: null
+  aggregation: null
+  time_source: null
+native_output:
+  kind: none
+  units: none
+  rounding: none
+tolerances:
+  atol: null
+  rtol: null
+  rationale: No executable upstream behavior.
+fixtures: []
+known_limits:
+- Registered only to make unavailability explicit; not counted as a profile.

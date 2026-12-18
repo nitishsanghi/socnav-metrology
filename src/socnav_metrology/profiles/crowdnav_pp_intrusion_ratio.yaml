@@ -1,0 +1,239 @@
+schema_version: 1
+id: crowdnav_pp.intrusion_ratio@390773137be0:contract1
+family: proximity
+implementation: socnav_metrology.metrics.crowdnav_pp:intrusion_ratio
+adapter: socnav_metrology.adapters_ext:crowdnav_pp_intrusion_ratio
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/Shuijing725/CrowdNav_Prediction_AttnGraph
+  commit: 390773137be04ed14e27620dc5fd7c5e1a5b1f62
+  path: crowd_sim/envs/crowd_sim_var_num.py
+  function: CrowdSimVarNum.calc_reward (Danger with danger_zone='future', test phase) and evaluate() too_close ratio
+  helper_functions:
+  - CrowdSimVarNum.calc_human_future_traj (152-228)
+  - CrowdSim.detect_visible (crowd_sim.py 513-552)
+  - rl/evaluation.evaluate lines 97-99 and 118
+  lines:
+  - 465
+  - 561
+  sha256: 6ce1e2545f287e0a81b3fce91c05e1e16eeefe2441da9f3497ac5520611a737a
+  licence: MIT (repository LICENSE, Copyright (c) 2023 Shuijing Liu)
+caller_and_reporting_layer:
+  caller: evaluate() increments too_close when the step info is Danger (lines 97-98) and appends too_close/stepCounter*100
+    per episode (line 118)
+  aggregation: np.mean(too_close_ratios) over episodes (line 154)
+  reporting: 'average intrusion ratio: {:.2f}%'
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- xy_m
+- radius_m
+- goal_xy_m
+- person_xy_m
+- person_radius_m
+channel_semantics:
+  xy_m: robot and person centre positions in metres (float64); robot sample j is the state scored at evaluation
+    step j+1 (before that step's action)
+  radius_m: constant circular footprints; the robot radius enters collision, goal (holonomic) and the intrusion
+    threshold
+  goal_xy_m: the robot goal (robot.gx, robot.gy)
+  timestamps_ns: define time_step; global_time itself is accumulated as 0 + time_step + time_step + ... (not j*time_step)
+data_model_gaps:
+- people tracks must extend predict_steps*pred_interval samples beyond the last non-terminal robot sample; current
+  adapters require identical robot and person timestamp arrays
+- time_limit, kinematics (goal radius), config humans radius, pred_timestep and sensor range are episode-level simulator
+  parameters, not channels
+- upstream's ground-truth future is a lookahead simulation of each person's policy that ignores later goal changes;
+  the recorded future is used instead
+- people appearing or disappearing (config.sim.human_num_range > 0) are not representable with complete tracks
+semantics:
+  quantity: percentage of evaluation steps whose info is Danger
+  intrusion_test: robot CURRENT centre closer than robot radius + config.humans.radius (strict <) to any visible
+    person's ground-truth FUTURE centre at samples j + i*pred_interval, i = 1..predict_steps (centre distance, np.linalg.norm
+    axis=-1)
+  denominator: all steps including the terminal step; the terminal step is never Danger (terminal infos take precedence
+    even when the intrusion condition holds)
+  visibility: people with edge gap > sensor range are invisible; their future centres are replaced by (15, 15)
+native_output:
+  kind: record
+  fields:
+    per_step_intrusion: list[bool] per step
+    intrusion_steps: float count
+    step_count: int
+    intrusion_ratio_percent: float = intrusion_steps / step_count * 100
+  units: percent
+supported_domain:
+  positions: finite float64 centres with the robot farther than robot radius + config humans radius from the (15,
+    15) placeholder whenever a person is invisible
+  radii: finite, non-negative, constant per track
+  pred_interval: '>= 1 (time_step <= pred_timestep)'
+  robot_fov_factor: 2.0
+  future_windows: complete for every non-terminal step (the terminal step's window cannot affect any output and
+    may be incomplete)
+  people: zero or more (upstream handles an empty set)
+outside_domain_behavior:
+  pred_interval_zero: upstream raises ValueError (slice step cannot be zero) in calc_human_future_traj; release
+    raises CrowdNavPPDomainError(pred_interval_zero)
+  no_terminal_event: upstream keeps stepping past the recording (replay RecordingExhausted); release raises no_terminal_event
+  future_window_exhausted: upstream never runs out (lookahead); with missing recorded samples the harness returns
+    NaN rows that never flag; release strict mode raises future_window_exhausted, strict=False reproduces the NaN-row
+    result
+  invisible_sentinel_within_threshold: upstream counts the (15, 15) placeholder as a person position; release strict
+    mode raises, strict=False reproduces the phantom intrusions
+  nonfinite_input: upstream treats NaN people as invisible and never colliding; release strict mode raises nonfinite_input,
+    strict=False reproduces
+tolerances:
+  atol: 0.0
+  rtol: 0.0
+  discrete_fields: exact
+  upstream_dtype: Python float
+  rationale: flags are discrete and the ratio is one float division and one multiplication of small integers in
+    the same order; bitwise agreement is required
+fixtures:
+- crowdnav_pp_intrusion_ratio__p01_2p5hz__v1
+- crowdnav_pp_intrusion_ratio__p02_2p5hz__v1
+- crowdnav_pp_intrusion_ratio__p03_2p5hz__v1
+- crowdnav_pp_intrusion_ratio__p04_2p5hz__v1
+- crowdnav_pp_intrusion_ratio__p05_2p5hz__v1
+- crowdnav_pp_intrusion_ratio__p01_4hz__v1
+- crowdnav_pp_intrusion_ratio__p02_4hz__v1
+- crowdnav_pp_intrusion_ratio__p03_4hz__v1
+- crowdnav_pp_intrusion_ratio__p04_4hz__v1
+- crowdnav_pp_intrusion_ratio__p05_4hz__v1
+- crowdnav_pp_intrusion_ratio__p01_10hz__v1
+- crowdnav_pp_intrusion_ratio__p02_10hz__v1
+- crowdnav_pp_intrusion_ratio__p03_10hz__v1
+- crowdnav_pp_intrusion_ratio__p04_10hz__v1
+- crowdnav_pp_intrusion_ratio__p05_10hz__v1
+- crowdnav_pp_intrusion_ratio__p01_100hz__v1
+- crowdnav_pp_intrusion_ratio__p04_100hz__v1
+- crowdnav_pp_intrusion_ratio__p05_100hz__v1
+- crowdnav_pp_intrusion_ratio__p01geom_sep040cm_2p5hz__v1
+- crowdnav_pp_intrusion_ratio__p01geom_sep040cm_4hz__v1
+- crowdnav_pp_intrusion_ratio__p01geom_sep040cm_10hz__v1
+- crowdnav_pp_intrusion_ratio__p01geom_sep040cm_100hz__v1
+- crowdnav_pp_intrusion_ratio__p01geom_sep060cm_4hz__v1
+- crowdnav_pp_intrusion_ratio__p01geom_sep060cm_10hz__v1
+- crowdnav_pp_intrusion_ratio__approach_intrusions_then_timeout__v1
+- crowdnav_pp_intrusion_ratio__stop_straddle_below_1e9__v1
+- crowdnav_pp_intrusion_ratio__stop_straddle_below_1ulp__v1
+- crowdnav_pp_intrusion_ratio__stop_straddle_at__v1
+- crowdnav_pp_intrusion_ratio__stop_straddle_above_1ulp__v1
+- crowdnav_pp_intrusion_ratio__stop_straddle_above_1e9__v1
+- crowdnav_pp_intrusion_ratio__config_radius_vs_person_radius__v1
+- crowdnav_pp_intrusion_ratio__randomized_radius_collision__v1
+- crowdnav_pp_intrusion_ratio__precedence_collision_over_goal__v1
+- crowdnav_pp_intrusion_ratio__precedence_timeout_over_collision__v1
+- crowdnav_pp_intrusion_ratio__start_within_goal__v1
+- crowdnav_pp_intrusion_ratio__accumulated_time_timeout_10hz__v1
+- crowdnav_pp_intrusion_ratio__multi_person_crossing_behind__v1
+- crowdnav_pp_intrusion_ratio__fast_person_outside_sensor_range__v1
+- crowdnav_pp_intrusion_ratio__goal_radius_holonomic__v1
+- crowdnav_pp_intrusion_ratio__goal_radius_unicycle__v1
+- crowdnav_pp_intrusion_ratio__future_window_full__v1
+- crowdnav_pp_intrusion_ratio__future_window_terminal_only_short__v1
+- crowdnav_pp_intrusion_ratio__phantom_reset_increment__v1
+- crowdnav_pp_intrusion_ratio__no_humans__v1
+- crowdnav_pp_intrusion_ratio__aggregate_five_episodes__v1
+fixture_files:
+- fixtures/crowdnav_pp_intrusion_ratio/golden.json
+documented_outside_domain_fixtures:
+- crowdnav_pp_intrusion_ratio__p01_2p5hz_default_pred_timestep__v1
+- crowdnav_pp_intrusion_ratio__future_window_short_nonterminal__v1
+- crowdnav_pp_intrusion_ratio__same_span_recording__v1
+- crowdnav_pp_intrusion_ratio__invisible_sentinel_phantom__v1
+- crowdnav_pp_intrusion_ratio__no_terminal_event_in_recording__v1
+- crowdnav_pp_intrusion_ratio__nonfinite_person_position__v1
+known_limits:
+- Scores the state before each action on the recording's own grid; motion between samples is not considered.
+- The intrusion test uses recorded future positions as the ground-truth future; upstream simulates it by a policy
+  lookahead that ignores goal changes inside the window.
+- Off the native 0.25 s grid the future horizon is predict_steps * pred_interval * time_step (1.0 s at 10 Hz, 1.2
+  s at 100 Hz with the default pred_timestep).
+conformance:
+  status_basis: every advertised fixture matched the executed upstream output (tests/test_crowdnav_pp_conformance.py, tolerances predeclared in evidence/crowdnav_pp-tolerance-predeclaration.json); promoted 2026-09-30
+  scope: executed AST-extracted upstream methods inside a replay environment plus the unmodified evaluate(); not
+    a full simulator run
+  tolerance_predeclaration: evidence/crowdnav_pp-tolerance-predeclaration.json
+native_parameters:
+  time_limit_s:
+    default: 50
+    meaning: Timeout when accumulated global_time >= time_limit - 1
+  humans_config_radius_m:
+    default: 0.3
+    meaning: config.humans.radius; intrusion threshold = robot radius + this value (per-person radius_m is used
+      only for collision and visibility)
+  predict_steps:
+    default: 5
+  pred_timestep_s:
+    default: 0.25
+    meaning: config.data.pred_timestep; pred_interval = int(pred_timestep // time_step) (Python float floor division)
+  sensor_range_m:
+    default: 5.0
+    meaning: edge-to-edge; people beyond it are invisible and their future centres become (15, 15)
+  robot_fov_factor:
+    default: 2.0
+    allowed:
+    - 2.0
+    meaning: config.robot.FOV in multiples of pi; only the full circle is supported
+  kinematics:
+    default: holonomic
+    allowed:
+    - holonomic
+    - unicycle
+    meaning: goal radius = robot radius (holonomic) or 0.6 m (unicycle)
+parameters:
+  goal_policy:
+    default: unreachable
+    allowed:
+    - unreachable
+    - endpoint
+    - explicit
+    meaning: 'episode goal: unreachable = replay the whole recording (terminates by timeout or collision); endpoint
+      = last robot sample; explicit = goal_xy_m'
+  time_limit_s:
+    default: recording
+    meaning: time limit (s; timeout at time_limit - 1 s); recording = largest integer keeping every scored step's
+      future window inside the recording
+  humans_config_radius_m:
+    default: 0.3
+    meaning: config human radius used in the intrusion threshold
+  pred_timestep_s:
+    default: 0.25
+    meaning: CrowdNav++ prediction step in seconds (upstream config.py default 0.25); people's future positions are
+      taken every int(pred_timestep // time_step) samples, so logs whose interval exceeds it are unsupported unless
+      it is raised (the advertised 2.5 Hz fixtures use 0.4)
+requirements_native:
+  robot_channels:
+  - xy_m
+  - goal_xy_m
+  robot_radius: true
+  human_channels:
+  - xy_m
+  - radius_m
+  humans: zero or more complete tracks on the robot's sampling grid (sample j at j*time_step); person tracks may
+    be longer than the robot track
+  time_grid: uniform; time_step = step_ns / 1e9 is the simulator time_step
+  future_samples: every non-terminal robot sample j needs person samples j + i*pred_interval for i = 1..predict_steps
+  termination: a Timeout, Collision or ReachGoal step must occur within the robot recording
+requirements:
+  robot_channels:
+  - xy_m
+  human_channels:
+  - xy_m
+  - radius_m
+  robot_radius: true
+  humans: required_synchronized
+  time_grid: exactly_regular
+  min_samples: 2
+  goal:
+    default_policy: unreachable
+    policies:
+    - unreachable
+    - endpoint
+    - explicit
+adapter_channel_rule: time step = sampling interval; people's future positions at stride int(pred_timestep // h)
+  from their own later samples; no next-episode reset jump (terminal sample)
+registered_from_draft: dev/upstream_harness/crowdnav_pp/profile-drafts/crowdnav_pp_intrusion_ratio.yaml

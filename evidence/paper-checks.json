@@ -1,0 +1,23 @@
+{
+  "created_at_utc": "2026-12-18T06:01:22Z",
+  "forbidden_phrases": [],
+  "generated_macros_used": 71,
+  "literal_numbers": 30,
+  "macros_missing_from_trace": [],
+  "paper": "paper/main.tex",
+  "passed": true,
+  "scanned_for_forbidden_phrases": [
+    "paper/main.tex",
+    "paper/figures/fig1_e0_semantics.txt",
+    "paper/figures/fig2_e1_sensitivity.txt",
+    "paper/figures/fig3_e3_decisions.txt",
+    "paper/figures/fig4_e4_verdicts.txt",
+    "paper/tables/table1_benchmarks.tex",
+    "paper/tables/table1_profiles.tex",
+    "paper/tables/table3_probe.tex"
+  ],
+  "schema_version": 1,
+  "stale_macros": [],
+  "unexplained_literals": [],
+  "unknown_macros": []
+}

@@ -1,0 +1,110 @@
+# DRAFT profile record (not bundled, not registered). Mirrors src/socnav_metrology/profiles/*.yaml;
+# the lead integrates the adapter and registers it. adapter is null until then.
+schema_version: 1
+id: hunav.robot_path_length@35c2d81fc0e8:contract1
+family: path_geometry
+implementation: socnav_metrology.metrics.hunav:robot_path_length_native
+adapter: null
+conformance_status: draft
+evidence_level: executed_function_check
+draft_note: Not registered. Adapter and registration are left to integration.
+source:
+  repository: https://github.com/robotics-upo/hunav_sim
+  commit: 35c2d81fc0e8166a3d124558fd718dd03e8a914c
+  path: hunav_evaluator/hunav_evaluator/hunav_metrics.py
+  function: robot_path_length
+  lines:
+  - 134
+  - 149
+  helper_functions:
+  - euclidean_distance (46-50)
+  sha256: 899896e980afe818b4727ad3bee357b0d4ce489080d7db919882072045b68186
+  licence: MIT (repository LICENSE, Copyright (c) 2022 Service Robotics Lab)
+caller_and_reporting_layer:
+  caller: hunav_evaluator_node.HunavEvaluatorNode.compute_metrics via hunav_metrics.metrics['path_length'] (inspected, not
+    executed)
+  summary_export: metric[0] written to the results CSV (pandas.DataFrame.to_csv) without rounding
+  sequence_export: metric[1] written to the steps CSV only when len(metric) > 1 and its length equals the time-stamp count
+  record_truncation: check_data truncates agents and robot lists to their common length
+port:
+  revision: contract1-r1-draft
+  package_version: 0.1.0a2
+required_channels:
+- xy_m
+requirements:
+  robot_channels:
+  - xy_m
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 1
+parameters: {}
+channel_semantics:
+  xy_m: robot centre positions (float64)
+  timestamps_ns: not used
+semantics:
+  quantity: polyline length of the sampled robot positions
+  input_channel: position
+  units: m
+  aggregation: left-to-right sum of N-1 segment lengths from 0.0
+  time_source: sample order
+native_output:
+  kind: one_element_list
+  shape:
+  - 1
+  units: m
+  formula: '[sum_i sqrt((x_{i+1}-x_i)^2 + (y_{i+1}-y_i)^2)]'
+  rounding: none
+  added_summaries:
+    native_path_length: metric[0]
+supported_domain:
+  minimum_samples: 1
+  positions: finite float64
+outside_domain_behavior:
+  zero_samples: upstream returns [0.0]; release status invalid_input (empty_track)
+  nonfinite_position: upstream propagates NaN; release status invalid_input
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  discrete_outputs: exact
+  upstream_dtype: Python float (math.sqrt) accumulation
+  rationale: the port repeats the upstream Python-float operations (squared differences, math.sqrt, left-to-right += from
+    0.0); bitwise agreement is expected
+applicable_observation_models:
+- position_additive (E1-P)
+known_limits:
+- 'Chord length of the samples: under-estimates curved paths at low rates (P05 arc: 6.3932/6.3996/6.4000 m at 2.5/10/100
+  Hz, analytic 6.4 m).'
+fixtures:
+- hunav_robot_path_length__p01_2p5hz_phase0__v1
+- hunav_robot_path_length__p01_10hz_phase0__v1
+- hunav_robot_path_length__p01_100hz_phase0__v1
+- hunav_robot_path_length__p02_2p5hz_phase0__v1
+- hunav_robot_path_length__p02_10hz_phase0__v1
+- hunav_robot_path_length__p02_100hz_phase0__v1
+- hunav_robot_path_length__p03_2p5hz_phase0__v1
+- hunav_robot_path_length__p03_10hz_phase0__v1
+- hunav_robot_path_length__p03_100hz_phase0__v1
+- hunav_robot_path_length__p04_2p5hz_phase0__v1
+- hunav_robot_path_length__p04_10hz_phase0__v1
+- hunav_robot_path_length__p04_100hz_phase0__v1
+- hunav_robot_path_length__p05_2p5hz_phase0__v1
+- hunav_robot_path_length__p05_10hz_phase0__v1
+- hunav_robot_path_length__p05_100hz_phase0__v1
+- hunav_robot_path_length__v01_2p5hz_phase0__v1
+- hunav_robot_path_length__v01_100hz_phase0__v1
+- hunav_robot_path_length__v02_2p5hz_phase0__v1
+- hunav_robot_path_length__v02_100hz_phase0__v1
+- hunav_robot_path_length__stationary_n10__v1
+- hunav_robot_path_length__single_sample__v1
+- hunav_robot_path_length__detour_3pt__v1
+- hunav_robot_path_length__p05_10hz_translated__v1
+- hunav_robot_path_length__straight_11pt_far_origin_x1e6__v1
+fixture_files:
+- fixtures/hunav_robot_path_length/golden.json
+conformance:
+  status_basis: pending integration; port-vs-fixture parity is checked by tests/test_e0_extra_conformance.py with the tolerances
+    predeclared in evidence/e0-extra-tolerance-predeclaration.json
+  scope: function/wrapper contract executed by AST extraction with documented substitutes; not a full simulator or ROS run
+  documented_outside_domain_or_diagnostic_fixtures:
+  - hunav_robot_path_length__empty_n0__v1
+  - hunav_robot_path_length__nonfinite_position__v1

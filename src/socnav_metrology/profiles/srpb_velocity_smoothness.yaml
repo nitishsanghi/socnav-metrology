@@ -1,0 +1,138 @@
+schema_version: 1
+id: srpb.velocity_smoothness@92db40f9a069:contract1
+family: smoothness
+implementation: socnav_metrology.metrics.srpb:velocity_smoothness_native
+adapter: socnav_metrology.adapters_ext:srpb_velocity_smoothness
+conformance_status: faithful
+evidence_level: executed_function_check
+source:
+  repository: https://github.com/rayvburn/srpb
+  commit: 92db40f9a069d8f4427a09548a32505b2ecf951d
+  path: srpb_evaluation/include/srpb_evaluation/metrics/velocity_smoothness.h
+  class: srpb::evaluation::VelocitySmoothness
+  lines:
+  - 8
+  - 43
+  sha256: 11313161693a7c1f7f091ad5cb2e02cc979047228b0612b011ee604351370063
+  helpers:
+  - path: srpb_evaluation/src/rewinder.cpp
+    lines:
+    - 66
+    - 230
+    sha256: 16e072a1d7399a06c0a465c35017803119edfc0fb2c57e6f9434da67a00ab2d7
+    use: 'Rewinder::perform: N < 2 returns false before any handler; next-timestamp handler at samples 0..N-2 (dt
+      = t[k+1]-t[k]); last-timestamp handler at sample N-1'
+  - path: srpb_logger/include/srpb_logger/robot_data.h
+    sha256: e6faa89f197ad8c8bb093d4b29028ae91bf2b03c992c03056ef5b31fd5776426
+    use: getOrientationYaw / getVelocityTheta / getGoalOrientationYaw = tf2::getYaw of a quaternion built with setRPY(0,
+      0, value) (robot_logger.cpp robotFromString, lines 98-166)
+  - path: srpb_evaluation/src/main.cpp
+    sha256: 76dcf746b66ee27fa0832c902b1d1bafb2fe16a7c23bc84e00261d550c7e9955
+    use: default parameters (inspected); the file does not compile at this commit (line 98 uses the undeclared osc_vel_lin_x_threshold;
+      line 32 declares osc_vel_lin_xy_threshold)
+  licence: BSD-3-Clause (srpb_evaluation/LICENSE, Copyright (c) 2023, Jaroslaw Karwowski)
+caller_and_reporting_layer:
+  caller: srpb_evaluation/src/main.cpp constructs the metric class from parsed log files (inspected; the harness
+    stands in for main.cpp because main.cpp does not compile at the pinned commit)
+  summary_export: createResultsFile (srpb_evaluation/src/utils.cpp) writes getValue() with std::fixed setprecision(4);
+    printResults prints %.4f; the contract is the unrounded getter
+  input_transport: robot and people logs are text with fixed 4 decimals (people covariances 6); the contract consumes
+    supplied float64 values (fixture logger_text_p01_100hz documents the effect)
+port:
+  revision: contract1-r1
+  package_version: 0.2.0a1
+required_channels:
+- timestamps_ns
+- body_velocity_xy_mps
+channel_semantics:
+  timestamps_ns: converted to float64 seconds t = ns / 1e9 (SRPB logs double seconds)
+  body_velocity_xy_mps: 'robot linear velocity in the ROBOT BODY frame (nav_msgs/Odometry twist.linear.x/y as logged
+    by RobotLogger::localizationCB). NOT in the current data model; velocity_xy_mps (world frame) must not be substituted
+    (fixture p05_world_frame_velocity_10hz: 0.32 m/s^2 instead of ~0)'
+semantics:
+  quantity: mean over steps of the norm of per-axis absolute finite-difference acceleration
+  input_channel: body-frame velocity derived from positions (central differences) rotated by the supplied yaw
+  units: m/s^2
+  aggregation: sum over N-1 steps divided by (N-1) (size_t arithmetic)
+  time_source: per-step dt
+native_output:
+  kind: scalar_float64
+  units: m/s^2
+  formula: sum_k hypot(|vx[k+1]-vx[k]|/dt_k, |vy[k+1]-vy[k]|/dt_k) / (N-1)
+  rounding: none
+supported_domain:
+  minimum_samples: 2
+  timestamps: strictly increasing float64 seconds
+  velocity: finite supplied body-frame (vx, vy)
+outside_domain_behavior:
+  one_sample: perform() returns false; 0.0/(1-1) = NaN
+  zero_samples: 0.0/(size_t(0)-1) = 0.0 (unsigned wrap)
+  duplicate_timestamp: division by dt = 0 gives +inf (or NaN when dv = 0)
+tolerances:
+  atol: 1.0e-12
+  rtol: 1.0e-12
+  upstream_dtype: C++ double (IEEE binary64); libm hypot/sin/cos/atan2
+  rationale: the port repeats the upstream double operation sequence (difference, fabs, /dt, libm hypot through
+    numpy.hypot, running sum, /(N-1)); bitwise agreement is expected on the fixture platform. math.hypot is NOT
+    glibc hypot (1-ulp differences in ~0.07% of inputs) and must not be used. atol 1e-12 m/s^2 only absorbs cross-platform
+    libm ulp effects on rounding-noise outputs (P05 body-frame values are ~1e-15)
+known_limits:
+- Velocity is the logged body-frame twist, not a finite difference of positions.
+- Acceleration axes are combined after taking absolute values per axis (hypot of |ax|, |ay|).
+fixtures:
+- srpb_velocity_smoothness__p01_2p5hz_phase0__v1
+- srpb_velocity_smoothness__p01_10hz_phase0__v1
+- srpb_velocity_smoothness__p01_100hz_phase0__v1
+- srpb_velocity_smoothness__p02_2p5hz_phase0__v1
+- srpb_velocity_smoothness__p02_10hz_phase0__v1
+- srpb_velocity_smoothness__p02_100hz_phase0__v1
+- srpb_velocity_smoothness__p03_2p5hz_phase0__v1
+- srpb_velocity_smoothness__p03_10hz_phase0__v1
+- srpb_velocity_smoothness__p03_100hz_phase0__v1
+- srpb_velocity_smoothness__p04_2p5hz_phase0__v1
+- srpb_velocity_smoothness__p04_10hz_phase0__v1
+- srpb_velocity_smoothness__p04_100hz_phase0__v1
+- srpb_velocity_smoothness__p05_2p5hz_phase0__v1
+- srpb_velocity_smoothness__p05_10hz_phase0__v1
+- srpb_velocity_smoothness__p05_100hz_phase0__v1
+- srpb_velocity_smoothness__v01_10hz_phase0__v1
+- srpb_velocity_smoothness__v01_100hz_phase0__v1
+- srpb_velocity_smoothness__v02_10hz_phase0__v1
+- srpb_velocity_smoothness__v02_100hz_phase0__v1
+- srpb_velocity_smoothness__v03_10hz_phase0__v1
+- srpb_velocity_smoothness__v03_100hz_phase0__v1
+- srpb_velocity_smoothness__n2__v1
+- srpb_velocity_smoothness__irregular_timestamps__v1
+- srpb_velocity_smoothness__holonomic_lateral_10hz__v1
+fixture_files:
+- fixtures/srpb_velocity_smoothness/golden.json
+documented_outside_domain_or_diagnostic_fixtures:
+- srpb_velocity_smoothness__n1__v1
+- srpb_velocity_smoothness__n0__v1
+- srpb_velocity_smoothness__duplicate_timestamp__v1
+- srpb_velocity_smoothness__p05_world_frame_velocity_10hz__v1
+harness:
+  generator: dev/upstream_harness/srpb/generate_srpb_fixtures.py
+  build: dev/upstream_harness/srpb/build_harness.sh
+  notes: dev/upstream_harness/srpb/NOTES.md
+conformance:
+  status_basis: every advertised fixture matched the compiled upstream output (tests/test_srpb_conformance.py, tolerances predeclared in evidence/srpb-tolerance-predeclaration.json); promoted 2026-09-30
+native_parameters: {}
+parameters: {}
+requirements_native:
+  robot_channels:
+  - body_velocity_xy_mps
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+requirements:
+  robot_channels:
+  - xy_m
+  - yaw_rad
+  humans: ignored
+  time_grid: strictly_increasing
+  min_samples: 2
+adapter_channel_rule: timestamps as float seconds; robot and people velocities from positions by central differences
+  (numpy.gradient); people heading = direction of that velocity (0 while stationary); zero pose covariance; robot
+  body-frame velocity = world velocity rotated by the robot yaw; angular velocity = gradient of the unwrapped yaw
+registered_from_draft: dev/upstream_harness/srpb/profile-drafts/srpb_velocity_smoothness.yaml

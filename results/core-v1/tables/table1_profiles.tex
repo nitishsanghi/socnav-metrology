@@ -1,0 +1,11 @@
+\begin{tabularx}{\textwidth}{@{}l l X X r@{}}
+\toprule
+Benchmark & Function & Native input channels & Native output & Parity fixtures\\
+\midrule
+HuNav & \texttt{avg\_overacceleration} & supplied scalar speed; message stamps & [mean, signed list]; $\sum|\Delta s|/\Delta t^2$ over $N{-}1$ steps, $\div N$ & 15\\
+SocNavBench & \texttt{robot\_jerk} & positions; fixed simulator $\Delta t$ & $(N{-}3)\times 2$ vectors, $\Delta^3 x/\Delta t^3$ & 17\\
+SocNavBench & \texttt{path\_length\_ratio} & positions (goal optional) & scalar $(L+10^{-5})/D$ & 14\\
+SocNavBench & \texttt{path\_irregularity} & positions; heading column (unused) & scalar mean angle to goal (rad) & 17\\
+HuNav & \texttt{minimum\_distance\_to\_people} & robot and person positions, radii & [min clearance], clipped at 0 (m) & 17\\
+\bottomrule
+\end{tabularx}

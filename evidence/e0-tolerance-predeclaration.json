@@ -1,0 +1,72 @@
+{
+  "fixture_files_sha256": {
+    "fixtures/hunav_avg_overacceleration/edge_domain.json": "59774b77ce49bbc7c198987ef7be1db4e4babb189faedce3c4609c19aef6522e",
+    "fixtures/hunav_avg_overacceleration/golden.json": "b4f3a3897914d84880ef7eacd831f112ef35b207a76f16ac2eb95a06da35b139",
+    "fixtures/hunav_minimum_distance_to_people/golden.json": "3a34724ce5a33fea14b3185cc89290603736695d8c45abc29b4835cea0654b6b",
+    "fixtures/socnavbench_path_irregularity/golden.json": "95341d0e7ba31cf89781eda1fd5ef91b6720a9c0b34b8e705099043094999405",
+    "fixtures/socnavbench_path_length_ratio/golden.json": "4badc132e6ffea43d5bffa4c8150ae4076bc405ae6fd4beb7325ad462ef5dd7c",
+    "fixtures/socnavbench_robot_jerk/golden.json": "b11a359dce43324ba32a9c2c8095f1c814a4c7b16794af3f19999559e3c64f60"
+  },
+  "note_2026_09_30": "Fixture files were regenerated on 2026-09-30 after the audit (generator hash checks, one domain label). All expected values are identical; the fixture SHA-256 values recorded above are the pre-regeneration values. Current values: evidence/e0-conformance-report.json.",
+  "parity_tests_run_before_this_record": false,
+  "profiles": [
+    {
+      "file": "src/socnav_metrology/profiles/hunav_avg_overacceleration.yaml",
+      "profile_id": "hunav.avg_overacceleration@35c2d81fc0e8:contract1",
+      "sha256": "edb5df608e687b964e808105b446e7732ace509d1542eb6ce5eae44b2633bb13",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the upstream float64 operation order (dv/dt then /dt, np.abs accumulation, division by N); bitwise agreement is expected and 1e-12 only guards against platform libm differences",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float / numpy.float64 scalar accumulation"
+      }
+    },
+    {
+      "file": "src/socnav_metrology/profiles/hunav_minimum_distance_to_people.yaml",
+      "profile_id": "hunav.minimum_distance_to_people@35c2d81fc0e8:contract1",
+      "sha256": "2b6387a84af858ab61ba31f8cae9e845560882d93f47c5eafdc26859247af2b1",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the upstream Python-float operations (squared differences, math.sqrt, subtract robot then person radius, max with 0.0, min); bitwise agreement is expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "Python float (math.sqrt)"
+      }
+    },
+    {
+      "file": "src/socnav_metrology/profiles/socnavbench_robot_jerk.yaml",
+      "profile_id": "socnavbench.robot_jerk@2724ea85ff22:contract1",
+      "sha256": "7f6285f42d2874c4f37c677c3beb3827b8650d9c5bc4c9badbbdf1c8b0244e29",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "the port repeats the identical numpy operation sequence (three np.diff calls, each divided by the Python-float dt); bitwise agreement is expected; an operation reordering would produce differences up to 8 ulp(|x|)/h^3 (about 1.5e-8 on the far-origin case) and must be investigated, not absorbed",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays (float32 in the default simulator storage)"
+      }
+    },
+    {
+      "file": "src/socnav_metrology/profiles/socnavbench_path_length_ratio.yaml",
+      "profile_id": "socnavbench.path_length_ratio@2724ea85ff22:contract1",
+      "sha256": "03d72bbd2f8baa189aee678288d59c78ea93ba32064b3d677af600cd0351e6a9",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "identical numpy operation sequence (diff, power, sum, sqrt, sum, +1e-5, linalg.norm, divide); bitwise agreement expected",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays"
+      }
+    },
+    {
+      "file": "src/socnav_metrology/profiles/socnavbench_path_irregularity.yaml",
+      "profile_id": "socnavbench.path_irregularity@2724ea85ff22:contract1",
+      "sha256": "bab90276eef7504725a9318975599980365f19cdc64374f24477430bc1558ac3",
+      "tolerances": {
+        "atol": 1e-12,
+        "rationale": "identical numpy operation sequence (vector differences, row sums, linalg.norm along rows, +1e-10, arccos, mean); arccos is ill-conditioned near +-1, so only an identical sequence is acceptable",
+        "rtol": 1e-12,
+        "upstream_dtype": "numpy.float64 for supplied float64 arrays"
+      }
+    }
+  ],
+  "purpose": "Tolerances declared in profile records before any port-vs-fixture parity comparison was executed for E0-001..E0-004 and the HuNav edge domain",
+  "recorded_at_utc": "2026-09-25T20:53:40Z",
+  "schema_version": 1
+}

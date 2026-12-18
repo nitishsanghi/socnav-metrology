@@ -1,0 +1,155 @@
+[
+  {
+    "check": "counts_reconcile",
+    "detail": {
+      "expected": {
+        "nominal": 42000,
+        "unique": 35000
+      },
+      "observed": {
+        "nominal": 42000,
+        "unique": 35000
+      }
+    },
+    "pass": true
+  },
+  {
+    "check": "case_keys_equal_enumeration",
+    "detail": {
+      "missing": 0,
+      "unexpected": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "trial_ids",
+    "detail": {
+      "first": [
+        0,
+        1,
+        2
+      ],
+      "last": [
+        97,
+        98,
+        99
+      ]
+    },
+    "pass": true
+  },
+  {
+    "check": "unique_case_keys",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "pairing_single_phase_per_scenario_trial",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "phase_range",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "exact_sample_counts",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "paired_8s_durations",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "zero_noise_identity",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "zero_noise_process_label",
+    "detail": null,
+    "pass": true
+  },
+  {
+    "check": "failures_recorded",
+    "detail": {
+      "failure_records": 0,
+      "rows_with_non_ok_status": 0
+    },
+    "pass": true
+  },
+  {
+    "check": "noise_pairing_across_rates_and_sigma",
+    "detail": {
+      "max_abs_unit_deviation": 4.440892098500626e-14,
+      "person_streams_checked": 315,
+      "traces_checked": 630
+    },
+    "pass": true
+  },
+  {
+    "check": "hunav_min_sampled_not_below_continuous_minimum",
+    "detail": {
+      "min_gap_m": 3.127581527095913e-11
+    },
+    "pass": true
+  },
+  {
+    "check": "ref_min_sampled_sampled_not_below_continuous_minimum",
+    "detail": {
+      "min_gap_m": 3.1275593226354204e-11
+    },
+    "pass": true
+  },
+  {
+    "check": "ref_min_segment_exact_for_linear_relative_motion",
+    "detail": {
+      "max_abs_gap_m": 6.661338147750939e-16
+    },
+    "pass": true
+  },
+  {
+    "check": "hunav_equals_reference_sampled_clearance_when_positive",
+    "detail": {
+      "max_abs_diff_m": 2.220446049250313e-16
+    },
+    "pass": true
+  },
+  {
+    "check": "snb_jerk_zero_for_constant_velocity",
+    "detail": {
+      "max_abs_mps3": 1.9907891372913506e-09
+    },
+    "pass": true
+  },
+  {
+    "check": "ref_jerk_zero_for_constant_velocity",
+    "detail": {
+      "max_abs_mps3": 2.2788159650417403e-09
+    },
+    "pass": true
+  },
+  {
+    "check": "polyline_ratio_not_above_continuous_ratio",
+    "detail": {
+      "max_gap": 4.440892098500626e-16
+    },
+    "pass": true
+  },
+  {
+    "check": "straight_ratio_is_one",
+    "detail": {
+      "max_abs_dev": 2.220446049250313e-16
+    },
+    "pass": true
+  },
+  {
+    "check": "clean_endpoint_goal_equals_explicit_clean_goal",
+    "detail": {
+      "max_abs_diff": 0.0
+    },
+    "pass": true
+  }
+]

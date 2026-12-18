@@ -1,0 +1,71 @@
+{
+  "analysis_module_sha256": "ec05d98511f568c1e9691fa409c03d33b237350a9828134c6d9cf8bbbeb69bf2",
+  "checks": {
+    "e3_all_outcomes_sum_to_planned": true,
+    "e3_conditions": 252,
+    "failure_statuses": [
+      "ok"
+    ],
+    "observation_conditions": 3528,
+    "observation_conditions_with_intervals": 3528,
+    "sampling_conditions": 364
+  },
+  "command": "<artifact>/build/rerun-cr/scripts/analyze_results.py --results results/core-v1 --output results/core-v1 --config <artifact>/build/rerun-cr/experiments/core-v1.yaml",
+  "created_at_utc": "2026-12-16T05:51:39Z",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.11.16"
+  },
+  "inputs": {
+    "e1-position": {
+      "nominal": 42000,
+      "rows": "results/core-v1/e1-position/rows.csv.gz",
+      "sha256": "622fd531aba7dd6d54adf787a3d8f0cb28141bb50b99afc8369e8e4aceecf150",
+      "unique": 35000
+    },
+    "e1-velocity": {
+      "nominal": 25200,
+      "rows": "results/core-v1/e1-velocity/rows.csv.gz",
+      "sha256": "aca72ba8516986c1b017011224926ac69d9c768d2206731d3a1e66732a3ebe87",
+      "unique": 21000
+    },
+    "e3": {
+      "nominal": 12600,
+      "rows": "results/core-v1/e3/rows.csv.gz",
+      "sha256": "df62e019f8ad5433e872d91b4b7f0c9ce7b755c4a67efe8ec030415f35c34ea0",
+      "unique": 8400
+    }
+  },
+  "outputs_sha256": {
+    "e3_decision_summary.csv": "1c20737d4dadbceb5a3744eb8630726166870d103f40408c91f65925319e84a5",
+    "evaluations.csv": "d8f4ca5c9490772cb4a82afb4c43d8a2d6cbbab116cd45c6b24e240dd70394f0",
+    "failure_accounting.csv": "d6925c05b9c0aea7507aacab036dcdc215d02251ade81c4988bed21a8dd96dd9",
+    "noise_model_checks.csv": "8fbc2dccf138d207162e990c9f07c043273d22015be2cbddd6c430c561953c3f",
+    "observation_error_summary.csv": "78e61f1e55087294c7c40f1e83aa7a82051400b172faf734300d754e82247d0e",
+    "sampling_reference_error_summary.csv": "ddf848d1925d1bed2f8d3e060ba8a8f71aafd065d5471275572b2cbb421c848f"
+  },
+  "package_version": "0.2.0a1",
+  "protocol_sha256": "2a47b46a907536e5733df92373d122a8a2eacefe6fadb125fe8ba0eecb19e57a",
+  "rules": {
+    "bootstrap": "2000 percentile resamples of trial IDs; SeedSequence([20260925, 90, branch, scenario])",
+    "csv_parsing": "float_precision=round_trip",
+    "e3_exact_interval": "Clopper-Pearson 95% (flip_exact_lo/hi), reported alongside because percentile bootstrap intervals have zero width at 0 or 100 flips",
+    "failures": "any failure suppresses intervals",
+    "interval": [
+      2.5,
+      97.5
+    ],
+    "quantile_method": "linear",
+    "statistics": [
+      "bias",
+      "rmse",
+      "q05",
+      "q50",
+      "q95"
+    ]
+  },
+  "schema_version": 1,
+  "script_sha256": "9fd7c9eb0acc663346fbd52d632f95811d4d39b21eefba5575e478cfd2c2fa69",
+  "task": "core-v1 analysis"
+}

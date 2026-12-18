@@ -1,0 +1,351 @@
+evaluation,construct,kind,rate_hz,n_gaps,n_unsupported,n_flagged,largest_flagged_gap_m,smallest_flagged_gap_m,flagged_gaps_contiguous_from_smallest
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,2.5,37,0,7,0.19999990000000001,-0.30000009999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,5,37,0,10,0.19999990000000001,-0.30000009999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,10,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,20,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,25,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,50,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,crossing,100,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,2.5,37,0,9,0.19999990000000001,-0.30000009999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,5,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,10,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,20,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,25,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,50,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,curved,100,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,2.5,37,0,4,0.19999990000000001,0.0499999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,5,37,0,9,0.19999990000000001,-0.20000010000000001,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,10,37,0,10,0.19999990000000001,-0.30000009999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,20,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,25,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,50,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,opposing,100,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,2.5,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,5,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,10,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,20,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,25,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,50,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,overtaking,100,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,2.5,37,0,9,0.19999990000000001,-0.20000010000000001,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,5,37,0,10,0.19999990000000001,-0.30000009999999999,False
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,10,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,20,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,25,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,50,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_danger,discomfort (danger): swept edge distance < 0.2 m,stop,100,37,0,11,0.19999990000000001,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,2.5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,crossing,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,2.5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,curved,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,2.5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,opposing,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,2.5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,overtaking,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,2.5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_collision,collision: swept edge distance < 0,stop,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,2.5,37,37,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,5,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,10,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,20,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,25,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,50,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,crossing,100,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,2.5,37,37,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,5,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,10,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,20,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,25,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,50,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,curved,100,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,2.5,37,37,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,opposing,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,2.5,37,37,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,5,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,10,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,20,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,25,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,50,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,overtaking,100,37,0,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,2.5,37,37,0,,,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_intrusion,intrusion: centre distance to a person's future position < 0.6 m,stop,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,2.5,37,37,0,,,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,crossing,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,2.5,37,37,0,,,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,curved,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,2.5,37,37,0,,,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,opposing,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,2.5,37,37,0,,,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,overtaking,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,2.5,37,37,0,,,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+crowdnav_pp_collision,collision: sampled edge distance < 0,stop,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,2.5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,10,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,20,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,25,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,50,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,crossing,100,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,2.5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,10,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,20,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,25,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,50,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,curved,100,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,2.5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,10,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,20,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,25,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,50,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,opposing,100,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,2.5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,10,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,20,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,25,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,50,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,overtaking,100,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,2.5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,5,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,10,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,20,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,25,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,50,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_violation,personal-space violation: centre distance < 0.5 m,stop,100,37,0,5,-0.10000010000000001,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,2.5,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,5,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,10,37,0,2,-0.2500001,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,20,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,25,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,50,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),crossing,100,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,2.5,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,5,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,10,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,20,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,25,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,50,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),curved,100,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,2.5,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,5,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,10,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,20,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,25,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,50,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),opposing,100,37,0,0,,,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,2.5,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,5,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,10,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,20,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,25,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,50,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),overtaking,100,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,2.5,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,5,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,10,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,20,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,25,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,50,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+igibson_collision,collision: centre distance < 0.3 m (one-step lag),stop,100,37,0,1,-0.30000009999999999,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,2.5,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,5,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,10,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,20,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,25,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,50,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,crossing,100,37,0,22,0.74999990000000005,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,2.5,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,5,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,10,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,20,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,25,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,50,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,curved,100,37,0,11,0.19999990000000001,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,2.5,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,5,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,10,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,20,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,25,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,50,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,opposing,100,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,2.5,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,5,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,10,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,20,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,25,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,50,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,overtaking,100,37,0,19,0.59999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,2.5,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,5,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,10,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,20,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,25,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,50,37,0,24,0.84999990000000003,-0.30000009999999999,True
+srpb_violation,personal-space violation: asymmetric Gaussian > 0.5,stop,100,37,0,24,0.84999990000000003,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,2.5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,10,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,20,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,25,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,50,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,crossing,100,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,2.5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,10,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,20,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,25,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,50,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,curved,100,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,2.5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,10,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,20,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,25,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,50,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,opposing,100,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,2.5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,10,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,20,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,25,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,50,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,overtaking,100,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,2.5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,5,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,10,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,20,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,25,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,50,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_intimate,intimate zone: edge distance < 0.45 m,stop,100,37,0,16,0.44999990000000001,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,2.5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,10,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,20,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,25,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,50,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",crossing,100,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,2.5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,10,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,20,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,25,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,50,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",curved,100,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,2.5,37,0,28,1.1999998999999999,-0.1500001,False
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,10,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,20,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,25,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,50,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",opposing,100,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,2.5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,10,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,20,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,25,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,50,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",overtaking,100,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,2.5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,5,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,10,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,20,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,25,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,50,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_personal,"personal zone: edge distance in [0.45, 1.2) m",stop,100,37,0,31,1.1999998999999999,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,2.5,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,5,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,10,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,20,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,25,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,50,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),crossing,100,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,2.5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,5,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),curved,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,2.5,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,5,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,10,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,20,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,25,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,50,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),opposing,100,37,0,0,,,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,2.5,37,0,2,-0.2500001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,5,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,10,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,20,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,25,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,50,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),overtaking,100,37,0,3,-0.20000010000000001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,2.5,37,0,2,-0.2500001,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,5,37,0,6,-0.050000100000000006,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,10,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,20,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,25,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,50,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
+hunav_collision,collision: edge distance < 0.02 m (robot at fault),stop,100,37,0,7,-9.9999999999999995e-08,-0.30000009999999999,True
