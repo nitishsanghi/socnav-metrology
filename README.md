@@ -30,6 +30,17 @@ Different Number: Auditing Social-Navigation Metric Implementations*
 The optional recorded-motion check (E2) needs the official THÖR-MAGNI v1.1
 archive (1.1 GB, CC BY 4.0), which is not redistributed here.
 
+**Exact reproduction on CPUs with AVX-512.** The saved results were produced on an
+x86_64 CPU without AVX-512. On CPUs with AVX-512, NumPy switches to other vectorised
+maths routines whose results can differ in the last bit (about 1e-15); this can flip a
+comparison that falls exactly on a threshold, so some exact-equality tests fail and
+regenerated files are not byte-identical. To reproduce byte for byte, turn these
+routines off before running the tests or experiments (the CI workflow does the same):
+
+```bash
+export NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"
+```
+
 ## 2. Installation
 
 Clone the repository (or unzip the archived release), open a terminal in its top folder and run every command in
