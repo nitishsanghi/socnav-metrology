@@ -30,16 +30,20 @@ Different Number: Auditing Social-Navigation Metric Implementations*
 The optional recorded-motion check (E2) needs the official THÖR-MAGNI v1.1
 archive (1.1 GB, CC BY 4.0), which is not redistributed here.
 
-**Exact reproduction on CPUs with AVX-512.** The saved results were produced on an
-x86_64 CPU without AVX-512. On CPUs with AVX-512, NumPy switches to other vectorised
-maths routines whose results can differ in the last bit (about 1e-15); this can flip a
-comparison that falls exactly on a threshold, so some exact-equality tests fail and
-regenerated files are not byte-identical. To reproduce byte for byte, turn these
-routines off before running the tests or experiments (the CI workflow does the same):
+**Exact reproduction across platforms.** The saved results were produced on Ubuntu
+24.04 (glibc 2.39) on an x86_64 CPU without AVX-512, where they regenerate byte for
+byte. Other CPUs and C libraries can change floating-point results in the last bit
+(about 1e-15): NumPy and OpenBLAS switch to AVX-512 routines on CPUs that have them,
+and other glibc versions can round `sin`, `cos` and `hypot` differently. This can flip
+a comparison that falls exactly on a threshold, so some exact-equality tests fail and
+regenerated files are not byte-identical. On a CPU with AVX-512, set
 
 ```bash
 export NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"
+export OPENBLAS_CORETYPE=Haswell
 ```
+
+The CI workflow runs the tests this way on Ubuntu 24.04.
 
 ## 2. Installation
 

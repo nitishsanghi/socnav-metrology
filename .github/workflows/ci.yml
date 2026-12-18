@@ -3,11 +3,12 @@ name: ci
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-latest
-    # The saved results come from a CPU without AVX-512; NumPy's AVX-512 maths routines differ in the
-    # last bit, so they are turned off for exact reproduction (README section 1).
+    runs-on: ubuntu-24.04
+    # The saved results come from Ubuntu 24.04 on a CPU without AVX-512; NumPy's and OpenBLAS's AVX-512
+    # routines differ in the last bit, so they are turned off for exact reproduction (README section 1).
     env:
       NPY_DISABLE_CPU_FEATURES: "X86_V4 AVX512_ICL AVX512_SPR"
+      OPENBLAS_CORETYPE: "Haswell"
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
